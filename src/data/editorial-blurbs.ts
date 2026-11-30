@@ -339,6 +339,10 @@ export const editorialBlurbsBySlug: Record<string, string> = {
     "Write UI regressions like READMEs in YAML, let Jev pick indexed controls without selectors, and ship Allure rows that show probabilities and click coordinates. Forked from Browser Use ultrafast, tuned for pytest verdicts instead of the model declaring done.",
   "tencent-wepocketmodel":
     "Tencent's fresh WePM drop keeps embeddings, chatty generation, and SystemOne decisions in one resident 4B backbone so your phone or laptop is not juggling three vision stacks. Author tables lead decision averages and HCD math; grab MLX or GGUF paths before you quote Valen-only or Clef-hosted comparisons.",
+  "qwenaudio-qwen-audio-jev":
+    "Official Qwen Audio Team release: feed a clip, a plain question, and explicit candidates, get Choice, Noul, or Score logits in one pass with no answer-token decode. Base for heavy CUDA jobs, Tiny for 160 ms streaming VAD; README tables and the demo page carry the numbers, not this directory.",
+  "sqwishai-ippon":
+    "Sqwish ships a Mac-only decision runtime that keeps text, screenshots, audio, and video on Metal with published races against Ollama, oMLX, and llama.cpp. Kettei Core or Dot locally, Clef and Kev when you pull them; agent harness hooks and MCP, but nothing here is TypeSafe infrastructure.",
 };
 
 export function getHandwrittenEditorialBlurb(slug: string): string | undefined {
