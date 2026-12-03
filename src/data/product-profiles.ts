@@ -15896,9 +15896,9 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
     problem:
       "Audio agents need calibrated choice, noul, and score outputs from clips and waveforms, but autoregressive answer decoding and free-text parsing add latency and break explicit answer spaces.",
     targetUser:
-      "Researchers and engineers on Linux with a CUDA GPU who want the official Qwen Audio Team MIT inference stack, Hugging Face Base or Tiny checkpoints, and author-reported benchmark tables for speech, sound, and music decisions.",
+      "Researchers and engineers on Linux with a CUDA GPU who want the official Qwen Audio Team MIT inference stack, Hugging Face Qwen-Audio-3.1-Jev or Qwen-Audio-3.1-Jev-Tiny checkpoints, and author-reported benchmark tables for speech, sound, and music decisions.",
     overview:
-      "Qwen-Audio-Jev (github.com/QwenAudio/Qwen-Audio-Jev?ref=jev.aitools.fyi, MIT) turns audio, a natural-language question, and an explicit answer space into a structured decision. Dedicated Choice, Noul, and Score heads return probabilities or a rating in one question-conditioned forward pass, without autoregressive answer generation or free-text parsing. Architecture pieces are an audio encoder, an audio-to-language adaptor, a language backbone, and those decision heads; both variants omit the AR text output head. Qwen-Audio-Jev-Base pairs an audio encoder of about 636M parameters with Qwen3.5-35B-A3B MoE (about 35B total, about 3B active parameters per token). Qwen-Audio-Jev-Tiny pairs an encoder of about 160M with dense Qwen3.5-0.8B and supports full-clip inference plus causal streaming decisions every 160 ms. The QwenAudio GitHub org is the official Qwen Audio and FunASR team surface (funasr.com; FunResearch documents Alibaba Group affiliation). Weights are linked from docs/huggingface.md to goodwin71/Qwen-Audio-Jev-Base and goodwin71/Qwen-Audio-Jev-Tiny; follow each Hugging Face model card for the weight license (this listing could not read those cards). Runtime per docs/environment.md: Linux, Python 3.10 to 3.12, matching CUDA PyTorch and TorchAudio, Transformers 5.3.0, one visible CUDA GPU per process. BF16 weight sizes in that doc: Base about 64.9 GiB, Tiny about 1.73 GiB (weights only; runtime memory is higher). The arXiv paper abstract (2610.21614, published 15 Oct 2026, updated 22 Oct 2026) says the work augments Qwen-Audio-3.1-ASR-Flash-Next with a dedicated Jev decision head and evaluates across 18 benchmarks; keep paper wording and README or demo tables attributed separately. Public GitHub repository QwenAudio/Qwen-Audio-Jev was created 2026-11-29 and had 35 stars and 3 forks when checked 2026-11-30. Interactive demo at https://qwenaudio.github.io/qwen-audio-jev/?ref=jev.aitools.fyi has recorded predictions for ten complete-audio cases and two streaming cases. This directory is not affiliated with Alibaba, Qwen, or TypeSafe.",
+      "Qwen-Audio-Jev (github.com/QwenAudio/Qwen-Audio-Jev?ref=jev.aitools.fyi, MIT) turns audio, a natural-language question, and an explicit answer space into a structured decision. Dedicated Choice, Noul, and Score heads return probabilities or a rating in one question-conditioned forward pass, without autoregressive answer generation or free-text parsing. Architecture pieces are an audio encoder, an audio-to-language adaptor, a language backbone, and those decision heads; both variants omit the AR text output head. Qwen-Audio-3.1-Jev pairs an audio encoder of about 636M parameters with Qwen3.5-35B-A3B MoE (about 35B total, about 3B active parameters per token). Qwen-Audio-3.1-Jev-Tiny pairs an encoder of about 160M with dense Qwen3.5-0.8B and supports full-clip inference plus causal streaming decisions every 160 ms. The QwenAudio GitHub org is the official Qwen Audio and FunASR team surface (funasr.com; FunResearch documents Alibaba Group affiliation). Weights are linked from docs/huggingface.md to FunAudioLLM/Qwen-Audio-3.1-Jev and FunAudioLLM/Qwen-Audio-3.1-Jev-Tiny on Hugging Face; follow each model card for the weight license. Runtime per docs/environment.md: Linux, Python 3.10 to 3.12, matching CUDA PyTorch and TorchAudio, Transformers 5.3.0, one visible CUDA GPU per process. docs/environment.md lists BF16 weight sizes about 64.9 GiB (Qwen-Audio-3.1-Jev) and about 1.73 GiB (Qwen-Audio-3.1-Jev-Tiny), weights only; runtime memory is higher. The paper abstract on arxiv.org/abs/2610.21614 (published 15 Oct 2026, updated 22 Oct 2026) says the work augments Qwen-Audio-3.1-ASR-Flash-Next with a dedicated Jev decision head and evaluates across 18 benchmarks. The README Performance section reports benchmark accuracies for both variants. Public GitHub repository QwenAudio/Qwen-Audio-Jev was created 2026-11-29 and had 35 stars and 3 forks when checked 2026-11-30. Interactive demo at https://qwenaudio.github.io/qwen-audio-jev/?ref=jev.aitools.fyi has recorded predictions for ten complete-audio cases and two streaming cases. This directory is not affiliated with Alibaba, Qwen, or TypeSafe.",
     creator: {
       name: "Qwen Audio Team",
       handle: "QwenAudio",
@@ -15916,7 +15916,7 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
         "Candidate probabilities, proposition probability 0 to 1, or level probabilities with expected index per README task table; Tiny streaming emits speech activity and rolling SNR every 160 ms",
       flowSteps: [
         "Clone the repository, run scripts/setup_hf.py, and activate the venv per README quick start",
-        "Download a complete local HF Jev directory for Base or Tiny per docs/huggingface.md",
+        "Download a complete local HF Jev directory for Qwen-Audio-3.1-Jev or Qwen-Audio-3.1-Jev-Tiny per docs/huggingface.md",
         "Export JEV_CHECKPOINT and CUDA_VISIBLE_DEVICES=0, then run qwen-audio-jev --input examples/choice.json",
         "Use examples/TASKS.md and the interactive demo for Choice, Noul, Score, and Tiny streaming patterns",
         "Read docs/benchmarks.md and the demo benchmark section before citing full metric tables",
@@ -15924,12 +15924,12 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
       sourcedMetrics: [
         {
           claim:
-            "README selected benchmark table (sourced from the official demo page): Audio QA / MMAU Full accuracy Base 79.23%, Tiny 71.79%; spoken-language understanding / MMSU accuracy Base 82.38%, Tiny 66.58%; speaker verification / VoxCeleb1-O accuracy Base 94.20%, Tiny 93.23%; overall speech quality / NISQA Pearson Base 0.8164, Tiny 0.8057; streaming speech activity / AISHELL-4 accuracy Tiny 92.03%; streaming rolling SNR ordinal MAE Tiny 0.6348 levels.",
+            "README Performance benchmark table: Audio QA / MMAU Full accuracy Qwen-Audio-3.1-Jev 79.23%, Qwen-Audio-3.1-Jev-Tiny 71.79%; spoken-language understanding / MMSU accuracy 82.38% and 66.58%; speaker verification / VoxCeleb1-O accuracy 94.20% and 93.23%; overall speech quality / NISQA Pearson 0.8164 and 0.8057; streaming speech activity / AISHELL-4 accuracy Qwen-Audio-3.1-Jev-Tiny 92.03%; streaming rolling SNR ordinal MAE Tiny 0.6348 levels.",
           source: "github.com/QwenAudio/Qwen-Audio-Jev README Performance section",
         },
         {
           claim:
-            "docs/environment.md lists BF16 weight sizes about 64.9 GiB (Base) and about 1.73 GiB (Tiny), weights only.",
+            "docs/environment.md lists BF16 weight sizes about 64.9 GiB (Qwen-Audio-3.1-Jev) and about 1.73 GiB (Qwen-Audio-3.1-Jev-Tiny), weights only.",
           source: "github.com/QwenAudio/Qwen-Audio-Jev docs/environment.md",
         },
         {
@@ -15948,9 +15948,9 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
       "Qwen-Audio-Jev is a trained audio decision checkpoint from the Qwen Audio Team, not hosted api.typesafe.ai. tencent-wepocketmodel is a local vision-language pocket model that bundles embeddings, generation, and typed decisions; it is not an audio-native decision head. liuziyu77-valen scores multimodal frames with a shared Qwen3.5 decision head but does not ship this audio encoder stack. native-bond-lab-jev-interaction routes hosted Jev for voice turn-taking and overlap; it is integration glue, not Alibaba training weights. moritzkremb-jev-voice-browser drives a Playwright voice browser with hosted Jev. SihanLv/AudioJev-Inference is a different earlier community library and is not the same project. Cite github.com/QwenAudio/Qwen-Audio-Jev?ref=jev.aitools.fyi, arxiv.org/abs/2610.21614?ref=jev.aitools.fyi, and the demo at qwenaudio.github.io/qwen-audio-jev?ref=jev.aitools.fyi.",
     keyFeatures: [
       "Choice, Noul, and Score heads with no AR text output head",
-      "Base (~636M encoder plus Qwen3.5-35B-A3B MoE) and Tiny (~160M plus Qwen3.5-0.8B)",
+      "Qwen-Audio-3.1-Jev (~636M encoder plus Qwen3.5-35B-A3B MoE) and Qwen-Audio-3.1-Jev-Tiny (~160M plus Qwen3.5-0.8B)",
       "Tiny causal streaming decisions every 160 ms for VAD and rolling SNR",
-      "MIT repository; HF weights documented at goodwin71 ids per docs/huggingface.md",
+      "MIT repository; HF weights at FunAudioLLM/Qwen-Audio-3.1-Jev and FunAudioLLM/Qwen-Audio-3.1-Jev-Tiny per docs/huggingface.md",
       "CLI, Python API, batch examples, and interactive demo with ten full-clip plus two streaming cases",
       "Task families across QA, verification, scene or intent classification, and quality scoring per README",
     ],
@@ -15966,10 +15966,10 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
       repo: "https://github.com/QwenAudio/Qwen-Audio-Jev",
       docs: "https://arxiv.org/abs/2610.21614",
       demo: "https://qwenaudio.github.io/qwen-audio-jev/",
-      website: "https://www.funasr.com",
+      website: "https://qwenaudio.github.io/qwen-audio-jev/",
     },
     pricingNote:
-      "MIT inference code; weight licenses follow each Hugging Face model card at the goodwin71 ids linked from the repo. You pay for GPU hardware, downloads, and electricity. No Alibaba or TypeSafe bill from this listing.",
+      "MIT inference code; weight licenses follow each Hugging Face model card for FunAudioLLM/Qwen-Audio-3.1-Jev and FunAudioLLM/Qwen-Audio-3.1-Jev-Tiny linked from docs/huggingface.md. You pay for GPU hardware, downloads, and electricity. No Alibaba or TypeSafe bill from this listing.",
     firstSeen: "2026-11-30",
     relatedSlugs: [
       "tencent-wepocketmodel",
@@ -15987,7 +15987,7 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
       {
         question: "Where do I download weights?",
         answer:
-          "docs/huggingface.md points to goodwin71/Qwen-Audio-Jev-Base and goodwin71/Qwen-Audio-Jev-Tiny. Follow each model card for the weight license; they are not described here as a Qwen or QwenAudio org upload.",
+          "docs/huggingface.md points to FunAudioLLM/Qwen-Audio-3.1-Jev and FunAudioLLM/Qwen-Audio-3.1-Jev-Tiny on Hugging Face. Follow each model card for the weight license.",
       },
       {
         question: "How is this different from WePM or Valen?",
@@ -16043,12 +16043,12 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
       sourcedMetrics: [
         {
           claim:
-            "README hero line on an M5 Pro: down to 15 ms for 100 tokens of text, 39 ms audio, 179 ms image, and 828 ms video.",
+            "README TL;DR on an M5 Pro: down to 15 ms for 100 tokens of text, 39 ms for 10 s of audio, 249 ms for a 1 MP image, and under 1 s for a 4 s 720p video.",
           source: "github.com/sqwishai/ippon README opening bullets",
         },
         {
           claim:
-            "Authors report, averaged over every model and workload they timed: 4x faster than models' own code (up to 41x), 3.4x faster than llama.cpp (up to 24x), 55% faster than oMLX (up to 11x), 34% faster than Ollama (up to 2x); same probabilities as creators' code where Ollama drifts up to 16x further; 45% less memory than Ollama on average (up to 68% less).",
+            "Authors report, averaged over every model and workload they timed: 4x faster than models' own code (up to 41x), 3.4x faster than llama.cpp (up to 24x), 55% faster than oMLX (up to 11x), 34% faster than Ollama (up to 2.9x); same probabilities as creators' code where Ollama drifts up to 16x further; 45% less memory than Ollama on average (up to 68% less).",
           source: "github.com/sqwishai/ippon README opening bullets",
         },
         {
@@ -16084,7 +16084,7 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
       ],
     },
     howJevIsUsed:
-      "ippon is Mac-native decision runtime packaging, not a new weight family and not official TypeSafe infrastructure despite README mentions of TypeSafe, Perplexity, and SGLang APIs for hosted paths. mode-io-vllm-jev is a vLLM plugin that is Linux-first with a narrower Apple MLX path for supported Hugging Face checkpoints. ollaya-dev-ollaya is a Rust pull-and-serve ONNX daemon on port 11435 across Linux and Mac. githubnext-localjev bridges System One HTTP to oMLX chat JSON; its README says probabilities are not a native logit read. ippon publishes head-to-head tables against Ollama, oMLX, llama.cpp, and creator code on the same builds. Cite github.com/sqwishai/ippon?ref=jev.aitools.fyi and sqwish.ai/blog/ippon?ref=jev.aitools.fyi.",
+      "ippon is Mac-native decision runtime packaging, not a new weight family and not official TypeSafe infrastructure despite README mentions of TypeSafe, Perplexity, and SGLang APIs for hosted paths. mode-io-vllm-jev is a vLLM plugin that is Linux-first with a narrower Apple MLX path for supported Hugging Face checkpoints. ollaya-dev-ollaya is a Rust pull-and-serve ONNX daemon on port 11435. githubnext-localjev bridges System One HTTP to oMLX chat JSON; its README says probabilities are not a native logit read. ippon publishes head-to-head tables against Ollama, oMLX, llama.cpp, and creator code on the same builds. Cite github.com/sqwishai/ippon?ref=jev.aitools.fyi and sqwish.ai/blog/ippon?ref=jev.aitools.fyi.",
     keyFeatures: [
       "Apple silicon only local path with text, image, audio, and video inputs",
       "Kettei Core and Kettei Dot plus README third-party decision catalog",
@@ -16130,7 +16130,7 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
       {
         question: "How is ippon different from vLLM Jev or ollaya?",
         answer:
-          "mode-io-vllm-jev wraps Hugging Face checkpoints in vLLM on Linux NVIDIA with a limited Mac MLX preview. ollaya pulls ONNX graphs behind port 11435. ippon is a Mac-native runtime with published races against Ollama and oMLX on shared builds.",
+          "mode-io-vllm-jev wraps Hugging Face checkpoints in vLLM on Linux NVIDIA with a Mac MLX path for fewer models. ollaya pulls ONNX graphs behind port 11435. ippon is a Mac-native runtime with published races against Ollama and oMLX on shared builds.",
       },
       {
         question: "How is ippon different from LocalJev?",
