@@ -544,7 +544,7 @@
     "lastmod": "2026-11-18"
   },
   "/categories/integrations": {
-    "hash": "6bc8f6d375c706e0bd0e13169dc998d131ae5e5bfc1fd6f0ce74b04e7b7de559",
+    "hash": "3297674d4016e142e50db46820bcdd7781e5a34963f7825160a57c898ed6a6db",
     "lastmod": "2026-12-03"
   },
   "/categories/official": {
@@ -572,8 +572,8 @@
     "lastmod": "2026-11-03"
   },
   "/explore": {
-    "hash": "6f89c96dc64641071c202182af5d3d5c9ff4ddc8c3f9b415ef467f7302153d7c",
-    "lastmod": "2026-11-30"
+    "hash": "b7558600f36357b33cff9f1785f4b81dd52e9fda97359a6783460f91bd4e163c",
+    "lastmod": "2026-12-03"
   },
   "/for-agents": {
     "hash": "0c64922b780a4166e91fee1b32b7cf4294ddb657cc73245846f8f95d9287da28",
@@ -1304,7 +1304,7 @@
     "lastmod": "2026-09-24"
   },
   "/tools/qwenaudio-qwen-audio-jev": {
-    "hash": "6200b14b89e64a33b5f2502519e9eb951f143d50e0d8028370d53c5d8a3ff3ef",
+    "hash": "909aaaf294afe262d53c5053933ca5104bd273f7683cf8455c2f8ef978b728a3",
     "lastmod": "2026-12-03"
   },
   "/tools/qybaihe-mu": {
@@ -1348,7 +1348,7 @@
     "lastmod": "2026-09-18"
   },
   "/tools/sqwishai-ippon": {
-    "hash": "eacc4fc63d2d3e6c1378e4ee4530603dd4404914522c444daa6ec4720e2c58e4",
+    "hash": "943900292163b0f1bc759fd6090845862d059e7d037a21452a10ba762c7e29a0",
     "lastmod": "2026-12-03"
   },
   "/tools/statelyai-jevspresso": {

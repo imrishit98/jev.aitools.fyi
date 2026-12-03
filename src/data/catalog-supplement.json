@@ -2941,7 +2941,7 @@
   {
     "slug": "qwenaudio-qwen-audio-jev",
     "title": "Qwen-Audio-Jev: typed decisions from audio",
-    "oneLiner": "Qwen Audio Team MIT stack: audio plus question plus answer space to Choice, Noul, or Score in one forward pass; Base and Tiny HF weights.",
+    "oneLiner": "Qwen Audio Team MIT stack: audio plus question plus answer space to Choice, Noul, or Score in one forward pass; Qwen-Audio-3.1-Jev and -Tiny HF weights.",
     "description": "Qwen-Audio-Jev (github.com/QwenAudio/Qwen-Audio-Jev, MIT, arXiv 2610.21614) is the official Qwen Audio decision model with dedicated heads, no AR answer decode. Qwen-Audio-3.1-Jev MoE plus Qwen-Audio-3.1-Jev-Tiny streaming every 160 ms. Weights at FunAudioLLM/Qwen-Audio-3.1-Jev and FunAudioLLM/Qwen-Audio-3.1-Jev-Tiny on Hugging Face per docs/huggingface.md. Distinct from WePM, Valen, hosted voice Jev routers.",
     "category": "integrations",
     "tags": ["integrations", "open-source", "decision-model", "audio", "multimodal"],

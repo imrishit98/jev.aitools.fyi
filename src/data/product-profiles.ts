@@ -16007,7 +16007,7 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
     ],
     metaTitle: "Qwen-Audio-Jev: typed decisions from audio",
     metaDescription:
-      "QwenAudio Qwen-Audio-Jev MIT: audio to Choice, Noul, Score in one pass. Authors report MMAU 79.23% Base. Tiny streams every 160 ms. Nov 2026.",
+      "QwenAudio Qwen-Audio-Jev MIT: audio to Choice, Noul, Score in one pass. Authors report MMAU 79.23% for Qwen-Audio-3.1-Jev. Tiny streams every 160 ms. Nov 2026.",
   },
 
   "sqwishai-ippon": {
@@ -16043,7 +16043,7 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
       sourcedMetrics: [
         {
           claim:
-            "README TL;DR on an M5 Pro: down to 15 ms for 100 tokens of text, 39 ms for 10 s of audio, 249 ms for a 1 MP image, and under 1 s for a 4 s 720p video.",
+            "README opening bullets on an M5 Pro: down to 15 ms for 100 tokens of text, 39 ms for 10 s of audio, 249 ms for a 1 MP image, and under 1 s for a 4 s 720p video.",
           source: "github.com/sqwishai/ippon README opening bullets",
         },
         {
