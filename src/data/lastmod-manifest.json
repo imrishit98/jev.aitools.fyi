@@ -544,8 +544,8 @@
     "lastmod": "2026-11-18"
   },
   "/categories/integrations": {
-    "hash": "02b9b4eaa453e4b37d5d0b6f5e920a25b8fd3d6491d4c607698127bc68672eea",
-    "lastmod": "2026-11-27"
+    "hash": "3297674d4016e142e50db46820bcdd7781e5a34963f7825160a57c898ed6a6db",
+    "lastmod": "2026-12-03"
   },
   "/categories/official": {
     "hash": "e741b8977e6836d0c76debb59360c03a847e48967cc79e31ea8cf720561c018e",
@@ -572,8 +572,8 @@
     "lastmod": "2026-11-03"
   },
   "/explore": {
-    "hash": "fe2ec4812ecf682ff2f7316c36e5f494e387d60f1feb6d1ccae9af22f7aec4d4",
-    "lastmod": "2026-11-27"
+    "hash": "b7558600f36357b33cff9f1785f4b81dd52e9fda97359a6783460f91bd4e163c",
+    "lastmod": "2026-12-03"
   },
   "/for-agents": {
     "hash": "0c64922b780a4166e91fee1b32b7cf4294ddb657cc73245846f8f95d9287da28",
@@ -1303,6 +1303,10 @@
     "hash": "fd0a2db122a975e49569418d177af24bff80ecd701551ba7935c133d4d9678ad",
     "lastmod": "2026-09-24"
   },
+  "/tools/qwenaudio-qwen-audio-jev": {
+    "hash": "909aaaf294afe262d53c5053933ca5104bd273f7683cf8455c2f8ef978b728a3",
+    "lastmod": "2026-12-03"
+  },
   "/tools/qybaihe-mu": {
     "hash": "72d6ef7811b66614f87278288750f7809b2474c07d6015a02cb4b723dbc8bcc0",
     "lastmod": "2026-10-01"
@@ -1342,6 +1346,10 @@
   "/tools/shivampansuriya-jev-skill-gate": {
     "hash": "63f49058e78d49cc883f5f7799519d2b8c8ef3004e41b27b7efb505ae284d282",
     "lastmod": "2026-09-18"
+  },
+  "/tools/sqwishai-ippon": {
+    "hash": "943900292163b0f1bc759fd6090845862d059e7d037a21452a10ba762c7e29a0",
+    "lastmod": "2026-12-03"
   },
   "/tools/statelyai-jevspresso": {
     "hash": "cf8ce3ec042427e55f6ae5cd1902ca6c407053d1d4fa7d92c88b5a7f7e7aa4e1",
