@@ -15890,6 +15890,220 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
       "Tencent WePocketModel Apache-2.0: 2B/4B local embeddings, generation, SystemOne decisions. Authors report 61.11 decision avg, 72.86 embedding. Nov 2026.",
   },
 
+  "alexjcomeau-marmalade": {
+    slug: "alexjcomeau-marmalade",
+    status: "published",
+    problem:
+      "Paid AEO and GEO dashboards track which brands AI recommends for a monthly fee; in the author's 26 Nov 2026 comparison (docs/compare.md), Jam's entry plan is $144 a month against about $4.80 on Marmalade.",
+    targetUser:
+      "Marketers and founders who want open source AI visibility tracking on their machine, with every answer stored, pay-per-ask engine calls, and Jev grading on mentions and recommendations.",
+    overview:
+      "Marmalade (github.com/AlexjComeau/marmalade, MIT, Python 3.12+, PyPI marmalade-ai, CI on main) is Alex Comeau's open source AEO / AI visibility tracker. It asks ChatGPT, Gemini, Perplexity, and four other engines (seven in the README how-it-works figure) the questions buyers ask, stores every answer locally, and ranks a plan of pages to write or fix. pipx install marmalade-ai or uv tool install. Free marmalade audit checks whether AI bots can read a site with no key. Engines route through Treg (one key, per-answer billing, no Marmalade account), or through OpenRouter or a coding agent per docs/own-key.md. marmalade start drafts competitors and about 25 questions from a homepage for under a cent; a first look is 10 questions on ChatGPT, Google AI Overviews, and Perplexity for about 5 cents, with confirmation before each paid step. marmalade run, marmalade schedule (cron, launchd, Windows task, GitHub Actions), Slack, Discord, or Teams webhooks, and an MCP server on Glama. READMEs in English, Simplified Chinese, Japanese, Spanish, and more. Public GitHub had 84 stars and 14 forks when checked 2026-12-03 (repo created 2026-11-29). This listing is not affiliated with Marmalade, TypeSafe, or Treg.",
+    creator: {
+      name: "Alex Comeau",
+      handle: "AlexjComeau",
+      githubUrl: "https://github.com/AlexjComeau",
+    },
+    jevUsage: {
+      flowRole:
+        "Per-answer grading via Treg openrouter.ai-judge.decide on typesafe/jev-1.14: brand mention, tone, recommendation, competitor class, and facts.md accuracy",
+      primitives: ["Choice", "Noul"],
+      stateIn:
+        "The buyer question, tracked brands with domains, first 3,000 characters of facts.md, first 6,000 characters of the engine answer (quoted evidence).",
+      decisionOut:
+        "Labels and probabilities only, no generated prose. Mention below 50% drops the count unless the answer cites that brand's site. Model and version stored per grade.",
+      flowSteps: [
+        "marmalade run stores each engine answer on disk",
+        "One Treg judge call per answer that names a tracked brand or untracked product names",
+        "Mention, tone, recommend-first, competitor-or-partner, and two facts.md accuracy Nouls per docs/judging.md",
+        "Marmalade code applies thresholds for leaderboard, competitor map, and accuracy flags",
+        "Set judge = false in marmalade.toml or --no-judge to skip grading",
+      ],
+      sourcedMetrics: [
+        {
+          claim:
+            "docs/judging.md: about $0.0001 per answer; Jev bills $0.042 per million input tokens and nothing for output; grading a 125-answer scan costs about a cent; half of calls finish in under 0.2 s. Tool openrouter.ai-judge.decide, model typesafe/jev-1.14.",
+          source: "github.com/AlexjComeau/marmalade docs/judging.md",
+        },
+        {
+          claim:
+            "docs/judging.md, tuning on 69 real CRM and product analytics answers, 27 Nov 2026: 255 real mentions all scored 0.8 or more. Lookalike test: first pass each of six scored 0.2 or less; second pass 2 Dec 2026 scored 0.05, 0.06, 0.32, 0.41, 0.43, 0.81; one of six lookalikes scored 0.81 and would have counted. Author says not measured on other topics or languages.",
+          source: "github.com/AlexjComeau/marmalade docs/judging.md",
+        },
+        {
+          claim:
+            "README PostHog live report: 118 answers from five engines, cost 20 cents. README cites about $4.80 a month for 50 questions on six engines weekly; docs/compare.md (26 Nov 2026 vendor pricing) lists Jam Starting out at $144 a month for the same tracking shape as author comparison, not current vendor fact.",
+          source: "README and docs/compare.md",
+        },
+        {
+          claim:
+            "Public GitHub AlexjComeau/marmalade had 84 stars and 14 forks on 2026-12-03. Created 2026-11-29. MIT. Pushed 2026-12-03.",
+          source: "GitHub API 2026-12-03",
+        },
+      ],
+    },
+    howJevIsUsed:
+      "Marmalade is AI visibility and answer-engine tracking where Jev grades stored answers, not a one-time SEO crawl. agricidaniel-jev-seo crawls a live site, runs 52 Google Search Central rules, and asks Jev page and site SEO questions with PDF, XLSX, and Markdown reports. Marmalade asks buyer questions across seven engines, keeps full replies, and uses Jev through Treg to decide which brand a mention means, tone, which product is recommended first, how untracked names classify, and whether facts.md is contradicted. Jev does not write report text; you read the stored answer when a call is close. Competitor SaaS prices in docs/compare.md are the author's 26 Nov 2026 snapshot from public pricing pages. Cite github.com/AlexjComeau/marmalade?ref=jev.aitools.fyi, docs/judging.md, and docs/compare.md. Not affiliated with Alex Comeau, TypeSafe, or Treg.",
+    keyFeatures: [
+      "Seven-engine scans via Treg, OpenRouter, or coding-agent paths",
+      "Local answer store, demo report, and ranked content plan output",
+      "Free marmalade audit for AI bot readability",
+      "marmalade schedule for cron, launchd, Windows tasks, GitHub Actions",
+      "Slack, Discord, Teams webhooks and MCP server (Glama listing)",
+      "Multilingual README set; PyPI marmalade-ai; asks before each paid step",
+    ],
+    stack: [
+      "Python 3.12+",
+      "Treg, OpenRouter, or agent key paths",
+      "typesafe/jev-1.14 via openrouter.ai-judge.decide",
+      "pipx or uv tool install",
+      "MIT",
+    ],
+    links: {
+      repo: "https://github.com/AlexjComeau/marmalade",
+      docs: "https://github.com/AlexjComeau/marmalade/blob/main/docs/judging.md",
+      demo: "https://alexjcomeau.github.io/marmalade/",
+      website: "https://alexjcomeau.github.io/marmalade/",
+    },
+    pricingNote:
+      "MIT software. Engine calls bill through Treg or your OpenRouter or agent path; Jev grading adds up to about $0.0001 per answer per docs/judging.md. SaaS comparisons in docs/compare.md are author snapshots from 26 Nov 2026.",
+    firstSeen: "2026-11-29",
+    relatedSlugs: ["agricidaniel-jev-seo"],
+    relatedLearnSlugs: ["use-cases", "jev-vs-llm-classification"],
+    faq: [
+      {
+        question: "How is Marmalade different from jev-seo?",
+        answer:
+          "jev-seo audits one live website with crawl rules and Jev SEO judgments. Marmalade tracks which brands AI engines recommend to buyer questions across seven engines, stores answers, and grades mentions with Jev. Different job: visibility in AI answers versus on-page SEO audit.",
+      },
+      {
+        question: "What does Jev grade on each answer?",
+        answer:
+          "docs/judging.md lists mention (Noul), tone (Choice), recommend-first (Choice), untracked name class (Choice), and two facts.md accuracy checks (Noul). One Treg call bundles the questions per answer.",
+      },
+      {
+        question: "Can a lookalike brand name slip through?",
+        answer:
+          "The author reports a second lookalike check on 2 Dec 2026 where one of six lookalikes scored 0.81 and would have counted. docs/judging.md says the mention check was tuned on CRM and product analytics answers only, not other topics or languages.",
+      },
+      {
+        question: "How does Marmalade's cost compare with Jam?",
+        answer:
+          "README cites about $4.80 a month for 50 questions on six engines weekly. docs/compare.md (26 Nov 2026) compares that shape to Jam Starting out at $144 a month on the vendor pricing page that day. Re-run marmalade cost before you quote current vendor prices.",
+      },
+    ],
+    metaTitle: "Marmalade: open source AEO tracker graded by Jev",
+    metaDescription:
+      "Marmalade: seven-engine buyer questions, local answers, Jev 1.14 grading. MIT, 84 stars. Author compares monthly cost to Jam (26 Nov 2026).",
+  },
+
+  "dongbumlee-ontosmith": {
+    slug: "dongbumlee-ontosmith",
+    status: "published",
+    problem:
+      "LLM-built knowledge graphs look complete while precision is unknown, because extraction and judgment share one seat and nothing ties triples to evidence spans.",
+    targetUser:
+      "Teams who want a human-approved flat ontology first, Neo4j 5.x output, separated proposer and Jev judge stages, and published raw versus corrected benchmark scores with cost ledgers.",
+    overview:
+      "OntoSmith (github.com/Dongbumlee/ontosmith, MIT, Python 3.11+, PyPI ontosmith, site dongbumlee.github.io/ontosmith) is Dongbum Lee's ontology-first knowledge-graph builder. Design entity and relation types with definitions and boundary examples (drafted from a corpus or imported, human approved), then a pipeline proposes candidates, runs deterministic gates, and pins Jev as the precision judge before writing triples with evidence spans and provenance. Flat extraction contract: no class hierarchy, inheritance, or OWL reasoning; README says it is not an OWL editor. Packs include Legal Contract (CUAD), Bio Medical (BioRED pilot), and Open Domain. Linux (Windows via WSL2); Neo4j 5.x Community for live builds; ontosmith profile examples/corpus needs no API key for step 1. Cost guardrails: projection before a run, spend ledger, optional ONTOSMITH_MAX_COST_USD stop line. Public GitHub had 305 stars and 33 forks when checked 2026-12-03 (created 2026-10-22). Whitepaper docs/whitepaper.md and benchmarks/ replay data. Not affiliated with Dongbum Lee or TypeSafe.",
+    creator: {
+      name: "Dongbum Lee",
+      handle: "Dongbumlee",
+      githubUrl: "https://github.com/Dongbumlee",
+    },
+    jevUsage: {
+      flowRole:
+        "Pinned precision judge (typesafe/jev-1.13 in reference profile) scoring candidate triples against pack definitions; not a generator",
+      primitives: ["Score"],
+      stateIn:
+        "Candidate triple with evidence span and pack type definitions; proposer and pair-judge tiers are separate from Jev per whitepaper sections 3.2 and 4.1.",
+      decisionOut:
+        "Tiered writes: Tier-1 triples pass gates plus Jev judgment. Reference proposer/pair judge tier listed as anthropic/claude-haiku-5.5 in the whitepaper.",
+      flowSteps: [
+        "Human approves pack ontology emitted from corpus profile or import",
+        "Proposer extracts candidates; fitted pair call turns enumerated pairs into candidate triples",
+        "Deterministic gates and Jev decide what is true enough to write",
+        "Registry is source of truth; Neo4j serving is a rebuildable projection",
+        "Counted cost projection and ledger before and during runs",
+      ],
+      sourcedMetrics: [
+        {
+          claim:
+            "Whitepaper section 5, run 2026-10-21, all 500 Re-DocRED dev docs: 26,938 candidate pairs judged; Tier-1 3,902 triples (4,088 after promotion of 186). Raw precision 0.5723, recall 0.1063, F1 0.1793 (census). Corrected precision 0.9110 [0.8919 to 0.9275], ceiling-adjusted recall 0.2028 via blind stratified machine adjudication. Judging cost $18.00 realized ($18.68 full run ledger).",
+          source: "github.com/Dongbumlee/ontosmith docs/whitepaper.md section 5",
+        },
+        {
+          claim:
+            "Whitepaper section 5.6 shipped default (max_dist=1 + REC): 52,463 pairs, about $35.06 projected, recall 0.1884 estimated. Corrected scores describe the measured 3,902-triple sentence-window build, not the shipped default. One pre-registered criterion failed; rejected configs published.",
+          source: "docs/whitepaper.md section 5.6",
+        },
+        {
+          claim:
+            "README Legal pack example: the two parties' neighborhood in one CUAD supply agreement, 42 entities and 77 Tier-1 triples. Whitepaper section 4.1: no Jev-versus-frontier judgment comparison is in this record.",
+          source: "README and docs/whitepaper.md sections 4.1 and 5",
+        },
+        {
+          claim:
+            "Public GitHub Dongbumlee/ontosmith had 305 stars and 33 forks on 2026-12-03. Created 2026-10-22. MIT. 54 KB whitepaper with replayable benchmarks.",
+          source: "GitHub API 2026-12-03",
+        },
+      ],
+    },
+    howJevIsUsed:
+      "OntoSmith separates proposing from judging and pins Jev on the judge seat. raphaelmansuy-edgextract turns markdown into a graph with a YAML ontology and local Jev-style models via Ollama; unsure links go to a review queue, with no Neo4j build or hosted Jev in the default path. jexp-neo4jev is a Neo4j navigation demo where Jev chooses edges at each hop, not document extraction. OntoSmith designs a flat pack ontology, runs batch builds into Neo4j 5.x, and reports raw versus corrected Re-DocRED scores in the whitepaper. Keep corrected versus raw labels exact: corrected precision applies to the measured 3,902-triple configuration, not the shipped default enumeration. Cite github.com/Dongbumlee/ontosmith?ref=jev.aitools.fyi and docs/whitepaper.md. Not affiliated with the author or TypeSafe.",
+    keyFeatures: [
+      "Packs with versioned, hash-pinned ontologies and human approval gate",
+      "Proposer, pair judge, deterministic gates, and pinned Jev judge",
+      "Every written triple carries evidence span and provenance",
+      "Neo4j 5.x serving plus search, API, app, and MCP paths in README",
+      "Pre-run cost projection and ONTOSMITH_MAX_COST_USD optional stop",
+      "benchmarks/ folder and whitepaper with failed pre-registered criterion listed",
+    ],
+    stack: [
+      "Python 3.11+",
+      "Neo4j 5.x Community",
+      "typesafe/jev-1.13 (reference profile)",
+      "Linux or WSL2",
+      "MIT",
+    ],
+    links: {
+      repo: "https://github.com/Dongbumlee/ontosmith",
+      docs: "https://github.com/Dongbumlee/ontosmith/blob/main/docs/whitepaper.md",
+      demo: "https://dongbumlee.github.io/ontosmith/",
+      website: "https://dongbumlee.github.io/ontosmith/",
+    },
+    pricingNote:
+      "MIT code. LLM and Jev calls bill per your configured providers; whitepaper flagship run lists $18.00 realized judging and about $35.06 projected for shipped default configuration.",
+    firstSeen: "2026-10-22",
+    relatedSlugs: ["raphaelmansuy-edgextract", "jexp-neo4jev"],
+    relatedLearnSlugs: ["system-one", "use-cases"],
+    faq: [
+      {
+        question: "How is OntoSmith different from edgextract?",
+        answer:
+          "edgextract scores markdown links with local Ollama Jev-style models and a YAML ontology review queue. OntoSmith batch-builds a corpus under a human-approved pack, writes Tier-1 triples with spans into Neo4j, and pins hosted Jev as judge in the reference profile.",
+      },
+      {
+        question: "What is corrected precision versus raw?",
+        answer:
+          "The whitepaper raw benchmark precision on the flagship build is 0.5723 (census). Corrected precision 0.9110 [0.8919 to 0.9275] comes from blind stratified machine adjudication on the 3,902-triple Tier-1 set. That corrected score is not recomputed for the shipped default configuration.",
+      },
+      {
+        question: "Does OntoSmith use OWL reasoning?",
+        answer:
+          "README calls the ontology a flat extraction contract with no class hierarchy, inheritance, or logical axioms, and states it is not an OWL ontology editor.",
+      },
+      {
+        question: "What do I need to run OntoSmith?",
+        answer:
+          "README: pip install ontosmith and ontosmith profile examples/corpus runs without an API key. Live builds need an LLM connection, Linux or WSL2, and Neo4j 5.x for graph writes.",
+      },
+    ],
+    metaTitle: "OntoSmith: ontology-first knowledge graphs judged by Jev",
+    metaDescription:
+      "OntoSmith builds Neo4j graphs under human-approved ontologies; Jev judges triples. Whitepaper: raw P 0.57, corrected P 0.91 on Tier-1 build. MIT, 305 stars.",
+  },
+
   "qwenaudio-qwen-audio-jev": {
     slug: "qwenaudio-qwen-audio-jev",
     status: "published",
