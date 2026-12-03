@@ -15894,7 +15894,7 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
     slug: "alexjcomeau-marmalade",
     status: "published",
     problem:
-      "Paid AEO and GEO dashboards quote which brands AI recommends; docs/compare.md says paid AEO dashboards start around $144 a month in the author's 26 Nov 2026 comparison.",
+      "Paid AEO and GEO dashboards track which brands AI recommends for a monthly fee; in the author's 26 Nov 2026 comparison (docs/compare.md), Jam's entry plan is $144 a month against about $4.80 on Marmalade.",
     targetUser:
       "Marketers and founders who want open source AI visibility tracking on their machine, with every answer stored, pay-per-ask engine calls, and Jev grading on mentions and recommendations.",
     overview:
@@ -15987,14 +15987,14 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
           "The author reports a second lookalike check on 2 Dec 2026 where one of six lookalikes scored 0.81 and would have counted. docs/judging.md says the mention check was tuned on CRM and product analytics answers only, not other topics or languages.",
       },
       {
-        question: "What does the README say about cost versus Jam?",
+        question: "How does Marmalade's cost compare with Jam?",
         answer:
           "README cites about $4.80 a month for 50 questions on six engines weekly. docs/compare.md (26 Nov 2026) compares that shape to Jam Starting out at $144 a month on the vendor pricing page that day. Re-run marmalade cost before you quote current vendor prices.",
       },
     ],
     metaTitle: "Marmalade: open source AEO tracker graded by Jev",
     metaDescription:
-      "Marmalade: seven-engine buyer questions, local answers, Jev 1.14 grading. MIT, 84 stars. Author compares weekly cost to Jam on 26 Nov 2026 per docs/compare.md.",
+      "Marmalade: seven-engine buyer questions, local answers, Jev 1.14 grading. MIT, 84 stars. Author compares monthly cost to Jam (26 Nov 2026).",
   },
 
   "dongbumlee-ontosmith": {
@@ -16102,5 +16102,263 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
     metaTitle: "OntoSmith: ontology-first knowledge graphs judged by Jev",
     metaDescription:
       "OntoSmith builds Neo4j graphs under human-approved ontologies; Jev judges triples. Whitepaper: raw P 0.57, corrected P 0.91 on Tier-1 build. MIT, 305 stars.",
+  },
+
+  "qwenaudio-qwen-audio-jev": {
+    slug: "qwenaudio-qwen-audio-jev",
+    status: "published",
+    problem:
+      "Audio agents need calibrated choice, noul, and score outputs from clips and waveforms, but autoregressive answer decoding and free-text parsing add latency and break explicit answer spaces.",
+    targetUser:
+      "Researchers and engineers on Linux with a CUDA GPU who want the official Qwen Audio Team MIT inference stack, Hugging Face Qwen-Audio-3.1-Jev or Qwen-Audio-3.1-Jev-Tiny checkpoints, and author-reported benchmark tables for speech, sound, and music decisions.",
+    overview:
+      "Qwen-Audio-Jev (github.com/QwenAudio/Qwen-Audio-Jev?ref=jev.aitools.fyi, MIT) turns audio, a natural-language question, and an explicit answer space into a structured decision. Dedicated Choice, Noul, and Score heads return probabilities or a rating in one question-conditioned forward pass, without autoregressive answer generation or free-text parsing. Architecture pieces are an audio encoder, an audio-to-language adaptor, a language backbone, and those decision heads; both variants omit the AR text output head. Qwen-Audio-3.1-Jev pairs an audio encoder of about 636M parameters with Qwen3.5-35B-A3B MoE (about 35B total, about 3B active parameters per token). Qwen-Audio-3.1-Jev-Tiny pairs an encoder of about 160M with dense Qwen3.5-0.8B and supports full-clip inference plus causal streaming decisions every 160 ms. The QwenAudio GitHub org is the official Qwen Audio and FunASR team surface (funasr.com; FunResearch documents Alibaba Group affiliation). Weights are linked from docs/huggingface.md to FunAudioLLM/Qwen-Audio-3.1-Jev and FunAudioLLM/Qwen-Audio-3.1-Jev-Tiny on Hugging Face; follow each model card for the weight license. Runtime per docs/environment.md: Linux, Python 3.10 to 3.12, matching CUDA PyTorch and TorchAudio, Transformers 5.3.0, one visible CUDA GPU per process. docs/environment.md lists BF16 weight sizes about 64.9 GiB (Qwen-Audio-3.1-Jev) and about 1.73 GiB (Qwen-Audio-3.1-Jev-Tiny), weights only; runtime memory is higher. The paper abstract on arxiv.org/abs/2610.21614 (published 15 Oct 2026, updated 22 Oct 2026) says the work augments Qwen-Audio-3.1-ASR-Flash-Next with a dedicated Jev decision head and evaluates across 18 benchmarks. The README Performance section reports benchmark accuracies for both variants. Public GitHub repository QwenAudio/Qwen-Audio-Jev was created 2026-11-29 and had 35 stars and 3 forks when checked 2026-11-30. Interactive demo at https://qwenaudio.github.io/qwen-audio-jev/?ref=jev.aitools.fyi has recorded predictions for ten complete-audio cases and two streaming cases. This directory is not affiliated with Alibaba, Qwen, or TypeSafe.",
+    creator: {
+      name: "Qwen Audio Team",
+      handle: "QwenAudio",
+      githubUrl: "https://github.com/QwenAudio",
+      company: "Alibaba Group",
+      companyUrl: "https://www.funasr.com",
+    },
+    jevUsage: {
+      flowRole:
+        "Audio-conditioned decision readout: one forward pass maps encoder plus question plus answer specification to Choice, Noul, or Score logits without answer-token decoding",
+      primitives: ["Choice", "Score", "Noul"],
+      stateIn:
+        "Audio input (file or waveform packet per examples/README), natural-language instructions, and explicit criteria for choice, proposition for noul, or ordered levels for score",
+      decisionOut:
+        "Candidate probabilities, proposition probability 0 to 1, or level probabilities with expected index per README task table; Tiny streaming emits speech activity and rolling SNR every 160 ms",
+      flowSteps: [
+        "Clone the repository, run scripts/setup_hf.py, and activate the venv per README quick start",
+        "Download a complete local HF Jev directory for Qwen-Audio-3.1-Jev or Qwen-Audio-3.1-Jev-Tiny per docs/huggingface.md",
+        "Export JEV_CHECKPOINT and CUDA_VISIBLE_DEVICES=0, then run qwen-audio-jev --input examples/choice.json",
+        "Use examples/TASKS.md and the interactive demo for Choice, Noul, Score, and Tiny streaming patterns",
+        "Read docs/benchmarks.md and the demo benchmark section before citing full metric tables",
+      ],
+      sourcedMetrics: [
+        {
+          claim:
+            "README Performance benchmark table: Audio QA / MMAU Full accuracy Qwen-Audio-3.1-Jev 79.23%, Qwen-Audio-3.1-Jev-Tiny 71.79%; spoken-language understanding / MMSU accuracy 82.38% and 66.58%; speaker verification / VoxCeleb1-O accuracy 94.20% and 93.23%; overall speech quality / NISQA Pearson 0.8164 and 0.8057; streaming speech activity / AISHELL-4 accuracy Qwen-Audio-3.1-Jev-Tiny 92.03%; streaming rolling SNR ordinal MAE Tiny 0.6348 levels.",
+          source: "github.com/QwenAudio/Qwen-Audio-Jev README Performance section",
+        },
+        {
+          claim:
+            "docs/environment.md lists BF16 weight sizes about 64.9 GiB (Qwen-Audio-3.1-Jev) and about 1.73 GiB (Qwen-Audio-3.1-Jev-Tiny), weights only.",
+          source: "github.com/QwenAudio/Qwen-Audio-Jev docs/environment.md",
+        },
+        {
+          claim:
+            "Paper abstract describes augmenting Qwen-Audio-3.1-ASR-Flash-Next with a dedicated Jev decision head and evaluation across 18 benchmarks.",
+          source: "arxiv.org/abs/2610.21614 abstract",
+        },
+        {
+          claim:
+            "Public GitHub repository QwenAudio/Qwen-Audio-Jev had 35 stars and 3 forks when checked 2026-11-30; created 2026-11-29.",
+          source: "GitHub API, 2026-11-30",
+        },
+      ],
+    },
+    howJevIsUsed:
+      "Qwen-Audio-Jev is a trained audio decision checkpoint from the Qwen Audio Team, not hosted api.typesafe.ai. tencent-wepocketmodel is a local vision-language pocket model that bundles embeddings, generation, and typed decisions; it is not an audio-native decision head. liuziyu77-valen scores multimodal frames with a shared Qwen3.5 decision head but does not ship this audio encoder stack. native-bond-lab-jev-interaction routes hosted Jev for voice turn-taking and overlap; it is integration glue, not Alibaba training weights. moritzkremb-jev-voice-browser drives a Playwright voice browser with hosted Jev. SihanLv/AudioJev-Inference is a different earlier community library and is not the same project. Cite github.com/QwenAudio/Qwen-Audio-Jev?ref=jev.aitools.fyi, arxiv.org/abs/2610.21614?ref=jev.aitools.fyi, and the demo at qwenaudio.github.io/qwen-audio-jev?ref=jev.aitools.fyi.",
+    keyFeatures: [
+      "Choice, Noul, and Score heads with no AR text output head",
+      "Qwen-Audio-3.1-Jev (~636M encoder plus Qwen3.5-35B-A3B MoE) and Qwen-Audio-3.1-Jev-Tiny (~160M plus Qwen3.5-0.8B)",
+      "Tiny causal streaming decisions every 160 ms for VAD and rolling SNR",
+      "MIT repository; HF weights at FunAudioLLM/Qwen-Audio-3.1-Jev and FunAudioLLM/Qwen-Audio-3.1-Jev-Tiny per docs/huggingface.md",
+      "CLI, Python API, batch examples, and interactive demo with ten full-clip plus two streaming cases",
+      "Task families across QA, verification, scene or intent classification, and quality scoring per README",
+    ],
+    stack: [
+      "Linux",
+      "Python 3.10 to 3.12",
+      "CUDA PyTorch and TorchAudio",
+      "Transformers 5.3.0",
+      "Hugging Face safetensors checkpoints",
+      "Single visible CUDA GPU per process",
+    ],
+    links: {
+      repo: "https://github.com/QwenAudio/Qwen-Audio-Jev",
+      docs: "https://arxiv.org/abs/2610.21614",
+      demo: "https://qwenaudio.github.io/qwen-audio-jev/",
+      website: "https://qwenaudio.github.io/qwen-audio-jev/",
+    },
+    pricingNote:
+      "MIT inference code; weight licenses follow each Hugging Face model card for FunAudioLLM/Qwen-Audio-3.1-Jev and FunAudioLLM/Qwen-Audio-3.1-Jev-Tiny linked from docs/huggingface.md. You pay for GPU hardware, downloads, and electricity. No Alibaba or TypeSafe bill from this listing.",
+    firstSeen: "2026-11-30",
+    relatedSlugs: [
+      "tencent-wepocketmodel",
+      "liuziyu77-valen",
+      "native-bond-lab-jev-interaction",
+      "moritzkremb-jev-voice-browser",
+    ],
+    relatedLearnSlugs: ["system-one", "jev-vs-llm-classification", "where-to-run-jev"],
+    faq: [
+      {
+        question: "Is Qwen-Audio-Jev the same as hosted TypeSafe Jev?",
+        answer:
+          "No. This is the official Qwen Audio Team open MIT release with native audio decision heads. It is independent of api.typesafe.ai.",
+      },
+      {
+        question: "Where do I download weights?",
+        answer:
+          "docs/huggingface.md points to FunAudioLLM/Qwen-Audio-3.1-Jev and FunAudioLLM/Qwen-Audio-3.1-Jev-Tiny on Hugging Face. Follow each model card for the weight license.",
+      },
+      {
+        question: "How is this different from WePM or Valen?",
+        answer:
+          "WePocketModel unifies on-device vision-language embeddings, generation, and decisions. Valen trains multimodal Qwen3.5 decision heads for images and video. Qwen-Audio-Jev is audio-first with dedicated encoder and streaming Tiny variants.",
+      },
+      {
+        question: "Does Tiny support streaming?",
+        answer:
+          "README documents causal streaming decisions every 160 ms for speech activity and rolling SNR, with examples under examples/TASKS.md and two streaming cases on the demo page.",
+      },
+      {
+        question: "Did the authors publish end-to-end request latency?",
+        answer:
+          "The README sections cited here report benchmark accuracies and weight sizes, not end-to-end HTTP or CLI request times. Re-measure on your GPU before production SLAs.",
+      },
+    ],
+    metaTitle: "Qwen-Audio-Jev: typed decisions from audio",
+    metaDescription:
+      "QwenAudio Qwen-Audio-Jev MIT: audio to Choice, Noul, Score in one pass. Authors report MMAU 79.23% for Qwen-Audio-3.1-Jev. Tiny streams every 160 ms. Nov 2026.",
+  },
+
+  "sqwishai-ippon": {
+    slug: "sqwishai-ippon",
+    status: "published",
+    problem:
+      "Mac developers want calibrated System One probabilities for text, images, audio, and video without sending agent traffic to a cloud API, but general LLM runtimes rewrite prompts or drift from creators' decision code.",
+    targetUser:
+      "Apple silicon Mac users on Python 3.11+ who want a local ippon CLI, Decider API, background server, and agent hooks (Claude Code, Codex, Cursor, OpenCode, Pi, Hermes, MCP) with README-published timings on an M5 Pro.",
+    overview:
+      "ippon (github.com/sqwishai/ippon?ref=jev.aitools.fyi, Apache-2.0 for the runtime) is a Mac-native runtime for local decision models covering text, images, audio, and video. Nothing in the local path is sent to a cloud API. Python 3.11+, macOS on Apple silicon only (README does not document Linux or Intel Mac support). Install via curl https://sqwish.ai/ippon/install.sh (README mirrors raw GitHub). CLI, Python Decider API, background server, and hooks for agent harnesses plus MCP. README examples use System One shaped JSON (state plus noul, choice, and score questions). Catalog includes Sqwish Kettei Core (3.7B) and Kettei Dot (0.9B) under Kettei Community Model License 1.0, and third-party models named in the README (GLiDE, Strands-Decider, Kev, Jeff, AutoTrust, H2O-Lightning, pplx-decider flash, Torchcast, Clef-Flash, elephant-1, Liquid d1-2B and d1-Omni-2B, d3-mini and d3-flash). Weight licences stay with each creator; the README says Jeff's weights do not allow commercial use. Optional :q8 8-bit builds. README says every build is checked against its creator's own code with published tolerances. Larger hosted Kettei models are on console.sqwish.ai; this listing focuses on the local runtime. Public GitHub repository sqwishai/ippon was created 2026-11-24 and had 64 stars and 2 forks when checked 2026-11-30. This directory is not affiliated with TypeSafe or Sqwish beyond independent listing.",
+    creator: {
+      name: "Sqwish Labs",
+      handle: "sqwishai",
+      githubUrl: "https://github.com/sqwishai",
+      companyUrl: "https://sqwish.ai",
+    },
+    jevUsage: {
+      flowRole:
+        "Local System One runtime on Apple GPU: one ippon decide or Decider.load scores batched noul, choice, and score questions on downloaded checkpoints",
+      primitives: ["Choice", "Score", "Noul"],
+      stateIn:
+        "System One JSON with state text or media paths; CLI flags --image, --audio, or --video per README quick start",
+      decisionOut:
+        "Per-question probabilities matching creator tolerances documented in docs/accuracy.md; server mode for shared agent sessions",
+      flowSteps: [
+        "Install with sqwish.ai/ippon/install.sh or pip install ippon on Apple silicon",
+        "ippon setup to download a model (Kettei Core, Clef-Flash, d1-Omni-2B, or others from the README table)",
+        "Run ippon decide MODEL request.json --server or Decider.load in Python",
+        "Optional ippon setup hooks for Claude Code, Codex, Cursor, OpenCode, Pi, or Hermes; Cursor uses ippon mcp",
+        "ippon doctor checks Mac readiness; docs/benchmarks.md holds methods for speed comparisons",
+      ],
+      sourcedMetrics: [
+        {
+          claim:
+            "README opening bullets on an M5 Pro: down to 15 ms for 100 tokens of text, 39 ms for 10 s of audio, 249 ms for a 1 MP image, and under 1 s for a 4 s 720p video.",
+          source: "github.com/sqwishai/ippon README opening bullets",
+        },
+        {
+          claim:
+            "Authors report, averaged over every model and workload they timed: 4x faster than models' own code (up to 41x), 3.4x faster than llama.cpp (up to 24x), 55% faster than oMLX (up to 11x), 34% faster than Ollama (up to 2.9x); same probabilities as creators' code where Ollama drifts up to 16x further; 45% less memory than Ollama on average (up to 68% less).",
+          source: "github.com/sqwishai/ippon README opening bullets",
+        },
+        {
+          claim:
+            "41-turn agent loop on Clef-Flash 9B, 48 GB M5 Pro: ippon 8.1 s (about 140 ms a message), Ollama 14.2 s, oMLX 148 s, llama.cpp 207 s, creator's code 559 s.",
+          source: "github.com/sqwishai/ippon README Highlights agent-loop caption",
+        },
+        {
+          claim:
+            "Claude Code demo caption: 8 subagents on one local Kettei Core server, 4,278 openai/codex issues and 5,991 comments, 30,807 questions, 70 ms median, 73% cache reuse.",
+          source: "github.com/sqwishai/ippon README Claude Code GIF caption",
+        },
+        {
+          claim:
+            "Typical-call table (~500 tokens with 3 questions) on M5 Pro: Kettei Core 183 ms typical, 44 ms same context again, 48 ms context grown, 12.0 req/s with 16 clients; Kettei Dot 51 / 14 / 16 ms and 46.4 req/s.",
+          source: "github.com/sqwishai/ippon README Speed section text table",
+        },
+        {
+          claim:
+            "d1-Omni-2B: a question about 10 seconds of audio takes 39 ms on ippon, 70 ms in Liquid's code on the same checkpoint, 76 ms on llama.cpp with the same Q8_0 file.",
+          source: "github.com/sqwishai/ippon README audio section",
+        },
+        {
+          claim:
+            "Memory section: on the same builds, Ollama needs 80% more peak memory than ippon while answering; oMLX needs 10% more.",
+          source: "github.com/sqwishai/ippon README Memory section",
+        },
+        {
+          claim:
+            "Public GitHub repository sqwishai/ippon had 64 stars and 2 forks when checked 2026-11-30; created 2026-11-24.",
+          source: "GitHub API, 2026-11-30",
+        },
+      ],
+    },
+    howJevIsUsed:
+      "ippon is Mac-native decision runtime packaging, not a new weight family and not official TypeSafe infrastructure despite README mentions of TypeSafe, Perplexity, and SGLang APIs for hosted paths. mode-io-vllm-jev is a vLLM plugin that is Linux-first with a narrower Apple MLX path for supported Hugging Face checkpoints. ollaya-dev-ollaya is a Rust pull-and-serve ONNX daemon on port 11435. githubnext-localjev bridges System One HTTP to oMLX chat JSON; its README says probabilities are not a native logit read. ippon publishes head-to-head tables against Ollama, oMLX, llama.cpp, and creator code on the same builds. Cite github.com/sqwishai/ippon?ref=jev.aitools.fyi and sqwish.ai/blog/ippon?ref=jev.aitools.fyi.",
+    keyFeatures: [
+      "Apple silicon only local path with text, image, audio, and video inputs",
+      "Kettei Core and Kettei Dot plus README third-party decision catalog",
+      "CLI, Decider Python API, background serve, and agent harness hooks",
+      "MCP server and install.sh one-liner from sqwish.ai",
+      "Optional :q8 builds; per-model licence display before download",
+      "docs/benchmarks.md methods with per-model charts in README",
+    ],
+    stack: [
+      "Python 3.11+",
+      "macOS Apple silicon",
+      "MLX and Metal",
+      "Apache-2.0 runtime",
+      "System One JSON requests",
+      "Optional Rust toolchain for source installs",
+    ],
+    links: {
+      repo: "https://github.com/sqwishai/ippon",
+      docs: "https://github.com/sqwishai/ippon/blob/main/docs/benchmarks.md",
+      demo: "https://sqwish.ai/blog/ippon",
+      website: "https://sqwish.ai",
+    },
+    pricingNote:
+      "Apache-2.0 ippon runtime; each model keeps its creator licence (Jeff non-commercial per README). Local inference spends your Mac hardware only. console.sqwish.ai hosts larger Kettei SKUs separately.",
+    firstSeen: "2026-11-30",
+    relatedSlugs: [
+      "mode-io-vllm-jev",
+      "ollaya-dev-ollaya",
+      "githubnext-localjev",
+    ],
+    relatedLearnSlugs: ["system-one", "where-to-run-jev"],
+    faq: [
+      {
+        question: "Does ippon run on Linux or Intel Mac?",
+        answer:
+          "README badges and install docs target macOS on Apple silicon with Python 3.11+. Do not assume Linux or Intel support from this listing.",
+      },
+      {
+        question: "Is ippon official TypeSafe infrastructure?",
+        answer:
+          "No. ippon can call local models and README mentions hosted TypeSafe, Perplexity, and SGLang APIs as optional integrations. This directory is independent.",
+      },
+      {
+        question: "How is ippon different from vLLM Jev or ollaya?",
+        answer:
+          "mode-io-vllm-jev wraps Hugging Face checkpoints in vLLM on Linux NVIDIA with a Mac MLX path for fewer models. ollaya pulls ONNX graphs behind port 11435. ippon is a Mac-native runtime with published races against Ollama and oMLX on shared builds.",
+      },
+      {
+        question: "How is ippon different from LocalJev?",
+        answer:
+          "githubnext-localjev proxies System One to oMLX DiffusionGemma chat JSON. ippon serves native decision builds and documents parity checks against each creator's code.",
+      },
+      {
+        question: "Which hardware do the README speed tables use?",
+        answer:
+          "Most cited tables name a 48 GB Apple M5 Pro. Hero timings and typical-call rows are author-reported on that class of hardware; re-measure on your Mac.",
+      },
+    ],
+    metaTitle: "ippon: local decision models on Apple silicon",
+    metaDescription:
+      "sqwishai/ippon Apache-2.0: Mac runtime for System One text, image, audio, video. Authors report 15 ms text on M5 Pro. Kettei, Clef, MCP. Nov 2026.",
   },
 };

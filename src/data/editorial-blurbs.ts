@@ -343,6 +343,10 @@ export const editorialBlurbsBySlug: Record<string, string> = {
     "Seven engines answer the questions buyers actually ask, every reply lands on your disk, and Jev grades whether a mention counts before you rewrite a page. The author priced weekly scans in cents and left competitor rows dated 26 Nov 2026 on purpose.",
   "dongbumlee-ontosmith":
     "Approve the flat ontology first, let cheap models propose, and only write triples Jev certifies with a span still attached. The whitepaper keeps raw and corrected Re-DocRED scores side by side so nobody mistakes the shipped default for the measured 3,902-triple build.",
+  "qwenaudio-qwen-audio-jev":
+    "Official Qwen Audio Team release: feed a clip, a plain question, and explicit candidates, get Choice, Noul, or Score logits in one pass with no answer-token decode. Qwen-Audio-3.1-Jev for heavy CUDA jobs, the Tiny variant for 160 ms streaming VAD; benchmark numbers are in the README and on the demo page.",
+  "sqwishai-ippon":
+    "Sqwish ships a Mac-only decision runtime that keeps text, screenshots, audio, and video on Metal with published races against Ollama, oMLX, and llama.cpp. Kettei Core or Dot locally, Clef and Kev when you pull them; agent harness hooks and MCP, but nothing here is TypeSafe infrastructure.",
 };
 
 export function getHandwrittenEditorialBlurb(slug: string): string | undefined {
