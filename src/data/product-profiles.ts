@@ -15894,7 +15894,7 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
     slug: "alexjcomeau-marmalade",
     status: "published",
     problem:
-      "Paid AEO and GEO dashboards quote which brands AI recommends, but the bill is hundreds a month and the scoring often hides inside opaque parsing.",
+      "Paid AEO and GEO dashboards quote which brands AI recommends; docs/compare.md says paid AEO dashboards start around $144 a month in the author's 26 Nov 2026 comparison.",
     targetUser:
       "Marketers and founders who want open source AI visibility tracking on their machine, with every answer stored, pay-per-ask engine calls, and Jev grading on mentions and recommendations.",
     overview:
@@ -15907,7 +15907,7 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
     jevUsage: {
       flowRole:
         "Per-answer grading via Treg openrouter.ai-judge.decide on typesafe/jev-1.14: brand mention, tone, recommendation, competitor class, and facts.md accuracy",
-      primitives: ["Choice", "Score", "Noul"],
+      primitives: ["Choice", "Noul"],
       stateIn:
         "The buyer question, tracked brands with domains, first 3,000 characters of facts.md, first 6,000 characters of the engine answer (quoted evidence).",
       decisionOut:
@@ -15927,7 +15927,7 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
         },
         {
           claim:
-            "docs/judging.md, tuning on 69 real CRM and product analytics answers, 27 Nov 2026: 255 real mentions all scored 0.8 or more. Lookalike test: first pass each of six scored 0.2 or less; second pass 2 Dec 2026 scored 0.05, 0.06, 0.32, 0.41, 0.43, 0.81 (Copper prices would have counted). Author says not measured on other topics or languages.",
+            "docs/judging.md, tuning on 69 real CRM and product analytics answers, 27 Nov 2026: 255 real mentions all scored 0.8 or more. Lookalike test: first pass each of six scored 0.2 or less; second pass 2 Dec 2026 scored 0.05, 0.06, 0.32, 0.41, 0.43, 0.81; one of six lookalikes scored 0.81 and would have counted. Author says not measured on other topics or languages.",
           source: "github.com/AlexjComeau/marmalade docs/judging.md",
         },
         {
@@ -15984,7 +15984,7 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
       {
         question: "Can a lookalike brand name slip through?",
         answer:
-          "The author reports a second lookalike check on 2 Dec 2026 where Copper prices scored 0.81 and would have counted. docs/judging.md says the mention check was tuned on CRM and product analytics answers only, not other topics or languages.",
+          "The author reports a second lookalike check on 2 Dec 2026 where one of six lookalikes scored 0.81 and would have counted. docs/judging.md says the mention check was tuned on CRM and product analytics answers only, not other topics or languages.",
       },
       {
         question: "What does the README say about cost versus Jam?",
@@ -15994,7 +15994,7 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
     ],
     metaTitle: "Marmalade: open source AEO tracker graded by Jev",
     metaDescription:
-      "Marmalade asks seven AI engines buyer questions, stores answers, and grades with Jev 1.14. MIT, 84 stars. README compares weekly cost to Jam on 26 Nov 2026.",
+      "Marmalade: seven-engine buyer questions, local answers, Jev 1.14 grading. MIT, 84 stars. Author compares weekly cost to Jam on 26 Nov 2026 per docs/compare.md.",
   },
 
   "dongbumlee-ontosmith": {
@@ -16014,7 +16014,7 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
     jevUsage: {
       flowRole:
         "Pinned precision judge (typesafe/jev-1.13 in reference profile) scoring candidate triples against pack definitions; not a generator",
-      primitives: ["Choice", "Noul"],
+      primitives: ["Score"],
       stateIn:
         "Candidate triple with evidence span and pack type definitions; proposer and pair-judge tiers are separate from Jev per whitepaper sections 3.2 and 4.1.",
       decisionOut:
@@ -16034,13 +16034,13 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
         },
         {
           claim:
-            "Shipped default (max_dist=1 + REC): 52,463 pairs, about $35.06 projected, recall 0.1884 estimated. Whitepaper says corrected scores describe the measured 3,902-triple sentence-window build, not the shipped default. One pre-registered criterion failed; rejected configs published.",
-          source: "docs/whitepaper.md sections 5.5 to 5.6",
+            "Whitepaper section 5.6 shipped default (max_dist=1 + REC): 52,463 pairs, about $35.06 projected, recall 0.1884 estimated. Corrected scores describe the measured 3,902-triple sentence-window build, not the shipped default. One pre-registered criterion failed; rejected configs published.",
+          source: "docs/whitepaper.md section 5.6",
         },
         {
           claim:
-            "README Legal pack example: one CUAD supply agreement built into 42 entities and 77 Tier-1 triples. Whitepaper section 5: no Jev-versus-frontier judgment bake-off was run.",
-          source: "README and docs/whitepaper.md",
+            "README Legal pack example: the two parties' neighborhood in one CUAD supply agreement, 42 entities and 77 Tier-1 triples. Whitepaper section 4.1: no Jev-versus-frontier judgment comparison is in this record.",
+          source: "README and docs/whitepaper.md sections 4.1 and 5",
         },
         {
           claim:
@@ -16094,7 +16094,7 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
           "README calls the ontology a flat extraction contract with no class hierarchy, inheritance, or logical axioms, and states it is not an OWL ontology editor.",
       },
       {
-        question: "What hardware does step 1 need?",
+        question: "What do I need to run OntoSmith?",
         answer:
           "README: pip install ontosmith and ontosmith profile examples/corpus runs without an API key. Live builds need an LLM connection, Linux or WSL2, and Neo4j 5.x for graph writes.",
       },

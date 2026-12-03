@@ -72,7 +72,7 @@
     "lastmod": "2026-09-29"
   },
   "/apps/alexjcomeau-marmalade": {
-    "hash": "ade0d0ba9774a56b1432886df9bd244c626ef833614a2f9ffd5d86c141dab9ba",
+    "hash": "86160e86fb89c7f9728cb52a6134ee1bf8b53b60e04cfc8841d0d0568586a384",
     "lastmod": "2026-12-03"
   },
   "/apps/anishfn-shapeshift": {
@@ -548,7 +548,7 @@
     "lastmod": "2026-11-18"
   },
   "/categories/integrations": {
-    "hash": "f1e66b3054ac39d245af53900fba9fc2c95ff4886bf87e8549d707c5f5fc4e13",
+    "hash": "dd97778293b9893ba48275b00c97909ef984911f27e666e94ccb2dbccb36fcf5",
     "lastmod": "2026-12-03"
   },
   "/categories/official": {
@@ -1088,7 +1088,7 @@
     "lastmod": "2026-09-17"
   },
   "/tools/dongbumlee-ontosmith": {
-    "hash": "c91d241f2c6d04e5a90d14088bd83710ef61ea4f7adde604f5735cabf2fbda2a",
+    "hash": "58ce225468bc559d67cf64bd35fdf7afbd7c99e6df655e6ad64165206202d445",
     "lastmod": "2026-12-03"
   },
   "/tools/dorkitude-webctl": {

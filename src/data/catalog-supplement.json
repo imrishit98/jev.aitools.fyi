@@ -2961,7 +2961,7 @@
     "slug": "dongbumlee-ontosmith",
     "title": "OntoSmith",
     "oneLiner": "Ontology-first knowledge-graph builder: human-approved flat schema, proposer plus pinned Jev judge, Neo4j 5.x output with evidence spans.",
-    "description": "OntoSmith (github.com/Dongbumlee/ontosmith, MIT, Python 3.11+, PyPI ontosmith) designs packs, separates proposing from judging, and writes Tier-1 triples to Neo4j. Whitepaper flagship Re-DocRED build: raw P 0.5723, corrected P 0.9110 on Tier-1 census. Legal CUAD example: 42 entities, 77 triples. 305 stars on 2026-12-03.",
+    "description": "OntoSmith (github.com/Dongbumlee/ontosmith, MIT, Python 3.11+, PyPI ontosmith) designs packs, separates proposing from judging, and writes Tier-1 triples to Neo4j. Whitepaper flagship Re-DocRED build: raw P 0.5723 (census), corrected P 0.9110 (machine-adjudicated sample estimate) on the measured 3,902-triple build. Legal CUAD example: the two parties' neighborhood in one CUAD supply agreement, 42 entities and 77 Tier-1 triples. 305 stars on 2026-12-03.",
     "category": "integrations",
     "tags": ["integrations", "knowledge-graph", "neo4j", "ontology", "open-source"],
     "language": "Python",
