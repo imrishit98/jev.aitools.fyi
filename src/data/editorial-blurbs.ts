@@ -339,6 +339,10 @@ export const editorialBlurbsBySlug: Record<string, string> = {
     "Write UI regressions like READMEs in YAML, let Jev pick indexed controls without selectors, and ship Allure rows that show probabilities and click coordinates. Forked from Browser Use ultrafast, tuned for pytest verdicts instead of the model declaring done.",
   "tencent-wepocketmodel":
     "Tencent's fresh WePM drop keeps embeddings, chatty generation, and SystemOne decisions in one resident 4B backbone so your phone or laptop is not juggling three vision stacks. Author tables lead decision averages and HCD math; grab MLX or GGUF paths before you quote Valen-only or Clef-hosted comparisons.",
+  "alexjcomeau-marmalade":
+    "Seven engines answer the questions buyers actually ask, every reply lands on your disk, and Jev grades whether a mention counts before you rewrite a page. The author priced weekly scans in cents and left competitor rows dated 26 Nov 2026 on purpose.",
+  "dongbumlee-ontosmith":
+    "Approve the flat ontology first, let cheap models propose, and only write triples Jev certifies with a span still attached. The whitepaper keeps raw and corrected Re-DocRED scores side by side so nobody mistakes the shipped default for the measured 3,902-triple build.",
 };
 
 export function getHandwrittenEditorialBlurb(slug: string): string | undefined {

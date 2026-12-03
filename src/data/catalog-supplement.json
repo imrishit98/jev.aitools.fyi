@@ -2937,5 +2937,43 @@
     "sourcePlatform": "github",
     "detailPage": true,
     "updatedAt": "2026-11-27"
+  },
+  {
+    "slug": "alexjcomeau-marmalade",
+    "title": "Marmalade",
+    "oneLiner": "Open source AEO tracker: seven AI engines answer buyer questions, answers stay local, and Jev 1.14 grades mentions, tone, and recommendations.",
+    "description": "Marmalade (github.com/AlexjComeau/marmalade, MIT, Python 3.12+, PyPI marmalade-ai) asks ChatGPT, Gemini, Perplexity, and four other engines what buyers ask, stores replies, and ranks a fix plan. Treg or OpenRouter keys; Jev via openrouter.ai-judge.decide. Free audit; schedule and webhooks. 84 stars on 2026-12-03. Distinct from jev-seo crawl audits.",
+    "category": "applications",
+    "tags": ["applications", "seo", "aeo", "monitoring", "open-source"],
+    "language": "Python",
+    "stars": 84,
+    "url": "https://github.com/AlexjComeau/marmalade",
+    "repoUrl": "https://github.com/AlexjComeau/marmalade",
+    "demoUrl": "https://alexjcomeau.github.io/marmalade/",
+    "badges": ["has-demo"],
+    "creatorHandle": "AlexjComeau",
+    "creatorName": "Alex Comeau",
+    "sourcePlatform": "github",
+    "detailPage": true,
+    "updatedAt": "2026-12-03"
+  },
+  {
+    "slug": "dongbumlee-ontosmith",
+    "title": "OntoSmith",
+    "oneLiner": "Ontology-first knowledge-graph builder: human-approved flat schema, proposer plus pinned Jev judge, Neo4j 5.x output with evidence spans.",
+    "description": "OntoSmith (github.com/Dongbumlee/ontosmith, MIT, Python 3.11+, PyPI ontosmith) designs packs, separates proposing from judging, and writes Tier-1 triples to Neo4j. Whitepaper flagship Re-DocRED build: raw P 0.5723, corrected P 0.9110 on Tier-1 census. Legal CUAD example: 42 entities, 77 triples. 305 stars on 2026-12-03.",
+    "category": "integrations",
+    "tags": ["integrations", "knowledge-graph", "neo4j", "ontology", "open-source"],
+    "language": "Python",
+    "stars": 305,
+    "url": "https://github.com/Dongbumlee/ontosmith",
+    "repoUrl": "https://github.com/Dongbumlee/ontosmith",
+    "demoUrl": "https://dongbumlee.github.io/ontosmith/",
+    "badges": ["has-demo"],
+    "creatorHandle": "Dongbumlee",
+    "creatorName": "Dongbum Lee",
+    "sourcePlatform": "github",
+    "detailPage": true,
+    "updatedAt": "2026-12-03"
   }
 ]

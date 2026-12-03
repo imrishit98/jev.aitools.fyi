@@ -71,6 +71,10 @@
     "hash": "b58917012fb36aedf61eb65998bceb48203ed39fc714c263317d225b409a9e33",
     "lastmod": "2026-09-29"
   },
+  "/apps/alexjcomeau-marmalade": {
+    "hash": "ade0d0ba9774a56b1432886df9bd244c626ef833614a2f9ffd5d86c141dab9ba",
+    "lastmod": "2026-12-03"
+  },
   "/apps/anishfn-shapeshift": {
     "hash": "2851de231500459cd64f1ec67430477b91218d08015f3e19638c128d27007a5a",
     "lastmod": "2026-09-30"
@@ -524,8 +528,8 @@
     "lastmod": "2026-11-21"
   },
   "/categories/applications": {
-    "hash": "6a0856314a00eea1608e9320a1e9866ebad92ebc597ac3905e77fb2608da0390",
-    "lastmod": "2026-11-24"
+    "hash": "aa050ecf871e2f9352ad3da0a8a7b636b20d53afaeec55d25829aa9f9a7be18d",
+    "lastmod": "2026-12-03"
   },
   "/categories/benchmarks": {
     "hash": "391d320120e7774249546bab0e2a4c231fe6e65fef1c111fa4eb55522ed88924",
@@ -544,8 +548,8 @@
     "lastmod": "2026-11-18"
   },
   "/categories/integrations": {
-    "hash": "02b9b4eaa453e4b37d5d0b6f5e920a25b8fd3d6491d4c607698127bc68672eea",
-    "lastmod": "2026-11-27"
+    "hash": "f1e66b3054ac39d245af53900fba9fc2c95ff4886bf87e8549d707c5f5fc4e13",
+    "lastmod": "2026-12-03"
   },
   "/categories/official": {
     "hash": "e741b8977e6836d0c76debb59360c03a847e48967cc79e31ea8cf720561c018e",
@@ -572,8 +576,8 @@
     "lastmod": "2026-11-03"
   },
   "/explore": {
-    "hash": "fe2ec4812ecf682ff2f7316c36e5f494e387d60f1feb6d1ccae9af22f7aec4d4",
-    "lastmod": "2026-11-27"
+    "hash": "17b6e6b2137ed4dbc5fe1fdb7e9e81786b124ff1faf2a5bddfd9e8f6a6ec9a74",
+    "lastmod": "2026-12-03"
   },
   "/for-agents": {
     "hash": "0c64922b780a4166e91fee1b32b7cf4294ddb657cc73245846f8f95d9287da28",
@@ -1082,6 +1086,10 @@
   "/tools/dommonte-n8n-nodes-typesafe-ai": {
     "hash": "d0b3ce88f760b6838193c81f6f15ce230b240c212a28679616fa756f7b526d3e",
     "lastmod": "2026-09-17"
+  },
+  "/tools/dongbumlee-ontosmith": {
+    "hash": "c91d241f2c6d04e5a90d14088bd83710ef61ea4f7adde604f5735cabf2fbda2a",
+    "lastmod": "2026-12-03"
   },
   "/tools/dorkitude-webctl": {
     "hash": "55fce09bfe652854e60abc0cd3c5221e54bee2b817e6b9b8b745ade0ec12d510",
