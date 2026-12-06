@@ -16361,4 +16361,235 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
     metaDescription:
       "sqwishai/ippon Apache-2.0: Mac runtime for System One text, image, audio, video. Authors report 15 ms text on M5 Pro. Kettei, Clef, MCP. Nov 2026.",
   },
+
+  "brendanh18-openstreetdrive": {
+    slug: "brendanh18-openstreetdrive",
+    status: "published",
+    problem:
+      "Driving demos compare models on vibes or pixels, while researchers lack a shared OpenStreetMap bench where Jev, LLMs, and a rules baseline see the same manoeuvres, controller, and emergency brake.",
+    targetUser:
+      "AI and robotics curious developers who want a browser or localhost 3D sim to replay Canadian challenges, road tests, and a seeded city suite with public leaderboard rows.",
+    overview:
+      "OpenStreetDrive (github.com/BrendanH18/OpenStreetDrive, MIT) is Brendan H's open source 3D driving simulator and benchmark on OpenStreetMap. It runs in the browser with no frontend build step; maps add traffic, cyclists, pedestrians, weather (dry, fog, rain, snow), time of day, and provincial road rules. Twelve neighbourhoods in eleven Canadian cities ship bundled. Sixty authored challenges, one compound drive, two provincial-style road tests (Class 5 Kitsilano, G2 Annex, with demerit sheets, not affiliated with any licensing authority), a seeded city suite, and free drive are available. Four driver types share the same loop: deterministic Rules, a decision model such as Jev, a chat LLM, or a custom JavaScript agent. The sim cycles every 650 ms (250 ms near a hazard): sense, propose, simulate each candidate 3 s ahead, screen for collisions and road rules, driver chooses, then controller plus emergency brake. Guarded track removes rule-breaking moves; open track flags them for driver judgment. Timeouts or invalid answers fall back to Rules and count against the run. README states research simulator only, not for controlling a real vehicle, and independent of TypeSafe AI. Public GitHub had 16 stars and 3 forks when checked 2026-12-07 (created 2026-09-18, pushed 2026-12-05). Browser demo and leaderboard with committed replays. Not affiliated with Brendan H or TypeSafe.",
+    creator: {
+      name: "Brendan H",
+      handle: "BrendanH18",
+      githubUrl: "https://github.com/BrendanH18",
+    },
+    jevUsage: {
+      flowRole:
+        "Decision provider among shared candidate manoeuvres after safety screening; same observations and controller as Rules and LLM drivers",
+      primitives: ["Choice"],
+      stateIn:
+        "Visible hazards, signal state, candidate manoeuvre table with forward simulation summaries, track mode (guarded vs open), and lesson context.",
+      decisionOut:
+        "Selected candidate id consumed by the controller; Rules fallback on timeout or invalid answer, counted against the run.",
+      flowSteps: [
+        "Simulator proposes manoeuvres and simulates 3 s ahead each tick",
+        "Safety filter removes collisions; guarded mode also removes rule breaks",
+        "Jev (TypeSafe or other decision providers) picks among eligible candidates",
+        "Controller and emergency brake execute regardless of model choice",
+        "Drives record for replay without an API key on the static demo",
+      ],
+      sourcedMetrics: [
+        {
+          claim:
+            "November 2026 legacy runs on guarded track: Jev (jev-1.14.0) passed 62/62 challenges and road tests; Claude Haiku 5.5 passed 61/62 (failed on-your-bumper); DeepSeek V4.1 Flash passed 61/62 (failed double-parked). Open track: Jev 62/62 with 8 flagged choices; Haiku 61/62 with 216 flagged choices. Own decisions: Jev 99.95%. Challenge cost: Jev $1.26, Haiku $4.07, DeepSeek $2.55.",
+          source: "github.com/BrendanH18/OpenStreetDrive README Results and docs/model-results.md",
+        },
+        {
+          claim:
+            "12-route dry Kitsilano city suite, suite v2, 3 Dec 2026: Rules 12/12, Claude Haiku 5.5 10/12, Jev 7/12 (November runs 3/12 and 2/12, mostly from an instruction bug fixed 3 Dec). Author notes 3 of Jev's 5 suite v2 failures came from instructions that kept the car from pulling over for an emergency vehicle; wording fixed afterwards and Jev passed those three in a separate check.",
+          source: "README Results, docs/validation/city-model-pilots.md",
+        },
+        {
+          claim:
+            "November 2026 measurement: in 55 of 60 challenges no guarded-allowed manoeuvre led to failure within 6 s, so guarded challenges mostly test the filter; open track and city suite test judgment.",
+          source: "docs/validation/driver-latitude-2026-11-14.md cited in README",
+        },
+        {
+          claim:
+            "On Brunswick Avenue (Round the van), Rules cleared the double-parked van in 33 s; DeepSeek chose stop on 577 of 674 calls though a safe pass was offered at least 55 times and timed out at three minutes.",
+          source: "README Results section",
+        },
+        {
+          claim:
+            "Local run: uv run openstreetdrive, Python 3.10+, typesafe-sdk dependency, localhost:8322. Default $1 budget per run (JEV_FSD_BUDGET_USD) and 240 model calls per minute (JEV_FSD_RPM). Rules works offline with no key.",
+          source: "README Run locally and Connecting a model",
+        },
+        {
+          claim:
+            "Public GitHub BrendanH18/OpenStreetDrive had 16 stars and 3 forks on 2026-12-07. Created 2026-09-18. MIT. Pushed 2026-12-05.",
+          source: "GitHub API 2026-12-07",
+        },
+      ],
+    },
+    howJevIsUsed:
+      "OpenStreetDrive is a multi-model Canadian driving benchmark, not a single-player FSD toy. standardagents-jevpilot is Justin Schroeder's Three.js homage where Jev picks symbolic steering paths on compact tables with no OpenStreetMap extracts, no sixty challenge suite, and no public LLM versus Jev leaderboard. OpenStreetDrive credits JevPilot as inspiration but adds real city maps, provincial rules, guarded versus open tracks, road tests, arena and bench tooling, and author-published rows for Jev, Haiku, DeepSeek, and Rules. Keep honest framing: author's November 2026 tables show Jev leading on scripted guarded challenges while Rules and Claude Haiku 5.5 led on the unscripted 12-route dry Kitsilano city suite (suite v2, 3 Dec 2026). Do not call Jev the best driver. Research simulator only; not for real vehicles; independent of TypeSafe. Cite github.com/BrendanH18/OpenStreetDrive, docs/model-results.md, and brendanh18.github.io/OpenStreetDrive/results.html.",
+    keyFeatures: [
+      "Browser 3D sim with no frontend build step; WebGL demo and recorded model replays",
+      "Sixty challenges plus compound drive and two provincial-style road tests",
+      "Twelve Canadian neighbourhoods, weather and time-of-day presets",
+      "Guarded vs open track, AI eyes overlay, two-minute replay buffer",
+      "Rules, Jev, LLM, and custom JS agents on shared observations",
+      "Public leaderboard, CI tests, ROADMAP and CHANGELOG",
+    ],
+    stack: [
+      "Python 3.10+ with uv and typesafe-sdk",
+      "Three.js renderer and static JS sim/brain/render stack",
+      "OpenStreetMap data (ODbL)",
+      "MIT",
+    ],
+    links: {
+      repo: "https://github.com/BrendanH18/OpenStreetDrive",
+      docs: "https://github.com/BrendanH18/OpenStreetDrive/blob/main/docs/model-results.md",
+      demo: "https://brendanh18.github.io/OpenStreetDrive/",
+      website: "https://brendanh18.github.io/OpenStreetDrive/results.html",
+    },
+    pricingNote:
+      "MIT code. Live model runs default to about $1 budget per run and provider billing when you connect Jev or LLMs locally; browser replays of recorded drives need no key.",
+    firstSeen: "2026-09-18",
+    relatedSlugs: ["standardagents-jevpilot"],
+    relatedLearnSlugs: ["use-cases", "system-one", "jev-vs-llm-classification"],
+    faq: [
+      {
+        question: "How is OpenStreetDrive different from JevPilot?",
+        answer:
+          "JevPilot is a single Three.js FSD-style toy with symbolic path Choice and a hosted credit demo. OpenStreetDrive benchmarks Jev, LLMs, and Rules on OpenStreetMap Canadian routes with sixty challenges, city suite, road tests, guarded vs open tracks, and a public leaderboard.",
+      },
+      {
+        question: "Did Jev win every benchmark the author published?",
+        answer:
+          "No. README Results show Jev passed 62/62 guarded challenges in November 2026 legacy runs while Rules passed 12/12 and Haiku 10/12 on the 12-route dry Kitsilano city suite (suite v2, 3 Dec 2026). Guarded challenges mostly test the safety filter; city suite and open track test judgment.",
+      },
+      {
+        question: "Can I run Jev without an API key in the browser?",
+        answer:
+          "Recorded model drives replay without a key on the hosted demo. Live Jev or LLM driving requires local uv run openstreetdrive and your provider key; Rules works offline with no key.",
+      },
+      {
+        question: "Is this affiliated with TypeSafe or a licensing authority?",
+        answer:
+          "README states the project is independent of TypeSafe AI and research-only, not for real vehicles. Road tests are styled on provincial exams but not affiliated with any licensing authority.",
+      },
+      {
+        question: "What changed in suite v2 for Jev?",
+        answer:
+          "docs/validation/city-model-pilots.md and README note an instruction bug fixed 3 Dec 2026 that had told models to hold at stop signs already passed; suite v2 reran Kitsilano city dry. Three emergency-vehicle pull-over wording failures were fixed in a separate check after the v2 run.",
+      },
+    ],
+    metaTitle: "OpenStreetDrive: driving benchmark for Jev and LLMs",
+    metaDescription:
+      "MIT OpenStreetDrive: OpenStreetMap 3D bench for Jev, LLMs, and Rules in Canada. Author Nov 2026: Jev 62/62 guarded; city suite v2: Rules/Haiku led. 16 stars.",
+  },
+
+  "austinaway-working-memory-jev": {
+    slug: "austinaway-working-memory-jev",
+    status: "published",
+    problem:
+      "Teachers lack a structured way to see where a reading passage may ask learners to hold too many ideas at once, beyond readability formulas that ignore element interactivity.",
+    targetUser:
+      "Educators and instructional designers with a TypeSafe Jev API key who want a localhost Passage UI to review English instructional text against a 1 to 5 working memory slot budget.",
+    overview:
+      "Passage (github.com/AustinAWay/Working-Memory-Jev) is AustinAWay's experimental teaching aid that estimates where instructional text may overload working memory. It runs on localhost at http://127.0.0.1:8765 and calls the real Jev API (passage and learner context go to TypeSafe; localhost is not offline inference). The app reviews whole passages, sentences, and reading steps; compares estimated demand to a selectable 1 to 5 slot budget; and uses reading grade 1 to 12 (default 6), prior knowledge, teaching goal, and visible or spoken presentation as context. Highlights source text, draws connections, shows proposed active groups, average and peak estimates with Low, Moderate, or Unavailable confidence (not calibrated percentages), manual grouping review, and export. English passages up to 6,000 characters. Each decision batch is sent PASSAGE_JEV_SAMPLES times (default 2, range 1 to 5) and averaged. Requires Python 3.12, Node.js 22, and your TypeSafe key. Versions: jev-1.13.0, prompt passage-2026-09-21.2. Research basis includes Cowan (2001), Chen, Paas and Sweller (2023), McElree, Foraker and Dyer (2003); docs/research-and-use.md says research motivates the design but does not validate the app's numbers. Working Memory Jev License 2.0: source-available, not open source. Free for individuals, one-person organizations, and non-commercial use; any organization with more than one employee (including schools and districts) or any commercial use needs written permission from the author first (see docs/licensing.md). Public GitHub had 83 stars and 12 forks when checked 2026-12-07 (created 2026-09-18, pushed 2026-12-04). Not affiliated with AustinAWay or TypeSafe.",
+    creator: {
+      name: "AustinAWay",
+      handle: "AustinAWay",
+      githubUrl: "https://github.com/AustinAWay",
+    },
+    jevUsage: {
+      flowRole:
+        "Bounded Choice and Noul judgments on familiarity, grouping, active vs background status, and relationship accounting per reading step",
+      primitives: ["Choice", "Noul"],
+      stateIn:
+        "Parsed reading steps, exact source occurrences, learner grade and prior knowledge context, teaching goal, presentation mode, and comparison slot budget.",
+      decisionOut:
+        "Active group proposals, connection lines after source checks, per-step slot counts, average and peak summaries with categorical confidence.",
+      flowSteps: [
+        "Local parser proposes reading steps and source spans without Jev",
+        "Jev batches familiarity, grouping, and relationship questions per step",
+        "Source checks validate proposed connection lines",
+        "Scores count primary Jev groups plus accepted extra relationship units",
+        "PASSAGE_JEV_SAMPLES duplicate calls are averaged to reduce choice flips",
+      ],
+      sourcedMetrics: [
+        {
+          claim:
+            "docs/evaluation/2026-09-21-live-benchmark.md, ten authored cases plus four probes, each run twice with real Jev: firm expectations 13/13 both runs; choice changed between runs fell from 6.4% to 2.9%; steps whose slot count changed fell from 11 of 43 to 3 of 43; everyday-word prerequisite false flags 4 of 6 to 0; 1,638 requests and about $0.40 total for both runs.",
+          source: "github.com/AustinAWay/Working-Memory-Jev docs/evaluation/2026-09-21-live-benchmark.md",
+        },
+        {
+          claim:
+            "Default osmosis sample passage: 166 Jev requests, about $0.05, 12 to 15 s wall time. Doubling samples roughly halves choice flips (4.5% to 2.4%) for about 30% more wall time. Author reports a full benchmark pass costs about 20 cents.",
+          source: "docs/evaluation/2026-09-21-live-benchmark.md cited in README",
+        },
+        {
+          claim:
+            "What did not improve on that benchmark: relationship accounting unassessable on about nine clauses in ten; coordination and relational questions pass the support rule under half the time; 2 review-strength expectations still fail.",
+          source: "docs/evaluation/2026-09-21-live-benchmark.md",
+        },
+        {
+          claim:
+            "Public GitHub AustinAWay/Working-Memory-Jev had 83 stars and 12 forks on 2026-12-07. Created 2026-09-18. Pushed 2026-12-04.",
+          source: "GitHub API 2026-12-07",
+        },
+      ],
+    },
+    howJevIsUsed:
+      "Passage is a cognitive load inspection tool for educators, not a student assessment product. Jev estimates where a passage may demand too many concurrently active groups when compared to a teacher-selected 1 to 5 slot budget; slot counts are not validated measurements of a student's memory. Localhost keeps the API key on your server while analysis still bills TypeSafe. No close catalogue neighbor covers instructional working memory; do not confuse this with SEO crawlers or generic readability scores. Cite github.com/AustinAWay/Working-Memory-Jev, docs/architecture.md, docs/evaluation/2026-09-21-live-benchmark.md, and docs/licensing.md for permission rules. Not affiliated with the author or TypeSafe.",
+    keyFeatures: [
+      "Whole passage, sentence, and reading-step review with highlights and connection map",
+      "Configurable 1 to 5 slot budget and grade 1 to 12 learner context",
+      "Average and peak demand with Low, Moderate, or Unavailable confidence labels",
+      "Manual grouping review and export without extra API calls for budget tweaks",
+      "PASSAGE_JEV_SAMPLES averaging (default 2) to reduce nondeterministic flips",
+      "pytest and npm test suites; published live benchmark including failures",
+    ],
+    stack: [
+      "Python 3.12",
+      "Node.js 22",
+      "typesafe Jev API (jev-1.13.0)",
+      "prompt passage-2026-09-21.2",
+      "Working Memory Jev License 2.0 (source-available)",
+    ],
+    links: {
+      repo: "https://github.com/AustinAWay/Working-Memory-Jev",
+      docs: "https://github.com/AustinAWay/Working-Memory-Jev/blob/main/docs/architecture.md",
+      demo: "https://github.com/AustinAWay/Working-Memory-Jev#run-locally",
+    },
+    pricingNote:
+      "Free for individuals, solo organizations, and non-commercial use under Working Memory Jev License 2.0. Schools and other multi-employee organizations or commercial use need written permission per docs/licensing.md. You pay TypeSafe for live Jev calls; UI cost estimates are not invoices.",
+    firstSeen: "2026-09-18",
+    relatedLearnSlugs: ["use-cases", "system-one"],
+    faq: [
+      {
+        question: "Does Passage run offline?",
+        answer:
+          "No. README states analysis sends the passage and learner context to TypeSafe. Localhost only keeps your API key on the machine running run.py.",
+      },
+      {
+        question: "Are the slot numbers validated cognitive measurements?",
+        answer:
+          "No. README and docs/research-and-use.md call the tool experimental. Confidence is Low, Moderate, or Unavailable, not calibrated percentages of student overload.",
+      },
+      {
+        question: "Is Working Memory Jev open source?",
+        answer:
+          "No. It is source-available under Working Memory Jev License 2.0. Individuals and non-commercial solo use are free; organizations with more than one employee or any commercial use need written permission first. See docs/licensing.md.",
+      },
+      {
+        question: "What did the 2026-09-21 live benchmark improve?",
+        answer:
+          "docs/evaluation/2026-09-21-live-benchmark.md reports firm expectations 13/13 on both runs, lower choice flip rates, and fewer slot count changes between runs after prompt and pipeline changes, while relationship accounting gaps remained on many clauses.",
+      },
+      {
+        question: "How much does a typical check cost?",
+        answer:
+          "README cites about 166 Jev requests and about $0.05 for the default osmosis sample (12 to 15 s). The author reports about 20 cents for a full benchmark pass and about $0.40 for the documented dual-run live evaluation.",
+      },
+    ],
+    metaTitle: "Passage: working memory load checker using Jev",
+    metaDescription:
+      "Passage: localhost educator tool uses real Jev API for reading overload estimates. Source-available, not open source; schools need permission. 83 stars.",
+  },
 };
