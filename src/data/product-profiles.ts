@@ -16425,7 +16425,7 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
       ],
     },
     howJevIsUsed:
-      "OpenStreetDrive is a multi-model Canadian driving benchmark, not a single-player FSD toy. standardagents-jevpilot is Justin Schroeder's Three.js homage where Jev picks symbolic steering paths on compact tables with no OpenStreetMap extracts, no sixty challenge suite, and no public LLM versus Jev leaderboard. OpenStreetDrive credits JevPilot as inspiration but adds real city maps, provincial rules, guarded versus open tracks, road tests, arena and bench tooling, and author-published rows for Jev, Haiku, DeepSeek, and Rules. Keep honest framing: author's November 2026 tables show Jev leading on scripted guarded challenges while Rules and Claude Haiku 5.5 led on the unscripted 12-route dry Kitsilano city suite (suite v2, 3 Dec 2026). Do not call Jev the best driver. Research simulator only; not for real vehicles; independent of TypeSafe. Cite github.com/BrendanH18/OpenStreetDrive, docs/model-results.md, and brendanh18.github.io/OpenStreetDrive/results.html.",
+      "OpenStreetDrive is a multi-model Canadian driving benchmark, not a single-player FSD toy. standardagents-jevpilot is Justin Schroeder's Three.js homage where Jev picks symbolic steering paths on compact tables with no OpenStreetMap extracts, no sixty challenge suite, and no public LLM versus Jev leaderboard. OpenStreetDrive credits JevPilot as inspiration but adds real city maps, provincial rules, guarded versus open tracks, road tests, arena and bench tooling, and author-published rows for Jev, Haiku, DeepSeek, and Rules. In the author's November 2026 tables Jev led on scripted guarded challenges, while Rules and Claude Haiku 5.5 led on the unscripted 12-route dry Kitsilano city suite (suite v2, 3 Dec 2026). Neither result makes any one driver the best overall. Research simulator only; not for real vehicles; independent of TypeSafe. Cite github.com/BrendanH18/OpenStreetDrive, docs/model-results.md, and brendanh18.github.io/OpenStreetDrive/results.html.",
     keyFeatures: [
       "Browser 3D sim with no frontend build step; WebGL demo and recorded model replays",
       "Sixty challenges plus compound drive and two provincial-style road tests",
@@ -16475,7 +16475,7 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
       {
         question: "What changed in suite v2 for Jev?",
         answer:
-          "docs/validation/city-model-pilots.md and README note an instruction bug fixed 3 Dec 2026 that had told models to hold at stop signs already passed; suite v2 reran Kitsilano city dry. Three emergency-vehicle pull-over wording failures were fixed in a separate check after the v2 run.",
+          "docs/validation/city-model-pilots.md and README note an instruction bug fixed 3 Dec 2026 that had told models to hold at stop signs already passed; suite v2 reran Kitsilano city dry. After that run the emergency-vehicle wording was fixed, and Jev passed those three routes in a separate check. Suite v2 scores: Rules 12/12, Haiku 10/12, Jev 7/12.",
       },
     ],
     metaTitle: "OpenStreetDrive: driving benchmark for Jev and LLMs",
@@ -16499,8 +16499,8 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
     },
     jevUsage: {
       flowRole:
-        "Bounded Choice and Noul judgments on familiarity, grouping, active vs background status, and relationship accounting per reading step",
-      primitives: ["Choice", "Noul"],
+        "Bounded Choice judgments on familiarity, grouping, active vs background status, and relationship accounting per reading step",
+      primitives: ["Choice"],
       stateIn:
         "Parsed reading steps, exact source occurrences, learner grade and prior knowledge context, teaching goal, presentation mode, and comparison slot budget.",
       decisionOut:
@@ -16536,7 +16536,7 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
       ],
     },
     howJevIsUsed:
-      "Passage is a cognitive load inspection tool for educators, not a student assessment product. Jev estimates where a passage may demand too many concurrently active groups when compared to a teacher-selected 1 to 5 slot budget; slot counts are not validated measurements of a student's memory. Localhost keeps the API key on your server while analysis still bills TypeSafe. No close catalogue neighbor covers instructional working memory; do not confuse this with SEO crawlers or generic readability scores. Cite github.com/AustinAWay/Working-Memory-Jev, docs/architecture.md, docs/evaluation/2026-09-21-live-benchmark.md, and docs/licensing.md for permission rules. Not affiliated with the author or TypeSafe.",
+      "Passage is a cognitive load inspection tool for educators, not a student assessment product. Jev estimates where a passage may demand too many concurrently active groups when compared to a teacher-selected 1 to 5 slot budget; slot counts are not validated measurements of a student's memory. Localhost keeps the API key on your server while analysis still bills TypeSafe. It is meant for instructional working memory load, not web crawlers or generic readability scores alone. Cite github.com/AustinAWay/Working-Memory-Jev, docs/architecture.md, docs/evaluation/2026-09-21-live-benchmark.md, and docs/licensing.md for permission rules. Not affiliated with the author or TypeSafe.",
     keyFeatures: [
       "Whole passage, sentence, and reading-step review with highlights and connection map",
       "Configurable 1 to 5 slot budget and grade 1 to 12 learner context",
@@ -16575,7 +16575,7 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
       {
         question: "Is Working Memory Jev open source?",
         answer:
-          "No. It is source-available under Working Memory Jev License 2.0. Individuals and non-commercial solo use are free; organizations with more than one employee or any commercial use need written permission first. See docs/licensing.md.",
+          "No. It is source-available under Working Memory Jev License 2.0. Free for individuals, one-person organizations and non-commercial use; any organization with more than one employee, including schools and districts, or any commercial use needs the author's written permission first. See docs/licensing.md.",
       },
       {
         question: "What did the 2026-09-21 live benchmark improve?",
