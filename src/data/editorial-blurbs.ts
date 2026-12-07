@@ -347,6 +347,10 @@ export const editorialBlurbsBySlug: Record<string, string> = {
     "Official Qwen Audio Team release: feed a clip, a plain question, and explicit candidates, get Choice, Noul, or Score logits in one pass with no answer-token decode. Qwen-Audio-3.1-Jev for heavy CUDA jobs, the Tiny variant for 160 ms streaming VAD; benchmark numbers are in the README and on the demo page.",
   "sqwishai-ippon":
     "Sqwish ships a Mac-only decision runtime that keeps text, screenshots, audio, and video on Metal with published races against Ollama, oMLX, and llama.cpp. Kettei Core or Dot locally, Clef and Kev when you pull them; agent harness hooks and MCP, but nothing here is TypeSafe infrastructure.",
+  "brendanh18-openstreetdrive":
+    "Real Canadian neighbourhoods, sixty scripted challenges, and a city suite where the author's own tables show Jev cleaning guarded challenges while Rules and Haiku win unscripted Kitsilano runs. Hosted replay leaderboard, MIT repo, and an honest research-only disclaimer.",
+  "austinaway-working-memory-jev":
+    "Paste up to six thousand characters, set a one to five slot budget and grade context, and let Passage call the real Jev API from your machine to mark where a passage may stack too many active groups. Read the benchmark doc for what improved and what stayed stubborn; schools need written permission first.",
 };
 
 export function getHandwrittenEditorialBlurb(slug: string): string | undefined {

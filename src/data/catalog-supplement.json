@@ -3014,5 +3014,41 @@
     "sourcePlatform": "github",
     "detailPage": true,
     "updatedAt": "2026-11-30"
+  },
+  {
+    "slug": "brendanh18-openstreetdrive",
+    "title": "OpenStreetDrive",
+    "oneLiner": "MIT browser 3D driving sim on OpenStreetMap: Rules, Jev, chat LLMs, and custom agents share observations on sixty Canadian challenges and a twelve-route city suite.",
+    "description": "OpenStreetDrive (github.com/BrendanH18/OpenStreetDrive, MIT) benchmarks decision models and LLMs on provincial road rules, weather, and traffic across eleven Canadian cities. Guarded vs open tracks, sixty authored challenges, twelve-route city suite, hosted demo, and public leaderboard with replays. 16 stars on 2026-12-07.",
+    "category": "games",
+    "tags": ["games", "simulation", "benchmark", "open-source", "canada"],
+    "language": "Python",
+    "stars": 16,
+    "url": "https://github.com/BrendanH18/OpenStreetDrive",
+    "repoUrl": "https://github.com/BrendanH18/OpenStreetDrive",
+    "demoUrl": "https://brendanh18.github.io/OpenStreetDrive/",
+    "badges": ["has-demo"],
+    "creatorHandle": "BrendanH18",
+    "creatorName": "Brendan H",
+    "sourcePlatform": "github",
+    "detailPage": true,
+    "updatedAt": "2026-12-06"
+  },
+  {
+    "slug": "austinaway-working-memory-jev",
+    "title": "Passage",
+    "oneLiner": "Passage (Working Memory Jev) runs on localhost with the real Jev API to estimate where English instructional text may overload a learner working memory slot budget.",
+    "description": "Working Memory Jev (github.com/AustinAWay/Working-Memory-Jev) is AustinAWay's Passage teaching aid: grade 1 to 12 context, 1 to 5 slot budget, highlights and connection maps for English instructional text. jev-1.13.0. Source-available license (not OSI open source). 83 stars on 2026-12-07.",
+    "category": "applications",
+    "tags": ["applications", "education", "cognitive-load", "teaching"],
+    "language": "Python",
+    "stars": 83,
+    "url": "https://github.com/AustinAWay/Working-Memory-Jev",
+    "repoUrl": "https://github.com/AustinAWay/Working-Memory-Jev",
+    "creatorHandle": "AustinAWay",
+    "creatorName": "AustinAWay",
+    "sourcePlatform": "github",
+    "detailPage": true,
+    "updatedAt": "2026-12-06"
   }
 ]
