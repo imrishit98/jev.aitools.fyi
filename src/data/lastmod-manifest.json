@@ -484,7 +484,7 @@
     "lastmod": "2026-09-17"
   },
   "/benchmarks/omniai-lab-cuhksz-real-jev": {
-    "hash": "2adb7d446495a14f8d51582812e3174dd8b3dd1f2d953c21bb96deaa24d879ae",
+    "hash": "a8869fd6666b95c7183f78f0fae3d2777015f442631007c3aaa52b119d25e335",
     "lastmod": "2026-12-09"
   },
   "/benchmarks/parallel-constrained-decoding-qwen2-5-1b-rlcd": {
@@ -556,7 +556,7 @@
     "lastmod": "2026-11-18"
   },
   "/categories/integrations": {
-    "hash": "b2982f19d9f8e0cd1062f53abfbdacec261952d0f58813abe7ff19092fb3b9e1",
+    "hash": "26c722aa8e8e55941cc2258f1e88303cc3a2e9457eb04edd7a107fff4fcc660f",
     "lastmod": "2026-12-09"
   },
   "/categories/official": {
@@ -584,7 +584,7 @@
     "lastmod": "2026-11-03"
   },
   "/explore": {
-    "hash": "a21353baf9e421f62fe06c8d037e1a91d6b76528f190517336b44d6c30931eaf",
+    "hash": "f5f6e308d79b46e04ae2418d0249128f891470abdce2ddff8a3e3c04e4fcd717",
     "lastmod": "2026-12-09"
   },
   "/for-agents": {
@@ -1144,7 +1144,7 @@
     "lastmod": "2026-09-18"
   },
   "/tools/idiap-optio-audio-jev": {
-    "hash": "26f486a9958fdf730155506676658f6eb52229580d0e7ece8a31ea9a016c3bd8",
+    "hash": "16406bad73eea49dc549e6257c48890a83ec24abf4188d40b388f154bc3db345",
     "lastmod": "2026-12-09"
   },
   "/tools/itsmostafa-typesafe-mcp": {

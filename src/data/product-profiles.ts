@@ -16601,7 +16601,7 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
     targetUser:
       "Benchmark authors, decision model maintainers, and agent researchers who want the OmniAI Lab CUHK-Shenzhen preprint survey, JevLimit aggregate CSVs, and author-reported Table 3 numbers before evaluation code and question data ship.",
     overview:
-      "Jev-Like Models in Decision Systems: A Survey and Benchmark (github.com/OmniAI-Lab-CUHKSZ/REAL_JEV?ref=jev.aitools.fyi) is a multi-university research release from OmniAI Lab at CUHK-Shenzhen framing Learn to Judge, Judge to Act, and Learn from Execution. Authors Yiwei Gao, Chenhao Zhang, Mingcheng Ye, Jiale Chen (equal contribution), Junbo Zhang, Mingxuan Li, Hongbin Xu, Hehe Fan, Baoyuan Wu, Ming Li (corresponding), Zheng Zhu, Boxin Shi, and Ehsan Adeli cover decision model evolution, architectures, training, inference, reliability, and agent roles with 316 references (docs/references.md). Decision types in the survey are Choice, Score, and Noul. The preprint posted on Preprints.org manuscript 202611.2129/v1 on 2026-11-20; JevLimit benchmark materials released 2026-12-06 per README News. JevLimit static decision track reports 11,976 grounded-choice items, 3,000 focused items, and 360 matched evidence-change triplets (1,080 scored items). The agent workflow track reports 3,613 main questions plus 387 controls from 296 tasks with states from ALFWorld, AppWorld, and ToolSandbox across six judgment types. Main paper Table 3 lists 60 configurations (decision APIs, local decision models, autoregressive LLM baselines); supplementary material adds 48 configurations across DecisionPivot, System1-Arena, and SO-Arena with 36 metrics. Aggregate result CSVs are available now; README states benchmark evaluation code and question data are coming soon. Public GitHub repository OmniAI-Lab-CUHKSZ/REAL_JEV was created 2026-10-27, last pushed 2026-12-07, and had 92 stars when checked 2026-12-10. No LICENSE file appeared on the default branch when checked 2026-12-10, so treat this listing as a preprint, project site, and published results tables, not reusable open source. Project site https://omniai-lab-cuhksz.github.io/REAL_JEV/. This directory is not affiliated with TypeSafe, OmniAI Lab, or the authors.",
+      "Jev-Like Models in Decision Systems: A Survey and Benchmark (github.com/OmniAI-Lab-CUHKSZ/REAL_JEV?ref=jev.aitools.fyi) is a multi-university research release from OmniAI Lab at CUHK-Shenzhen framing Learn to Judge, Judge to Act, and Learn from Execution. Authors Yiwei Gao, Chenhao Zhang, Mingcheng Ye, Jiale Chen (equal contribution), Junbo Zhang, Mingxuan Li, Hongbin Xu, Hehe Fan, Baoyuan Wu, Ming Li (corresponding), Zheng Zhu, Boxin Shi, and Ehsan Adeli cover decision model evolution, architectures, training, inference, reliability, and agent roles with 316 references (docs/references.md). Decision types in the survey are Choice, Score, and Noul. The preprint posted on Preprints.org manuscript 202611.2129/v1 on 2026-11-20; JevLimit benchmark materials released 2026-12-06 per README News. JevLimit static decision track reports 11,976 grounded-choice items, 3,000 focused items, and 360 matched evidence-change triplets (1,080 scored items). The agent workflow track reports 3,613 main questions plus 387 controls from 296 tasks with states from ALFWorld, AppWorld, and ToolSandbox across six judgment types. Main paper Table 3 lists 60 configurations (decision APIs, local decision models, autoregressive LLM baselines); supplementary material adds 48 configurations across DecisionPivot, System1-Arena, and SO-Arena with 36 metrics. Aggregate result CSVs are available now; README states benchmark evaluation code and question data are coming soon. Public GitHub repository OmniAI-Lab-CUHKSZ/REAL_JEV was created 2026-10-27, last pushed 2026-12-07, and had 92 stars when checked 2026-12-09. No LICENSE file appeared on the default branch when checked 2026-12-09, so treat this listing as a preprint, project site, and published results tables, not reusable open source. Project site https://omniai-lab-cuhksz.github.io/REAL_JEV/. This directory is not affiliated with TypeSafe, OmniAI Lab, or the authors.",
     creator: {
       name: "Yiwei Gao et al.",
       handle: "OmniAI-Lab-CUHKSZ",
@@ -16662,19 +16662,19 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
         },
         {
           claim:
-            "Public GitHub repository OmniAI-Lab-CUHKSZ/REAL_JEV had 92 stars when checked 2026-12-10; created 2026-10-27; no LICENSE file on default branch when checked 2026-12-10.",
-          source: "GitHub, 2026-12-10",
+            "Public GitHub repository OmniAI-Lab-CUHKSZ/REAL_JEV had 92 stars when checked 2026-12-09; created 2026-10-27; no LICENSE file on default branch when checked 2026-12-09.",
+          source: "GitHub, 2026-12-09",
         },
       ],
     },
     howJevIsUsed:
-      "This project evaluates hosted Jev alongside other decision APIs and open local models; it is not a Jev integration or hosting product. iammrduncan-typesafe-ai-benchmark is a single-author gateway-shaped latency rig in this directory; REAL_JEV is a 13-author survey plus JevLimit with static and agent-workflow tracks and preprint status. apolinario-decision-index is the cross-model Decision Index reproduction kit; JevLimit targets grounded choice, evidence changes, and six agent judgment types at supplied states. jaredpalmer-kev appears in Table 3 local model rows with documented valid-response caveats. Jev is not the top scorer: several decision APIs exceed Jev 1.14 on E/R and DW in the authors' Table 3, and most sub-9B local models trail far behind except stronger 9B checkpoints such as Piccolo. Cells marked unavailable mean unavailable or inapplicable, not zero; Gemini Decision 1 and GPT-6 Luna agent rows use the original Agent 4000 release and are not comparable DW. Cite https://github.com/OmniAI-Lab-CUHKSZ/REAL_JEV?ref=jev.aitools.fyi, https://www.preprints.org/manuscript/202611.2129/v1?ref=jev.aitools.fyi, and https://omniai-lab-cuhksz.github.io/REAL_JEV/?ref=jev.aitools.fyi.",
+      "This project evaluates hosted Jev alongside other decision APIs and open local models; it is not a Jev integration or hosting product. iammrduncan-typesafe-ai-benchmark is a single-author gateway-shaped latency rig in this directory; REAL_JEV is a 13-author survey plus JevLimit with static and agent-workflow tracks and preprint status. apolinario-decision-index is the cross-model Decision Index reproduction kit; JevLimit targets grounded choice, evidence changes, and six agent judgment types at supplied states. Kev-family rows that appear to be Kev show in Table 3 local model rows with documented valid-response caveats. Jev is not the top scorer: several decision APIs exceed Jev 1.14 on E/R and DW in the authors' Table 3, and most sub-9B local models trail far behind except stronger 9B checkpoints such as Piccolo. Cells marked unavailable mean unavailable or inapplicable, not zero; Gemini Decision 1 and GPT-6 Luna agent rows use the original Agent 4000 release and are not comparable DW. Cite https://github.com/OmniAI-Lab-CUHKSZ/REAL_JEV?ref=jev.aitools.fyi, https://www.preprints.org/manuscript/202611.2129/v1?ref=jev.aitools.fyi, and https://omniai-lab-cuhksz.github.io/REAL_JEV/?ref=jev.aitools.fyi.",
     keyFeatures: [
       "316-reference survey with docs/survey.md, docs/models.md, docs/benchmarks.md",
       "JevLimit static and agent workflow tracks with CSV exports in docs/results/",
       "60 main-paper configurations plus 48 external-benchmark configurations in supplement",
       "docs/jevlimit-results.md preserves Table 3 metrics, footnotes, and batch timings",
-      "Preprint on Preprints.org 202611.2129/v1 (2026-11-20) plus interactive project site",
+      "Preprint on Preprints.org 202611.2129/v1 (2026-11-20) plus project site",
       "Evaluation code and question data announced as coming soon in README",
     ],
     stack: [
@@ -16689,8 +16689,8 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
       website: "https://omniai-lab-cuhksz.github.io/REAL_JEV/",
     },
     pricingNote:
-      "No license file on the GitHub repo when checked 2026-12-10; use the preprint, site, and CSV tables as research references. No hosted bill from this directory.",
-    firstSeen: "2026-12-10",
+      "No license file on the GitHub repo when checked 2026-12-09; use the preprint, site, and CSV tables as research references. No hosted bill from this directory.",
+    firstSeen: "2026-12-09",
     relatedSlugs: [
       "iammrduncan-typesafe-ai-benchmark",
       "jaredpalmer-kev",
@@ -16737,7 +16737,7 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
     targetUser:
       "Researchers and engineers with a CUDA GPU on Python 3.11+ who want Idiap Apache-2.0 Optio-Qwen2-Audio-7B or Optio-Qwen3-Omni-30B-A3B weights, Hugging Face decision pipeline inference, or optio-serve HTTP on POST /v1/systemone.",
     overview:
-      "Optio-Audio-Jev (github.com/idiap/optio-audio-jev?ref=jev.aitools.fyi, Apache-2.0 code and released weights) is an open audio decision model from Idiap Research Institute. It answers choice, noul, and score questions about audio in one forward pass with calibrated probabilities and without generating answer text. Each option is followed by an [OPT] token; the decision hidden state is compared with each option hidden state while the language-model head stays available for transcriptions and captions. Two models ship on Hugging Face: idiap/Optio-Qwen2-Audio-7B (about 16 GB download, about 18 GB bf16 GPU memory per README) and idiap/Optio-Qwen3-Omni-30B-A3B (about 84 MB adapters plus about 70 GB base, about 65 GB GPU). Training covers eleven public datasets across 15 tasks (acoustic scenes, instruments, non-speech sounds, emotion, speaker gender, sound QA, speaker verification, sarcasm, deepfake detection, speech quality) with 16 training configurations (two base models times two readouts times two recipes times SFT or RLCD) per docs/training.md and README. Inference paths include Transformers pipeline(\"decision\", trust_remote_code=True), optio-serve HTTP with optional vLLM backend, browser --demo, and --generate text mode. Paper arxiv.org/abs/2612.04027 authors: Sergio Burdisso, Hasindri Watawana, Diego A. Moreno-Galvan, Shashi Kumar, Yanis Labrak, Dairazalia Sanchez-Cortes, Esau Villatoro-Tello, Petr Motlicek. README Results table reports test metrics for both models including unseen MMAU, MMSU, and MMAR and ESC-50 with 219 options (models trained with at most 17 options per question). Public GitHub repository idiap/optio-audio-jev was created 2026-12-09, Apache-2.0 licensed, and had 1 star when checked 2026-12-10. This directory is not affiliated with Idiap, TypeSafe, or Qwen.",
+      "Optio-Audio-Jev (github.com/idiap/optio-audio-jev?ref=jev.aitools.fyi, Apache-2.0 code and released weights) is an open audio decision model from Idiap Research Institute. It answers choice, noul, and score questions about audio in one forward pass with calibrated probabilities and without generating answer text. Each option is followed by an [OPT] token; the decision hidden state is compared with each option hidden state while the language-model head stays available for transcriptions and captions. Two models ship on Hugging Face: idiap/Optio-Qwen2-Audio-7B (about 16 GB download, about 18 GB bf16 GPU memory per README) and idiap/Optio-Qwen3-Omni-30B-A3B (about 84 MB adapters plus about 70 GB base, about 65 GB GPU). Training covers eleven public datasets across 15 tasks (acoustic scenes, instruments, non-speech sounds, emotion, speaker gender, sound QA, speaker verification, sarcasm, deepfake detection, speech quality) with 16 training configurations (two base models times two readouts times two recipes times SFT or RLCD) per docs/training.md and README. Inference paths include Transformers pipeline(\"decision\", trust_remote_code=True), optio-serve HTTP with optional vLLM backend, browser --demo, and --generate text mode. Paper arxiv.org/abs/2612.04027 authors: Sergio Burdisso, Hasindri Watawana, Diego A. Moreno-Galvan, Shashi Kumar, Yanis Labrak, Dairazalia Sanchez-Cortes, Esau Villatoro-Tello, Petr Motlicek. README Results table reports test metrics for both models including unseen MMAU, MMSU, and MMAR and ESC-50 with 219 options (models trained with at most 17 options per question). Public GitHub repository idiap/optio-audio-jev was created 2026-12-09, Apache-2.0 licensed, and had 1 star when checked 2026-12-09. This directory is not affiliated with Idiap, TypeSafe, or Qwen.",
     creator: {
       name: "Sergio Burdisso et al.",
       handle: "idiap",
@@ -16793,8 +16793,8 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
         },
         {
           claim:
-            "Public GitHub repository idiap/optio-audio-jev had 1 star when checked 2026-12-10; created 2026-12-09; Apache-2.0 LICENSE.",
-          source: "GitHub, 2026-12-10",
+            "Public GitHub repository idiap/optio-audio-jev had 1 star when checked 2026-12-09; created 2026-12-09; Apache-2.0 LICENSE.",
+          source: "GitHub, 2026-12-09",
         },
       ],
     },
@@ -16818,12 +16818,11 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
     links: {
       repo: "https://github.com/idiap/optio-audio-jev",
       docs: "https://arxiv.org/abs/2612.04027",
-      demo: "https://github.com/idiap/optio-audio-jev/blob/main/docs/demo.md",
       website: "https://huggingface.co/collections/Idiap/optio-audio-jev",
     },
     pricingNote:
       "Apache-2.0 code and released model weights; upstream datasets keep their own licenses. You pay for GPU hardware, downloads, and electricity. No TypeSafe API bill from this listing.",
-    firstSeen: "2026-12-10",
+    firstSeen: "2026-12-09",
     relatedSlugs: ["qwenaudio-qwen-audio-jev"],
     relatedLearnSlugs: ["system-one", "jev-vs-llm-classification", "where-to-run-jev"],
     faq: [
@@ -16850,7 +16849,7 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
       {
         question: "Does low GitHub star count mean the project is inactive?",
         answer:
-          "The repository was created 2026-12-09. This listing records 1 star on 2026-12-10; Idiap also ships Hugging Face weights, arXiv 2612.04027, and CI.",
+          "The repository was created 2026-12-09. This listing records 1 star on 2026-12-09; Idiap also ships Hugging Face weights, arXiv 2612.04027, and CI.",
       },
     ],
     metaTitle: "Optio-Audio-Jev: open audio decision models from Idiap",
