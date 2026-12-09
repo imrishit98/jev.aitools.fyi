@@ -483,6 +483,10 @@
     "hash": "7bb0984bd6c96fe1517faeed32df3dc2b21302ad997726f7743b88dd52c6c413",
     "lastmod": "2026-09-17"
   },
+  "/benchmarks/omniai-lab-cuhksz-real-jev": {
+    "hash": "a8869fd6666b95c7183f78f0fae3d2777015f442631007c3aaa52b119d25e335",
+    "lastmod": "2026-12-09"
+  },
   "/benchmarks/parallel-constrained-decoding-qwen2-5-1b-rlcd": {
     "hash": "db2c65e3ca05edf3f17e5d3b5e7b665a03e05c3fd3c6323c0b2f23db7b16a527",
     "lastmod": "2026-09-17"
@@ -536,8 +540,8 @@
     "lastmod": "2026-12-07"
   },
   "/categories/benchmarks": {
-    "hash": "391d320120e7774249546bab0e2a4c231fe6e65fef1c111fa4eb55522ed88924",
-    "lastmod": "2026-10-17"
+    "hash": "7df9d856e167707e7a4cd87906b124c290dc2a011df3dd91465d05a330295665",
+    "lastmod": "2026-12-09"
   },
   "/categories/browser-computer-use": {
     "hash": "c5595693b299d6d2d87184d8e5e56d3c09067a39164f9224baf41b28e8f1456d",
@@ -552,8 +556,8 @@
     "lastmod": "2026-11-18"
   },
   "/categories/integrations": {
-    "hash": "8214dd508907f3f47a163e98a16bf3593ca4874a36da8023fc004f79fa9180fe",
-    "lastmod": "2026-12-03"
+    "hash": "26c722aa8e8e55941cc2258f1e88303cc3a2e9457eb04edd7a107fff4fcc660f",
+    "lastmod": "2026-12-09"
   },
   "/categories/official": {
     "hash": "e741b8977e6836d0c76debb59360c03a847e48967cc79e31ea8cf720561c018e",
@@ -580,8 +584,8 @@
     "lastmod": "2026-11-03"
   },
   "/explore": {
-    "hash": "99e0b035fdc512ad8be788d16d385403a8dd4bb7d30e5c34503b6efc75dd9fb0",
-    "lastmod": "2026-12-06"
+    "hash": "f5f6e308d79b46e04ae2418d0249128f891470abdce2ddff8a3e3c04e4fcd717",
+    "lastmod": "2026-12-09"
   },
   "/for-agents": {
     "hash": "0c64922b780a4166e91fee1b32b7cf4294ddb657cc73245846f8f95d9287da28",
@@ -1138,6 +1142,10 @@
   "/tools/iamvatsalpatel-tiershift": {
     "hash": "9664fedc1c32927ddedf880acd1b91cbae69bb3392c822afb6a93f1edf9adea0",
     "lastmod": "2026-09-18"
+  },
+  "/tools/idiap-optio-audio-jev": {
+    "hash": "16406bad73eea49dc549e6257c48890a83ec24abf4188d40b388f154bc3db345",
+    "lastmod": "2026-12-09"
   },
   "/tools/itsmostafa-typesafe-mcp": {
     "hash": "d521d4abcac8389c340c0520932ae16d359051a99b247e356df3699245113905",

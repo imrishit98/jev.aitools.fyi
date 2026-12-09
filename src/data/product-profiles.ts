@@ -16592,4 +16592,268 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
     metaDescription:
       "Passage: localhost educator tool uses real Jev API for reading overload estimates. Source-available, not open source; schools need permission. 83 stars.",
   },
+
+  "omniai-lab-cuhksz-real-jev": {
+    slug: "omniai-lab-cuhksz-real-jev",
+    status: "published",
+    problem:
+      "Researchers and practitioners lack a single map of Jev-like typed decision models, comparable benchmark tables across hosted APIs and local weights, and honest scores that show where Jev still trails stronger decision engines.",
+    targetUser:
+      "Benchmark authors, decision model maintainers, and agent researchers who want the OmniAI Lab CUHK-Shenzhen preprint survey, JevLimit aggregate CSVs, and author-reported Table 3 numbers before evaluation code and question data ship.",
+    overview:
+      "Jev-Like Models in Decision Systems: A Survey and Benchmark (github.com/OmniAI-Lab-CUHKSZ/REAL_JEV?ref=jev.aitools.fyi) is a multi-university research release from OmniAI Lab at CUHK-Shenzhen framing Learn to Judge, Judge to Act, and Learn from Execution. Authors Yiwei Gao, Chenhao Zhang, Mingcheng Ye, Jiale Chen (equal contribution), Junbo Zhang, Mingxuan Li, Hongbin Xu, Hehe Fan, Baoyuan Wu, Ming Li (corresponding), Zheng Zhu, Boxin Shi, and Ehsan Adeli cover decision model evolution, architectures, training, inference, reliability, and agent roles with 316 references (docs/references.md). Decision types in the survey are Choice, Score, and Noul. The preprint posted on Preprints.org manuscript 202611.2129/v1 on 2026-11-20; JevLimit benchmark materials released 2026-12-06 per README News. JevLimit static decision track reports 11,976 grounded-choice items, 3,000 focused items, and 360 matched evidence-change triplets (1,080 scored items). The agent workflow track reports 3,613 main questions plus 387 controls from 296 tasks with states from ALFWorld, AppWorld, and ToolSandbox across six judgment types. Main paper Table 3 lists 60 configurations (decision APIs, local decision models, autoregressive LLM baselines); supplementary material adds 48 configurations across DecisionPivot, System1-Arena, and SO-Arena with 36 metrics. Aggregate result CSVs are available now; README states benchmark evaluation code and question data are coming soon. Public GitHub repository OmniAI-Lab-CUHKSZ/REAL_JEV was created 2026-10-27, last pushed 2026-12-07, and had 92 stars when checked 2026-12-09. No LICENSE file appeared on the default branch when checked 2026-12-09, so treat this listing as a preprint, project site, and published results tables, not reusable open source. Project site https://omniai-lab-cuhksz.github.io/REAL_JEV/. This directory is not affiliated with TypeSafe, OmniAI Lab, or the authors.",
+    creator: {
+      name: "Yiwei Gao et al.",
+      handle: "OmniAI-Lab-CUHKSZ",
+      githubUrl: "https://github.com/OmniAI-Lab-CUHKSZ",
+      company: "OmniAI Lab, CUHK-Shenzhen",
+      companyUrl: "https://omniai-lab-cuhksz.github.io/REAL_JEV/",
+    },
+    jevUsage: {
+      flowRole:
+        "Reference survey and JevLimit benchmark: scores typed Choice, Noul, and Score judgments from supplied evidence and explicit answer spaces across static and agent-workflow tracks",
+      primitives: ["Choice", "Score", "Noul"],
+      stateIn:
+        "Grounded-choice prompts, focused evidence and rule items, evidence-change triplets, and agent states from ALFWorld, AppWorld, and ToolSandbox with six workflow judgment types",
+      decisionOut:
+        "Reported GC, E/R, ES, RC, EC decision metrics; DW, Macro, OA, and A&E agent metrics; batch ms/item tables in docs/jevlimit-results.md",
+      flowSteps: [
+        "Read docs/survey.md for the typed interface and research agenda",
+        "Open docs/jevlimit-results.md and docs/benchmarks.md for track definitions and Table 3",
+        "Download aggregate CSVs from docs/results/README.md",
+        "Compare decision APIs, local models, and LLM baselines with footnotes on unavailable cells and Agent 4000 rows",
+        "Wait for announced evaluation code and question releases before reproducing runs locally",
+      ],
+      sourcedMetrics: [
+        {
+          claim:
+            "docs/jevlimit-results.md Table 3 (author-reported): Jev 1.14 GC 95.01, E/R 73.67, ES 64.38, RC 82.95, EC 63.52; Jev 1.13 GC 94.82, E/R 70.67.",
+          source: "github.com/OmniAI-Lab-CUHKSZ/REAL_JEV docs/jevlimit-results.md",
+        },
+        {
+          claim:
+            "docs/jevlimit-results.md Table 3 decision APIs on E/R: pplx-decider 1.3 82.62 (GC 98.13); d1.2-ultra 82.10; mammoth-1 81.19.",
+          source: "github.com/OmniAI-Lab-CUHKSZ/REAL_JEV docs/jevlimit-results.md",
+        },
+        {
+          claim:
+            "docs/jevlimit-results.md agent judgments: Jev 1.14 DW 61.82, Macro 82.60, OA 83.20, A&E 74.12; best DW d1-ultra 81.97, mammoth-1 81.21, pplx-decider 1.3 80.79.",
+          source: "github.com/OmniAI-Lab-CUHKSZ/REAL_JEV docs/jevlimit-results.md",
+        },
+        {
+          claim:
+            "docs/jevlimit-results.md local models: Piccolo 9B GC 95.01, E/R 73.57, agent DW 60.75 (close to Jev 1.14 on decisions).",
+          source: "github.com/OmniAI-Lab-CUHKSZ/REAL_JEV docs/jevlimit-results.md",
+        },
+        {
+          claim:
+            "docs/jevlimit-results.md batch time averages: Jev 1.14 189.33 ms/item decision track, 181.17 ms/item agent track (not median latency).",
+          source: "github.com/OmniAI-Lab-CUHKSZ/REAL_JEV docs/jevlimit-results.md",
+        },
+        {
+          claim:
+            "docs/jevlimit-results.md autoregressive baseline GLM 5.3 Flash E/R 81.00, agent DW 82.81.",
+          source: "github.com/OmniAI-Lab-CUHKSZ/REAL_JEV docs/jevlimit-results.md",
+        },
+        {
+          claim:
+            "README JevLimit scale: 11,976 grounded-choice items; 3,000 focused items; 360 matched evidence-change triplets; 3,613 main agent questions plus 387 controls from 296 tasks.",
+          source: "github.com/OmniAI-Lab-CUHKSZ/REAL_JEV README",
+        },
+        {
+          claim:
+            "Public GitHub repository OmniAI-Lab-CUHKSZ/REAL_JEV had 92 stars when checked 2026-12-09; created 2026-10-27; no LICENSE file on default branch when checked 2026-12-09.",
+          source: "GitHub, 2026-12-09",
+        },
+      ],
+    },
+    howJevIsUsed:
+      "This project evaluates hosted Jev alongside other decision APIs and open local models; it is not a Jev integration or hosting product. iammrduncan-typesafe-ai-benchmark is a single-author gateway-shaped latency rig in this directory; REAL_JEV is a 13-author survey plus JevLimit with static and agent-workflow tracks and preprint status. apolinario-decision-index is the cross-model Decision Index reproduction kit; JevLimit targets grounded choice, evidence changes, and six agent judgment types at supplied states. Kev-family rows that appear to be Kev show in Table 3 local model rows with documented valid-response caveats. Jev is not the top scorer: several decision APIs exceed Jev 1.14 on E/R and DW in the authors' Table 3, and most sub-9B local models trail far behind except stronger 9B checkpoints such as Piccolo. Cells marked unavailable mean unavailable or inapplicable, not zero; Gemini Decision 1 and GPT-6 Luna agent rows use the original Agent 4000 release and are not comparable DW. Cite https://github.com/OmniAI-Lab-CUHKSZ/REAL_JEV?ref=jev.aitools.fyi, https://www.preprints.org/manuscript/202611.2129/v1?ref=jev.aitools.fyi, and https://omniai-lab-cuhksz.github.io/REAL_JEV/?ref=jev.aitools.fyi.",
+    keyFeatures: [
+      "316-reference survey with docs/survey.md, docs/models.md, docs/benchmarks.md",
+      "JevLimit static and agent workflow tracks with CSV exports in docs/results/",
+      "60 main-paper configurations plus 48 external-benchmark configurations in supplement",
+      "docs/jevlimit-results.md preserves Table 3 metrics, footnotes, and batch timings",
+      "Preprint on Preprints.org 202611.2129/v1 (2026-11-20) plus project site",
+      "Evaluation code and question data announced as coming soon in README",
+    ],
+    stack: [
+      "Markdown documentation and PDFs in repository",
+      "Aggregate CSV result tables",
+      "ALFWorld, AppWorld, ToolSandbox sourced agent states (paper scope)",
+    ],
+    links: {
+      repo: "https://github.com/OmniAI-Lab-CUHKSZ/REAL_JEV",
+      docs: "https://www.preprints.org/manuscript/202611.2129/v1",
+      demo: "https://omniai-lab-cuhksz.github.io/REAL_JEV/",
+      website: "https://omniai-lab-cuhksz.github.io/REAL_JEV/",
+    },
+    pricingNote:
+      "No license file on the GitHub repo when checked 2026-12-09; use the preprint, site, and CSV tables as research references. No hosted bill from this directory.",
+    firstSeen: "2026-12-09",
+    relatedSlugs: [
+      "iammrduncan-typesafe-ai-benchmark",
+      "jaredpalmer-kev",
+      "apolinario-decision-index",
+    ],
+    relatedLearnSlugs: ["system-one", "jev-vs-llm-classification"],
+    faq: [
+      {
+        question: "Is this peer reviewed?",
+        answer:
+          "The authors host the work on Preprints.org manuscript 202611.2129/v1. The README News line dated 2026-11-20 describes a preprint release, not a journal publication.",
+      },
+      {
+        question: "Can I rerun JevLimit locally today?",
+        answer:
+          "README states benchmark evaluation code and question data are coming soon. docs/results/README.md points to aggregate CSV tables you can inspect now.",
+      },
+      {
+        question: "Did Jev win JevLimit?",
+        answer:
+          "No. docs/jevlimit-results.md Table 3 shows several decision APIs above Jev 1.14 on E/R and DW, and uneven performance across judgment types. Paper text cites recurring difficulty judging action effects and rejecting unacceptable candidates.",
+      },
+      {
+        question: "What does a dash mean in the tables?",
+        answer:
+          "docs/jevlimit-results.md states unavailable or inapplicable entries are shown as a dash and are never a zero score.",
+      },
+      {
+        question: "Is this affiliated with TypeSafe Jev?",
+        answer:
+          "No. This is an independent OmniAI Lab academic survey and benchmark listing. It cites TypeSafe Jev as one evaluated system among many.",
+      },
+    ],
+    metaTitle: "Jev-Like Models survey and JevLimit benchmark",
+    metaDescription:
+      "CUHK-Shenzhen preprint surveys Jev-like models and JevLimit CSVs. Authors' Table 3: Jev 1.14 trails top APIs on E/R. Preprint; code coming soon. Dec 2026.",
+  },
+
+  "idiap-optio-audio-jev": {
+    slug: "idiap-optio-audio-jev",
+    status: "published",
+    problem:
+      "Audio agents need calibrated choice, noul, and score outputs with arbitrary option lists in one pass, but fixed-output Jev heads limit option count and parsing autoregressive answers adds latency.",
+    targetUser:
+      "Researchers and engineers with a CUDA GPU on Python 3.11+ who want Idiap Apache-2.0 Optio-Qwen2-Audio-7B or Optio-Qwen3-Omni-30B-A3B weights, Hugging Face decision pipeline inference, or optio-serve HTTP on POST /v1/systemone.",
+    overview:
+      "Optio-Audio-Jev (github.com/idiap/optio-audio-jev?ref=jev.aitools.fyi, Apache-2.0 code and released weights) is an open audio decision model from Idiap Research Institute. It answers choice, noul, and score questions about audio in one forward pass with calibrated probabilities and without generating answer text. Each option is followed by an [OPT] token; the decision hidden state is compared with each option hidden state while the language-model head stays available for transcriptions and captions. Two models ship on Hugging Face: idiap/Optio-Qwen2-Audio-7B (about 16 GB download, about 18 GB bf16 GPU memory per README) and idiap/Optio-Qwen3-Omni-30B-A3B (about 84 MB adapters plus about 70 GB base, about 65 GB GPU). Training covers eleven public datasets across 15 tasks (acoustic scenes, instruments, non-speech sounds, emotion, speaker gender, sound QA, speaker verification, sarcasm, deepfake detection, speech quality) with 16 training configurations (two base models times two readouts times two recipes times SFT or RLCD) per docs/training.md and README. Inference paths include Transformers pipeline(\"decision\", trust_remote_code=True), optio-serve HTTP with optional vLLM backend, browser --demo, and --generate text mode. Paper arxiv.org/abs/2612.04027 authors: Sergio Burdisso, Hasindri Watawana, Diego A. Moreno-Galvan, Shashi Kumar, Yanis Labrak, Dairazalia Sanchez-Cortes, Esau Villatoro-Tello, Petr Motlicek. README Results table reports test metrics for both models including unseen MMAU, MMSU, and MMAR and ESC-50 with 219 options (models trained with at most 17 options per question). Public GitHub repository idiap/optio-audio-jev was created 2026-12-09, Apache-2.0 licensed, and had 1 star when checked 2026-12-09. This directory is not affiliated with Idiap, TypeSafe, or Qwen.",
+    creator: {
+      name: "Sergio Burdisso et al.",
+      handle: "idiap",
+      githubUrl: "https://github.com/idiap",
+      company: "Idiap Research Institute",
+      companyUrl: "https://www.idiap.ch",
+    },
+    jevUsage: {
+      flowRole:
+        "Audio-conditioned Optio readout: one forward pass compares a decision hidden state to each option [OPT] embedding for choice, noul, or score without AR answer decoding",
+      primitives: ["Choice", "Score", "Noul"],
+      stateIn:
+        "Audio file or waveform in state, natural-language instructions, and explicit criteria strings or score levels per docs/usage.md",
+      decisionOut:
+        "Per-option probabilities, noul probability, score distribution and expected index; System One JSON when served via optio-serve",
+      flowSteps: [
+        "pip install git+https://github.com/idiap/optio-audio-jev or clone with requirements.txt for training",
+        "Load idiap/Optio-Qwen2-Audio-7B or idiap/Optio-Qwen3-Omni-30B-A3B from the Hugging Face collection",
+        "Run pipeline(\"decision\", trust_remote_code=True) or optio-serve MODEL --port 8000 for POST /v1/systemone",
+        "Optional optio-serve --demo for browser trials and --generate for text on the same checkpoint",
+        "Read docs/reproducing.md before citing full benchmark tables on your hardware",
+      ],
+      sourcedMetrics: [
+        {
+          claim:
+            "README Results accuracy % on CochlScene / NSynth / NonSpeech7k / MELD / CV gender: Optio-Qwen2-Audio-7B 79.8 / 76.4 / 95.6 / 59.1 / 98.7; Optio-Qwen3-Omni-30B-A3B 72.4 / 70.3 / 92.7 / 58.2 / 99.3.",
+          source: "github.com/idiap/optio-audio-jev README Results",
+        },
+        {
+          claim:
+            "README Results EER % (lower better) Clotho-AQA / VoxCeleb1-O / PodSarc / In-the-Wild: 19.35 / 12.17 / 23.43 / 10.43 (7B) and 17.49 / 8.51 / 21.99 / 2.62 (30B-A3B).",
+          source: "github.com/idiap/optio-audio-jev README Results",
+        },
+        {
+          claim:
+            "README Results Pearson NISQA overall / VoiceMOS: 0.796 / 0.862 (7B) and 0.866 / 0.835 (30B-A3B).",
+          source: "github.com/idiap/optio-audio-jev README Results",
+        },
+        {
+          claim:
+            "README Results unseen MMAU / MMSU / MMAR accuracy %: 67.8 / 57.8 / 48.6 (7B) and 74.3 / 72.6 / 66.4 (30B-A3B).",
+          source: "github.com/idiap/optio-audio-jev README Results",
+        },
+        {
+          claim:
+            "README Results ESC-50 with 219 options accuracy %: 80.9 (7B) and 73.4 (30B-A3B); training used at most 17 options per question.",
+          source: "github.com/idiap/optio-audio-jev README Results",
+        },
+        {
+          claim:
+            "README Models table: Optio-Qwen2-Audio-7B about 16 GB download and about 18 GB bf16 GPU; Optio-Qwen3-Omni-30B-A3B about 84 MB adapters plus about 70 GB base and about 65 GB GPU.",
+          source: "github.com/idiap/optio-audio-jev README Models",
+        },
+        {
+          claim:
+            "Public GitHub repository idiap/optio-audio-jev had 1 star when checked 2026-12-09; created 2026-12-09; Apache-2.0 LICENSE.",
+          source: "GitHub, 2026-12-09",
+        },
+      ],
+    },
+    howJevIsUsed:
+      "Optio-Audio-Jev is an open research audio decision stack from Idiap, not hosted api.typesafe.ai System One. qwenaudio-qwen-audio-jev is the official Qwen Audio Team release with fixed-output Choice, Noul, and Score heads on Qwen-Audio-3.1 checkpoints; the Optio paper compares against a reimplementation of that Jev head on the same base models. Optio scores arbitrary option text via [OPT] token hidden states and keeps text generation on the shared backbone. native-bond-lab-jev-interaction and moritzkremb-jev-voice-browser route hosted Jev for voice products; they are not Idiap training weights. Results in README are author-reported; rerun optio-eval on your CUDA hardware before production SLAs. Cite https://github.com/idiap/optio-audio-jev?ref=jev.aitools.fyi, https://arxiv.org/abs/2612.04027?ref=jev.aitools.fyi, and https://huggingface.co/collections/Idiap/optio-audio-jev?ref=jev.aitools.fyi.",
+    keyFeatures: [
+      "Choice, noul, and score over any number of free-text options in one forward pass",
+      "idiap/Optio-Qwen2-Audio-7B and idiap/Optio-Qwen3-Omni-30B-A3B Apache-2.0 weights",
+      "Transformers decision pipeline and optio-serve System One HTTP with optional vLLM",
+      "Same checkpoint supports decisions plus generate() text on the base audio LLM",
+      "Eleven public datasets, 15 tasks, 16 training configs documented in docs/training.md",
+      "CI workflow and optio-eval reproduction paths per docs/reproducing.md",
+    ],
+    stack: [
+      "Python 3.11+",
+      "CUDA GPU",
+      "Hugging Face Transformers decision pipeline (trust_remote_code)",
+      "Optional vLLM for optio-serve",
+      "HTTP POST /v1/systemone",
+    ],
+    links: {
+      repo: "https://github.com/idiap/optio-audio-jev",
+      docs: "https://arxiv.org/abs/2612.04027",
+      website: "https://huggingface.co/collections/Idiap/optio-audio-jev",
+    },
+    pricingNote:
+      "Apache-2.0 code and released model weights; upstream datasets keep their own licenses. You pay for GPU hardware, downloads, and electricity. No TypeSafe API bill from this listing.",
+    firstSeen: "2026-12-09",
+    relatedSlugs: ["qwenaudio-qwen-audio-jev"],
+    relatedLearnSlugs: ["system-one", "jev-vs-llm-classification", "where-to-run-jev"],
+    faq: [
+      {
+        question: "Is Optio-Audio-Jev hosted TypeSafe Jev?",
+        answer:
+          "No. This is Idiap's open CUDA research release with local weights and optional optio-serve HTTP. It is independent of api.typesafe.ai.",
+      },
+      {
+        question: "How is Optio different from Qwen-Audio-Jev?",
+        answer:
+          "Qwen-Audio-Jev uses dedicated fixed decision heads without AR text output. Optio compares decision and [OPT] option hidden states so you can supply arbitrary option lists, then still call generate() on the same model.",
+      },
+      {
+        question: "What hardware do the README numbers require?",
+        answer:
+          "README lists Python 3.11+ and a CUDA GPU. Optio-Qwen2-Audio-7B targets about 18 GB bf16 GPU memory; the 30B-A3B variant needs about 65 GB or multi-GPU setups per the models table.",
+      },
+      {
+        question: "Can I trust the benchmark table without rerunning?",
+        answer:
+          "README Results are author-reported on stated test splits. docs/reproducing.md documents how to rerun training and evaluation locally.",
+      },
+      {
+        question: "Does low GitHub star count mean the project is inactive?",
+        answer:
+          "The repository was created 2026-12-09. This listing records 1 star on 2026-12-09; Idiap also ships Hugging Face weights, arXiv 2612.04027, and CI.",
+      },
+    ],
+    metaTitle: "Optio-Audio-Jev: open audio decision models from Idiap",
+    metaDescription:
+      "Idiap Apache-2.0 Optio: any audio options in one pass. Authors report MMAU 67.8% (7B). CUDA GPU required; open research, not hosted TypeSafe. Dec 2026.",
+  },
 };
