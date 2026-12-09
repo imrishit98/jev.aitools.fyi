@@ -351,6 +351,10 @@ export const editorialBlurbsBySlug: Record<string, string> = {
     "Real Canadian neighbourhoods, sixty scripted challenges, and a city suite where the author's own tables show Jev cleaning guarded challenges while Rules and Haiku win unscripted Kitsilano runs. Hosted replay leaderboard, MIT repo, and an honest research-only disclaimer.",
   "austinaway-working-memory-jev":
     "Paste up to six thousand characters, set a one to five slot budget and grade context, and let Passage call the real Jev API from your machine to mark where a passage may stack too many active groups. Read the benchmark doc for what improved and what stayed stubborn; schools need written permission first.",
+  "omniai-lab-cuhksz-real-jev":
+    "Thirteen universities framed Learn to Judge, Judge to Act, and Learn from Execution, then published JevLimit tables that show hosted Jev solid but not king on evidence sufficiency or agent difficulty-weighted scores. Treat it as a preprint and CSV drop until evaluation code ships; the repo still has no license file.",
+  "idiap-optio-audio-jev":
+    "Idiap's Optio compares each option's [OPT] hidden state to one decision state so you can list nineteen or two hundred nineteen labels in one audio forward pass, then flip back to captions on the same Qwen backbone. README tables are author-reported; you need CUDA and it is not hosted TypeSafe.",
 };
 
 export function getHandwrittenEditorialBlurb(slug: string): string | undefined {
