@@ -16856,4 +16856,148 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
     metaDescription:
       "Idiap Apache-2.0 Optio: any audio options in one pass. Authors report MMAU 67.8% (7B). CUDA GPU required; open research, not hosted TypeSafe. Dec 2026.",
   },
+
+  "openlair-lev": {
+    slug: "openlair-lev",
+    status: "published",
+    problem:
+      "Teams want typed option probabilities at multiple compute budgets, but swapping checkpoints or generating long reasoning chains adds latency and ops complexity.",
+    targetUser:
+      "Researchers and engineers on Linux with Python 3.12 or 3.13 who can run CUDA inference, read arXiv 2610.20951, and accept author-reported LevBench numbers until they rerun on their GPUs.",
+    overview:
+      "Lev (github.com/OpenLAIR/lev?ref=jev.aitools.fyi, Apache-2.0 code) is Lehigh University's System 1.5 looped decision model family from Dingjie Song and Zhiling Yan (equal contribution, Lehigh), Yuxuan Zhang (University of British Columbia, Vector Institute), and Lichao Sun (corresponding, Lehigh). Lev adapts pretrained recurrent (looped) language models into typed decision models: a shared pointer head returns one probability per caller-provided option after every loop step, all steps trained jointly so one checkpoint answers at any native depth. Extra computation happens in hidden states, with no generated reasoning text. The source package metadata names lev but Python imports remain kev; README and NOTICE state the code derives from jaredpalmer/kev.\n\nThree public checkpoints on Hugging Face (collection songdj/lev): Lev-1.4B on Ouro-1.4B with depths 1 to 4, Lev-2.6B on Ouro-2.6B with depths 1 to 4, and Lev-3B on Nanbeige4.2-3B-Base with depths 1 to 2. Each repo holds a seed-0 LoRA adapter, decision head, tokenizer, and per-depth temperatures. Datasets songdj/LevBench, Lev-train-v2, and Lev-results are rights-filtered subsets, not the full frozen corpus. Optional agreement stopper picks depth per question fitted on unlabelled requests; adaptive routing is offline analysis only (online adaptive serving is not implemented). Paper arXiv:2610.20951 was submitted 14 Oct 2026 (cs.AI). Project site openlair.github.io/lev/. Public GitHub OpenLAIR/lev had 30 stars and 3 forks when checked 2026-12-12 (created 2026-10-14, pushed 2026-12-10). CPU test install passed 187 tests with 14 network tests skipped per README; inference needs a separate CUDA PyTorch environment. This directory is not affiliated with TypeSafe, Lehigh, or the authors.",
+    creator: {
+      name: "Dingjie Song and Zhiling Yan",
+      handle: "OpenLAIR",
+      githubUrl: "https://github.com/OpenLAIR",
+      company: "Lehigh University",
+      companyUrl: "https://www.lehigh.edu",
+    },
+    jevUsage: {
+      flowRole:
+        "Looped recurrent backbone with shared pointer head: one probability vector per option after each depth step, same weights for all depths",
+      primitives: ["Choice"],
+      stateIn:
+        "Caller-provided state text and explicit option list per kev-style decision APIs; depth selects how many loop steps run before reading the head",
+      decisionOut:
+        "Per-option probabilities at the chosen depth; optional calibrated readout when per-depth temperature JSON is loaded",
+      flowSteps: [
+        "Linux, Python 3.12 or 3.13: clone github.com/OpenLAIR/lev, copy the checkout to ../lev-work (cp -R . ../lev-work), install the torch 2.8.0 CPU wheel, then python -m pip install '../lev-work[dev]' per README and docs/INSTALL.md (187 passing pytest tests)",
+        "hf download songdj/Lev-2.6B (or Lev-1.4B / Lev-3B) and set up CUDA PyTorch per docs/INSTALL.md",
+        "Run examples/fixed_depth.py with --depth 1 to 4 or --all-depths for every depth from one full pass",
+        "Add --temperatures calibration/Lev-2.6B-s0.json for calibrated probabilities per model card",
+        "Read docs/RELEASE_STATUS.md and docs/LICENSING.md before production use; upstream model card says research purposes only",
+      ],
+      sourcedMetrics: [
+        {
+          claim:
+            "README and paper main results (fp32, JevBench 231 public items): Lev-1.4B 58.0 / 65.4 / 68.0 / 68.0 % at depths 1 to 4; Lev-2.6B 63.2 / 71.0 / 75.3 / 76.2 %; Lev-3B 69.3 / 72.7 % at depths 1 to 2.",
+          source: "github.com/OpenLAIR/lev README model table and arXiv 2610.20951",
+        },
+        {
+          claim:
+            "README: Lev-2.6B JevBench hard tier 39.6 / 46.8 / 55.9 / 56.8 % across depths 1 to 4.",
+          source: "github.com/OpenLAIR/lev README",
+        },
+        {
+          claim:
+            "model-cards/Lev-2.6B.md: H200 bf16 batch-one p50 latency 51.1 / 100.7 / 150.4 / 200.1 ms at depths 1 to 4; on-demand depth saves 15 to 24 % of loop computation for 0.3 to 0.8 accuracy points (token-weighted cost, not a measured serving speedup).",
+          source: "github.com/OpenLAIR/lev model-cards/Lev-2.6B.md",
+        },
+        {
+          claim:
+            "Project site locked LevBench: on-demand Lev-1.4B and Lev-3B are 5.4 to 8.8 points more accurate than dense models and cascades at the same estimated latency below 50 ms (46 ms and 39 ms); site highlights +5.4 / +7.5 for two cases.",
+          source: "openlair.github.io/lev, 2026-12-12",
+        },
+        {
+          claim:
+            "Lev-2.6B training recipe: LoRA rank 16, one epoch, S31 mixture 18,764 + 12,576 replay records per README reproduction docs.",
+          source: "github.com/OpenLAIR/lev docs/REPRODUCING.md",
+        },
+        {
+          claim:
+            "Hugging Face downloads when checked 2026-12-12: Lev-1.4B 64, Lev-2.6B 55, Lev-3B 33.",
+          source: "Hugging Face model pages, 2026-12-12",
+        },
+        {
+          claim:
+            "README scope: Lev-2.6B did not pass the locked LevBench G3 criterion in any of its three seeds; extra depth can overturn a correct earlier answer; full-size GPU parity on released packages has not been re-run.",
+          source: "github.com/OpenLAIR/lev README scope and limitations",
+        },
+        {
+          claim:
+            "Public GitHub OpenLAIR/lev had 30 stars and 3 forks when checked 2026-12-12.",
+          source: "GitHub, 2026-12-12",
+        },
+      ],
+    },
+    howJevIsUsed:
+      "Lev is open research weights derived from Kev, not hosted api.typesafe.ai System One. jaredpalmer-kev serves fixed-depth Qwen fine-tunes with one forward pass per answer; Lev reuses the same kev import surface but loops the same adapter weights up to four times in hidden space before the pointer head reads out. posthog-jeeves adds depth by generating a reasoning chain in text, then scoring options; Lev adds depth without text generation. The Lev sources publish no side by side JevBench number against hosted Jev. Agreement stopper and on-demand depth results are author-reported offline analyses; latency tables are H200-specific and not portable. Cite https://github.com/OpenLAIR/lev?ref=jev.aitools.fyi, https://arxiv.org/abs/2610.20951?ref=jev.aitools.fyi, and https://openlair.github.io/lev/?ref=jev.aitools.fyi.",
+    keyFeatures: [
+      "Three HF models Lev-1.4B, Lev-2.6B, Lev-3B with native depth operating points 1 to 4 or 1 to 2",
+      "Shared pointer head and joint training so one checkpoint serves any trained depth",
+      "Source checkout install exposes kev-compatible imports; derived from jaredpalmer/kev per NOTICE",
+      "LevBench, Lev-train-v2, Lev-results datasets plus seven of thirteen paper figures reproducible from aggregates",
+      "187 CPU pytest validations documented; separate CUDA path for real inference",
+      "docs/RELEASE_STATUS.md, docs/LICENSING.md, and per-model cards with calibration JSON",
+    ],
+    stack: [
+      "Linux",
+      "Python 3.12 or 3.13",
+      "CUDA GPU for inference",
+      "Ouro and Nanbeige4.2 backbones",
+      "Hugging Face Hub weights and datasets",
+    ],
+    links: {
+      repo: "https://github.com/OpenLAIR/lev",
+      docs: "https://github.com/OpenLAIR/lev/blob/main/docs/REPRODUCING.md",
+      website: "https://openlair.github.io/lev/",
+      demo: "https://openlair.github.io/lev/",
+    },
+    pricingNote:
+      "Apache-2.0 code; backbone and dataset licenses vary per docs/LICENSING.md and model cards. You pay for GPU hardware and Hugging Face bandwidth. No TypeSafe API bill from this listing.",
+    firstSeen: "2026-12-12",
+    relatedSlugs: ["jaredpalmer-kev", "posthog-jeeves"],
+    relatedLearnSlugs: ["system-one", "jev-vs-llm-classification", "where-to-run-jev"],
+    faq: [
+      {
+        question: "What is Lev in one sentence?",
+        answer:
+          "Lev is OpenLAIR's looped decision model: one trained checkpoint returns option probabilities at depth 1 through 4 by reusing the same weights in hidden space, without generating reasoning text.",
+      },
+      {
+        question: "Is Lev affiliated with TypeSafe?",
+        answer:
+          "No. Lev is an independent Lehigh University research release. This listing does not imply TypeSafe or the authors endorse jev.aitools.fyi.",
+      },
+      {
+        question: "How is Lev different from jaredpalmer-kev?",
+        answer:
+          "Kev answers at one fixed depth per call. Lev's code derives from Kev but loops recurrent steps so one checkpoint exposes multiple depth operating points with rising JevBench accuracy in the authors' tables.",
+      },
+      {
+        question: "How is Lev different from posthog-jeeves?",
+        answer:
+          "Jeeves can write a long reasoning chain in text before scoring options. Lev spends extra depth only in hidden states; the README emphasizes no answer string generation for the decision path.",
+      },
+      {
+        question: "Did Lev-2.6B pass locked LevBench G3?",
+        answer:
+          "The README states Lev-2.6B did not pass the locked LevBench G3 criterion in any of its three study seeds. Treat G3 claims carefully until you rerun their evaluation harness.",
+      },
+      {
+        question: "What hardware do I need?",
+        answer:
+          "README documents CPU pytest validation without CUDA. Scoring real checkpoints requires a separate CUDA-capable PyTorch environment and a GPU per docs/INSTALL.md and model cards (research use only).",
+      },
+      {
+        question: "Is online adaptive depth implemented?",
+        answer:
+          "No. The agreement stopper is fitted offline on unlabelled requests for analysis. The authors note online adaptive serving is not implemented in the released code.",
+      },
+    ],
+    metaTitle: "Lev: looped decision models that think deeper",
+    metaDescription:
+      "OpenLAIR Lev loops recurrent LMs (Ouro, Nanbeige) into typed decisions: one checkpoint, depths 1 to 4, no reasoning text. JevBench per authors. CUDA.",
+  },
 };

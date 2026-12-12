@@ -556,8 +556,8 @@
     "lastmod": "2026-11-18"
   },
   "/categories/integrations": {
-    "hash": "26c722aa8e8e55941cc2258f1e88303cc3a2e9457eb04edd7a107fff4fcc660f",
-    "lastmod": "2026-12-09"
+    "hash": "b091d1a9e0f5b5bf7a8a04436b3a132a4ff4a58aa46e2c4d0a1288381793261e",
+    "lastmod": "2026-12-12"
   },
   "/categories/official": {
     "hash": "e741b8977e6836d0c76debb59360c03a847e48967cc79e31ea8cf720561c018e",
@@ -584,8 +584,8 @@
     "lastmod": "2026-11-03"
   },
   "/explore": {
-    "hash": "f5f6e308d79b46e04ae2418d0249128f891470abdce2ddff8a3e3c04e4fcd717",
-    "lastmod": "2026-12-09"
+    "hash": "8432b2922a1d456d9e04b7d382ad3fea68f575c475fa7b9f2866da5675af91bf",
+    "lastmod": "2026-12-12"
   },
   "/for-agents": {
     "hash": "0c64922b780a4166e91fee1b32b7cf4294ddb657cc73245846f8f95d9287da28",
@@ -1302,6 +1302,10 @@
   "/tools/openbmb-minicpm-ocr-jev": {
     "hash": "defdba12f27d45aab669a7d4c577ae9f911aa51ab81d079796301ee72159baaa",
     "lastmod": "2026-10-30"
+  },
+  "/tools/openlair-lev": {
+    "hash": "11afb7d3fbc63e9b53e41561c618a4999cbadcd3bd0a811389ecafd01b2660f8",
+    "lastmod": "2026-12-12"
   },
   "/tools/openlayer-ai-jevals": {
     "hash": "6c50a2a7ba423997b9d5f87cf89a1fe96b94a933fd1f83920edc64ce8b553cb8",
