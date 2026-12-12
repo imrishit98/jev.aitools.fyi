@@ -3089,5 +3089,25 @@
     "sourcePlatform": "github",
     "detailPage": true,
     "updatedAt": "2026-12-09"
+  },
+  {
+    "slug": "openlair-lev",
+    "title": "Lev: looped decision models that think deeper",
+    "oneLiner": "OpenLAIR Lev loops Ouro recurrent backbones into System 1.5 decision models: one checkpoint, up to four depths, probabilities per option without reasoning text.",
+    "description": "Lev (github.com/OpenLAIR/lev, Apache-2.0, arXiv 2610.20951) from Lehigh University adapts looped LMs with a shared pointer head; code derives from jaredpalmer/kev. Hugging Face songdj/Lev-1.4B, Lev-2.6B, Lev-3B plus LevBench. CUDA GPU for inference; research use per model cards.",
+    "category": "integrations",
+    "tags": ["integrations", "open-source", "decision-model", "system-one", "research"],
+    "language": "Python",
+    "stars": 30,
+    "url": "https://openlair.github.io/lev/",
+    "repoUrl": "https://github.com/OpenLAIR/lev",
+    "postUrl": "https://arxiv.org/abs/2610.20951",
+    "demoUrl": "https://openlair.github.io/lev/",
+    "badges": ["has-demo"],
+    "creatorHandle": "OpenLAIR",
+    "creatorName": "Dingjie Song and Zhiling Yan, Lehigh University",
+    "sourcePlatform": "github",
+    "detailPage": true,
+    "updatedAt": "2026-12-12"
   }
 ]
