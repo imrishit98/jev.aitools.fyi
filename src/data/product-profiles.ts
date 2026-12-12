@@ -16882,7 +16882,7 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
       decisionOut:
         "Per-option probabilities at the chosen depth; optional calibrated readout when per-depth temperature JSON is loaded",
       flowSteps: [
-        "Linux, Python 3.12 or 3.13: clone OpenLAIR/lev, install the source checkout with pip per README quick start (torch CPU wheel plus pip install ../lev-work[dev]; 187 passing pytest tests)",
+        "Linux, Python 3.12 or 3.13: clone github.com/OpenLAIR/lev, copy the checkout to ../lev-work (cp -R . ../lev-work), install the torch 2.8.0 CPU wheel, then python -m pip install '../lev-work[dev]' per README and docs/INSTALL.md (187 passing pytest tests)",
         "hf download songdj/Lev-2.6B (or Lev-1.4B / Lev-3B) and set up CUDA PyTorch per docs/INSTALL.md",
         "Run examples/fixed_depth.py with --depth 1 to 4 or --all-depths for every depth from one full pass",
         "Add --temperatures calibration/Lev-2.6B-s0.json for calibrated probabilities per model card",
