@@ -17028,7 +17028,7 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
         "Pick a planner provider string (for example openrouter:anthropic/claude-haiku-5.5) and set its API key in the environment or app Keychain per README",
         "For TypeSafe Jev direct: export TYPESAFE_API_KEY and pass --decider jev or --decider jev:<model> (default model jev-latest per jev.py)",
         "For Jev through OpenRouter Decisions: export OPENROUTER_API_KEY and pass --decider jev:openrouter:typesafe/jev-1.14 (same key as the planner when both use OpenRouter, per README and jev.py)",
-        "CLI example from README: freefall run --dry-run --text \"search for Jev in the browser\" --provider openrouter:anthropic/claude-haiku-5.5 --decider jev",
+        "Adapted from the README example: freefall run --dry-run --text \"search for Jev in the browser\" --provider openrouter:anthropic/claude-haiku-5.5 --decider jev",
         "Or start the brain: freefall serve --provider <planner> --decider jev; MCP tools include freefall_decide on the current frame",
         "Without API keys the README states local offline heuristics are the default decider, not Jev",
       ],
@@ -17119,7 +17119,7 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
           "No. jev.aitools.fyi is an independent catalog. Freefall is third-party open source from Walid Boulanouar; TypeSafe hosts Jev APIs when you choose that decider.",
       },
     ],
-    metaTitle: "Freefall: open source Skydive alternative with Jev",
+    metaTitle: "Freefall: open source Skydive alternative, Jev optional",
     metaDescription:
       "MIT Freefall: macOS voice and screen agent, any planner; Jev is one optional --decider among five. 2.8k stars on 2026-12-15. Not affiliated with TypeSafe.",
   },
