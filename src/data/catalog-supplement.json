@@ -3109,5 +3109,23 @@
     "sourcePlatform": "github",
     "detailPage": true,
     "updatedAt": "2026-12-12"
+  },
+  {
+    "slug": "walidboulanouar-freefall",
+    "title": "Freefall",
+    "oneLiner": "MIT macOS voice and screen agent: any planner model, optional Jev typed decider, open source Skydive alternative per README.",
+    "description": "Freefall (github.com/walidboulanouar/freefall) streams voice and screen to a planner while a fast decision backend answers bounded gates. README lists jev among five --decider options. Distinct from milind-soni-tiptour-macos and sac-y-jev-cu in this directory.",
+    "category": "browser-computer-use",
+    "tags": ["browser-computer-use", "macos", "voice", "computer-use", "mcp"],
+    "language": "Python",
+    "stars": 2807,
+    "url": "https://walidboulanouar.github.io/freefall/",
+    "repoUrl": "https://github.com/walidboulanouar/freefall",
+    "badges": ["mcp"],
+    "creatorHandle": "walidboulanouar",
+    "creatorName": "Walid Boulanouar",
+    "sourcePlatform": "github",
+    "detailPage": true,
+    "updatedAt": "2026-12-15"
   }
 ]

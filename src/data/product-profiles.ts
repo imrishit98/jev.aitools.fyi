@@ -17000,4 +17000,127 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
     metaDescription:
       "OpenLAIR Lev loops recurrent LMs (Ouro, Nanbeige) into typed decisions: one checkpoint, depths 1 to 4, no reasoning text. JevBench per authors. CUDA.",
   },
+
+  "walidboulanouar-freefall": {
+    slug: "walidboulanouar-freefall",
+    status: "published",
+    problem:
+      "Voice and screen agents that send every yes/no gate to the same giant planner model feel slow, costly, and hard to stop before a risky click.",
+    targetUser:
+      "macOS 14 or later users who want an open source, any-model voice and screen loop with a separate fast decision backend, and who may opt into Jev instead of OpenAI Decisions or offline heuristics.",
+    overview:
+      "Freefall (github.com/walidboulanouar/freefall, MIT) is a voice and screen agent for macOS 14 or later that streams your screen and voice to a planner model you pick while a typed decision backend answers bounded questions (is this speech for me, is the step done, is this action risky, is the plan stale). The README positions it as an open source alternative to OpenAI Skydive: MIT licensed, any provider for planning (OpenAI, Anthropic, Gemini, OpenRouter, Ollama, LM Studio, vLLM, OpenAI-compatible servers, or ChatGPT plan via Codex CLI), macOS only, free apart from model usage. A native menu-bar app, CLI, brain WebSocket server, MCP server (`freefall mcp`), optional Live preview (OpenAI Realtime or Gemini Live), and six clocks timing logs ship in the repo. Public GitHub walidboulanouar/freefall had 2,807 stars and 505 forks when checked 2026-12-15 UTC (repository created 2026-12-15). Skydive comparison rows in the README (as of December 2026) describe Skydive as proprietary, OpenAI-only, macOS, ChatGPT Pro from $100 a month; this directory is not affiliated with TypeSafe, OpenAI, or Walid Boulanouar.",
+    creator: {
+      name: "Walid Boulanouar",
+      handle: "walidboulanouar",
+      xUrl: "https://x.com/WalidBou07",
+      githubUrl: "https://github.com/walidboulanouar",
+    },
+    jevUsage: {
+      flowRole:
+        "Optional fast decision backend for predicate, choice, and score questions while the planner writes command lines",
+      primitives: ["Noul", "Choice", "Score"],
+      stateIn:
+        "Bounded decision questions plus evidence text, optional state context, and screen frames as JPEG assets on the Jev path per src/freefall/decide/jev.py.",
+      decisionOut:
+        "Typed answers for speech targeting, step completion, risk, and plan staleness; routed through the same safety gate as planner commands.",
+      flowSteps: [
+        "Pick a planner provider string (for example openrouter:anthropic/claude-haiku-5.5) and set its API key in the environment or app Keychain per README",
+        "For TypeSafe Jev direct: export TYPESAFE_API_KEY and pass --decider jev or --decider jev:<model> (default model jev-latest per jev.py)",
+        "For Jev through OpenRouter Decisions: export OPENROUTER_API_KEY and pass --decider jev:openrouter:typesafe/jev-1.14 (same key as the planner when both use OpenRouter, per README and jev.py)",
+        "CLI example from README: freefall run --dry-run --text \"search for Jev in the browser\" --provider openrouter:anthropic/claude-haiku-5.5 --decider jev",
+        "Or start the brain: freefall serve --provider <planner> --decider jev; MCP tools include freefall_decide on the current frame",
+        "Without API keys the README states local offline heuristics are the default decider, not Jev",
+      ],
+      sourcedMetrics: [
+        {
+          claim:
+            "README lists five decision backends: openai:gpt-6-luna, structured:<provider>, jev (TypeSafe), jev:openrouter:typesafe/jev-1.14, and local offline heuristics used when no key is set.",
+          source: "github.com/walidboulanouar/freefall README Use any model section and src/freefall/decide/__init__.py",
+        },
+        {
+          claim:
+            "jev.py module docstring: opt-in TypeSafe adapter with no network until decide(); direct POST /systemone with TYPESAFE_API_KEY or OpenRouter POST /decisions with OPENROUTER_API_KEY; maps predicate to Noul, choice to Choice with criteria, levels to Score; attaches screen frames as image assets.",
+          source: "github.com/walidboulanouar/freefall src/freefall/decide/jev.py",
+        },
+        {
+          claim:
+            "README Why it feels fast: on one screenshot, five typed judgments took 736 ms on the OpenAI Decisions API versus 2,619 ms to first text on the Responses API (single run, not a benchmark).",
+          source: "github.com/walidboulanouar/freefall README",
+        },
+        {
+          claim:
+            "README states instant commands such as scroll down, next tab, zoom in, press shortcuts, click at pointer, type hello, and open app names run in about a millisecond with no model call.",
+          source: "github.com/walidboulanouar/freefall README Command grammar",
+        },
+        {
+          claim:
+            "Public GitHub repository walidboulanouar/freefall had 2,807 stars and 505 forks when checked 2026-12-15 UTC.",
+          source: "GitHub API, 2026-12-15",
+        },
+      ],
+    },
+    howJevIsUsed:
+      "Jev is one optional decider among five, not the default when keys are missing (local heuristics are). Freefall splits planning from quick judgments: the planner streams one command per line while the decision backend handles parallel yes/no and pick-one checks, with screen frames eligible on the Jev adapter per jev.py. Versus milind-soni-tiptour-macos (/apps/milind-soni-tiptour-macos): TipTour is a menu-bar click router over locally detected labels with Jev as the default text mode and a separate Gemini voice path; it does not document a voice planner, any-model provider matrix, or five interchangeable decider strings. Versus sac-y-jev-cu (/apps/sac-y-jev-cu): Jev-cu is a Codex skill that feeds accessibility text only to Jev with dry-run defaults; Freefall is a full macOS voice and screen product that sends frames to the planner and can send frames to Jev when that decider is selected. The README comparison table (as of December 2026) contrasts Freefall with OpenAI Skydive and HeyClicky on open source, models, platforms, and price; cite that table for Skydive facts, not this site. No published accuracy shootout between Jev and the other Freefall deciders appears in the sources reviewed here.",
+    keyFeatures: [
+      "Menu-bar macOS app with Dry-run, Background (default), Drive, and Guide modes",
+      "Any-model planner strings plus optional ChatGPT plan via signed-in Codex CLI",
+      "Five --decider backends including Jev direct and Jev via OpenRouter",
+      "Push to talk (Control+Space), continuous screen stream, instant command grammar",
+      "MCP server freefall mcp for Claude Code, Codex, and Cursor",
+      "freefall replay and freefall bench timing; optional Dexter-1 pointer lane (Apache 2.0, not bundled)",
+    ],
+    stack: [
+      "Python 3.11+ brain",
+      "Swift macOS 14+ app",
+      "ScreenCaptureKit",
+      "TypeSafe System One or OpenRouter Decisions for Jev",
+      "MIT license",
+    ],
+    links: {
+      repo: "https://github.com/walidboulanouar/freefall",
+      docs: "https://github.com/walidboulanouar/freefall#command-line",
+      website: "https://walidboulanouar.github.io/freefall/",
+    },
+    pricingNote:
+      "MIT open source; you pay model providers you choose. Jev direct needs TYPESAFE_API_KEY; Jev via OpenRouter needs OPENROUTER_API_KEY per jev.py. Demo model needs no key.",
+    firstSeen: "2026-12-15",
+    relatedSlugs: [
+      "milind-soni-tiptour-macos",
+      "sac-y-jev-cu",
+      "awlevin-typesafe-computer-use",
+      "shhivv-arc-cua",
+    ],
+    relatedLearnSlugs: ["use-cases", "system-one", "jev-vs-llm-classification"],
+    faq: [
+      {
+        question: "Is Jev the default decision backend in Freefall?",
+        answer:
+          "No. The README states local offline heuristics run when no key is set. Jev is opt in via --decider jev or jev:openrouter:typesafe/jev-1.14.",
+      },
+      {
+        question: "What environment variables does the Jev adapter use?",
+        answer:
+          "jev.py reads TYPESAFE_API_KEY for direct POST /systemone (model default jev-latest) or OPENROUTER_API_KEY for OpenRouter POST /decisions when the spec starts with jev:openrouter:.",
+      },
+      {
+        question: "Does Jev see screen pixels in Freefall?",
+        answer:
+          "When you select a Jev decider, jev.py attaches JPEG screen frames as image assets on the TypeSafe path or inline image parts on the OpenRouter path. Other decider backends use their own transports per README.",
+      },
+      {
+        question: "How is Freefall different from OpenAI Skydive?",
+        answer:
+          "Cite the README comparison table as of December 2026: Freefall is MIT and any-model on macOS; the table lists Skydive as proprietary, OpenAI-only, macOS, ChatGPT Pro from $100 a month. This directory is not affiliated with either product.",
+      },
+      {
+        question: "Is this listing affiliated with TypeSafe or the author?",
+        answer:
+          "No. jev.aitools.fyi is an independent catalog. Freefall is third-party open source from Walid Boulanouar; TypeSafe hosts Jev APIs when you choose that decider.",
+      },
+    ],
+    metaTitle: "Freefall: open source Skydive alternative with Jev",
+    metaDescription:
+      "MIT Freefall: macOS voice and screen agent, any planner; Jev is one optional --decider among five. 2.8k stars on 2026-12-15. Not affiliated with TypeSafe.",
+  },
 };

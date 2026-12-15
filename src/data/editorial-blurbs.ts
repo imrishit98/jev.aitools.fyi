@@ -357,6 +357,8 @@ export const editorialBlurbsBySlug: Record<string, string> = {
     "Idiap's Optio compares each option's [OPT] hidden state to one decision state; trained on up to seventeen options per question, it still picks among two hundred nineteen ESC-50 labels in one audio forward pass, then flips back to captions on the same Qwen backbone. README tables are author-reported; you need CUDA and it is not hosted TypeSafe.",
   "openlair-lev":
     "Lehigh's Lev keeps one Kev-derived checkpoint and spends extra depth in hidden loops, not a Jeeves reasoning chain: the README's JevBench table climbs from 63.2% to 76.2% for Lev-2.6B across four depths on 231 public items, with honest gates that Lev-2.6B never passed locked LevBench G3. CUDA inference, Apache-2.0 repo, thirty stars.",
+  "walidboulanouar-freefall":
+    "Freefall is the open source Skydive-shaped macOS agent everyone started starring on day one: hold Control-Space, pick any planner, and let a fast decider (including optional Jev) answer the boring is-it-done and is-it-risky questions before your big model plans the click.",
 };
 
 export function getHandwrittenEditorialBlurb(slug: string): string | undefined {
