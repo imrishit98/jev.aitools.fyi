@@ -17,7 +17,7 @@ SEO/LLM impact: One answer-first profile with sourced README and jev.py facts, d
 
 | slug | metaTitle (<=60) | metaDescription (<=160) |
 |------|------------------|-------------------------|
-| walidboulanouar-freefall | 50 | 154 |
+| walidboulanouar-freefall | 55 | 154 |
 
 **Screenshots (desktop and mobile)**
 

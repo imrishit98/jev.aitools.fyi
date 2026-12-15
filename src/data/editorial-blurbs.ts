@@ -358,7 +358,7 @@ export const editorialBlurbsBySlug: Record<string, string> = {
   "openlair-lev":
     "Lehigh's Lev keeps one Kev-derived checkpoint and spends extra depth in hidden loops, not a Jeeves reasoning chain: the README's JevBench table climbs from 63.2% to 76.2% for Lev-2.6B across four depths on 231 public items, with honest gates that Lev-2.6B never passed locked LevBench G3. CUDA inference, Apache-2.0 repo, thirty stars.",
   "walidboulanouar-freefall":
-    "MIT Freefall picked up about 2,807 GitHub stars the day the repo was created (checked 2026-12-15). Hold Control-Space, pick any planner, and let a fast decider (including optional Jev) gate is-it-done and is-it-risky before the big model plans the click.",
+    "MIT Freefall had 2,807 GitHub stars the day the repo was created (checked 2026-12-15). Hold Control-Space, pick any planner, and let a fast decider (including optional Jev) gate is-it-done and is-it-risky before the big model plans the click.",
 };
 
 export function getHandwrittenEditorialBlurb(slug: string): string | undefined {
