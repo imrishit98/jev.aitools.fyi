@@ -359,6 +359,10 @@ export const editorialBlurbsBySlug: Record<string, string> = {
     "Lehigh's Lev keeps one Kev-derived checkpoint and spends extra depth in hidden loops, not a Jeeves reasoning chain: the README's JevBench table climbs from 63.2% to 76.2% for Lev-2.6B across four depths on 231 public items, with honest gates that Lev-2.6B never passed locked LevBench G3. CUDA inference, Apache-2.0 repo, thirty stars.",
   "walidboulanouar-freefall":
     "MIT Freefall had 2,807 GitHub stars the day the repo was created (checked 2026-12-15). Hold Control-Space, pick any planner, and let a fast decider (including optional Jev) gate is-it-done and is-it-risky before the big model plans the click.",
+  "bigai-nlco-doppio":
+    "BIGAI NLCo's Doppio had 126 GitHub stars within a day of the Dec 17 launch (checked 2026-12-18). It keeps listening while it speaks on macOS 14+, cancels mid-reply work on barge-in, and caps first Jev control picks at 1.4s to 2.5s per docs/backend.md while Terra plans longer edits.",
+  "taoszhang-jevagent":
+    "JevAgent's README reports Crafter mean progress 78.64% at 0.69 s per step on an A800 for the Crafter RL 27B checkpoint, and AndroidWorld success 82.76% for the GUI RL 27B model. Code is Apache-2.0; public weights are CC-BY-NC-4.0 research only.",
 };
 
 export function getHandwrittenEditorialBlurb(slug: string): string | undefined {

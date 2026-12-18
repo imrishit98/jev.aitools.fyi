@@ -3127,5 +3127,42 @@
     "sourcePlatform": "github",
     "detailPage": true,
     "updatedAt": "2026-12-15"
+  },
+  {
+    "slug": "bigai-nlco-doppio",
+    "title": "Doppio: full-duplex macOS agent with Jev",
+    "oneLiner": "BIGAI NLCo MIT Doppio: full-duplex macOS 14+ desktop agent; Swift UI plus Python controller; default Jev jev-1.14.0 for control picks, Terra for multi-step plans.",
+    "description": "Doppio (github.com/bigai-nlco/Doppio) listens while it speaks and acts in your apps. README and docs/backend.md route fast control decisions through Jev (TypeSafe, OpenRouter, or local GS1) while gpt-6.1-terra reasons on plans. Distinct from walidboulanouar-freefall and milind-soni-tiptour-macos in this directory.",
+    "category": "browser-computer-use",
+    "tags": ["browser-computer-use", "macos", "voice", "computer-use", "full-duplex"],
+    "language": "Python",
+    "stars": 126,
+    "url": "https://github.com/bigai-nlco/Doppio",
+    "repoUrl": "https://github.com/bigai-nlco/Doppio",
+    "badges": [],
+    "creatorHandle": "bigai-nlco",
+    "creatorName": "BIGAI NLCo",
+    "sourcePlatform": "github",
+    "detailPage": true,
+    "updatedAt": "2026-12-18"
+  },
+  {
+    "slug": "taoszhang-jevagent",
+    "title": "JevAgent: 27B open decision models for agents",
+    "oneLiner": "JevAgent (arXiv 2612.26255): five public 27B checkpoints score agent actions in one forward pass; README tables cover Crafter, AndroidWorld, and AndroidControl-High.",
+    "description": "taoszhang/JevAgent ships inference, Crafter eval, AndroidControl offline eval, and FSDP SFT scripts. Apache-2.0 code; Hugging Face weights are CC-BY-NC-4.0 for non-commercial research per README. Distinct from openlair-lev and qwenaudio-qwen-audio-jev here.",
+    "category": "integrations",
+    "tags": ["integrations", "open-source", "decision-model", "research", "huggingface"],
+    "language": "Python",
+    "stars": 5,
+    "url": "https://arxiv.org/abs/2612.26255",
+    "repoUrl": "https://github.com/taoszhang/JevAgent",
+    "postUrl": "https://arxiv.org/abs/2612.26255",
+    "badges": [],
+    "creatorHandle": "taoszhang",
+    "creatorName": "Tao Zhang et al.",
+    "sourcePlatform": "github",
+    "detailPage": true,
+    "updatedAt": "2026-12-18"
   }
 ]
