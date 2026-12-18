@@ -24,16 +24,16 @@ SEO/LLM impact: Two answer-first profiles with README and docs-sourced facts, ex
 
 | Profile | Desktop | Mobile |
 |---------|---------|--------|
-| Doppio | ![bigai-nlco-doppio desktop](https://github.com/imrishit98/jev.aitools.fyi/blob/4d1e175f41eb8f588c03298cb1664060a6419bf9/pr-assets/screenshots/cool-finds-20261219/bigai-nlco-doppio-desktop.png?raw=true) | ![bigai-nlco-doppio mobile](https://github.com/imrishit98/jev.aitools.fyi/blob/4d1e175f41eb8f588c03298cb1664060a6419bf9/pr-assets/screenshots/cool-finds-20261219/bigai-nlco-doppio-mobile.png?raw=true) |
-| JevAgent | ![taoszhang-jevagent desktop](https://github.com/imrishit98/jev.aitools.fyi/blob/4d1e175f41eb8f588c03298cb1664060a6419bf9/pr-assets/screenshots/cool-finds-20261219/taoszhang-jevagent-desktop.png?raw=true) | ![taoszhang-jevagent mobile](https://github.com/imrishit98/jev.aitools.fyi/blob/4d1e175f41eb8f588c03298cb1664060a6419bf9/pr-assets/screenshots/cool-finds-20261219/taoszhang-jevagent-mobile.png?raw=true) |
+| Doppio | ![bigai-nlco-doppio desktop](https://github.com/imrishit98/jev.aitools.fyi/blob/cde18999b75ad02d15cbea7b30ce02ae2437e432/pr-assets/screenshots/cool-finds-20261219/bigai-nlco-doppio-desktop.png?raw=true) | ![bigai-nlco-doppio mobile](https://github.com/imrishit98/jev.aitools.fyi/blob/cde18999b75ad02d15cbea7b30ce02ae2437e432/pr-assets/screenshots/cool-finds-20261219/bigai-nlco-doppio-mobile.png?raw=true) |
+| JevAgent | ![taoszhang-jevagent desktop](https://github.com/imrishit98/jev.aitools.fyi/blob/cde18999b75ad02d15cbea7b30ce02ae2437e432/pr-assets/screenshots/cool-finds-20261219/taoszhang-jevagent-desktop.png?raw=true) | ![taoszhang-jevagent mobile](https://github.com/imrishit98/jev.aitools.fyi/blob/cde18999b75ad02d15cbea7b30ce02ae2437e432/pr-assets/screenshots/cool-finds-20261219/taoszhang-jevagent-mobile.png?raw=true) |
 
 **Build proof (`pnpm lastmod:update`, `pnpm lint`, `pnpm exec tsc --noEmit`, `pnpm build`)**
 
-Full build log: [pr-assets/cool-finds-20261219-build.log](https://github.com/imrishit98/jev.aitools.fyi/blob/4d1e175f41eb8f588c03298cb1664060a6419bf9/pr-assets/cool-finds-20261219-build.log)
+Full build log: [pr-assets/cool-finds-20261219-build.log](https://github.com/imrishit98/jev.aitools.fyi/blob/cde18999b75ad02d15cbea7b30ce02ae2437e432/pr-assets/cool-finds-20261219-build.log)
 
-Lint log: [pr-assets/cool-finds-20261219-lint.log](https://github.com/imrishit98/jev.aitools.fyi/blob/4d1e175f41eb8f588c03298cb1664060a6419bf9/pr-assets/cool-finds-20261219-lint.log)
+Lint log: [pr-assets/cool-finds-20261219-lint.log](https://github.com/imrishit98/jev.aitools.fyi/blob/cde18999b75ad02d15cbea7b30ce02ae2437e432/pr-assets/cool-finds-20261219-lint.log)
 
-Typecheck log (pre-existing errors elsewhere): [pr-assets/cool-finds-20261219-tsc.log](https://github.com/imrishit98/jev.aitools.fyi/blob/4d1e175f41eb8f588c03298cb1664060a6419bf9/pr-assets/cool-finds-20261219-tsc.log)
+Typecheck log (pre-existing errors elsewhere): [pr-assets/cool-finds-20261219-tsc.log](https://github.com/imrishit98/jev.aitools.fyi/blob/cde18999b75ad02d15cbea7b30ce02ae2437e432/pr-assets/cool-finds-20261219-tsc.log)
 
 `pnpm lastmod:update`, `pnpm lint`, and `pnpm build` passed on this branch.
 
