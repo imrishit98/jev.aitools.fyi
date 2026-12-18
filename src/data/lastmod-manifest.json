@@ -103,6 +103,10 @@
     "hash": "1f2754489ac6f39b913bb20e465bcfafecfc5571b6c1e8c5ef50f28b40098dc5",
     "lastmod": "2026-11-24"
   },
+  "/apps/bigai-nlco-doppio": {
+    "hash": "1a2e902b008b6f762b00a645f59183dd9936835a37deb7ce01b9449bc77ec236",
+    "lastmod": "2026-12-18"
+  },
   "/apps/brainstormity-jev-moderation-bot": {
     "hash": "213da1383f22a9a8b0afa3e6bd1468e89cf03b80cb6b7e9c6303f62163a364f6",
     "lastmod": "2026-09-17"
@@ -548,8 +552,8 @@
     "lastmod": "2026-12-09"
   },
   "/categories/browser-computer-use": {
-    "hash": "cf5ed7d499581d91607ac814eb351931b31130b570ca660f8a6a070d454275f7",
-    "lastmod": "2026-12-15"
+    "hash": "e050d5167b7ff2663eca5648017804d9ec2fa2c130f759824aded780f2ad307b",
+    "lastmod": "2026-12-18"
   },
   "/categories/games": {
     "hash": "e2e3a631197720aaa399d96139b14e6ae132dbb956648fb71f1bb5eeea46e5f4",
@@ -560,8 +564,8 @@
     "lastmod": "2026-11-18"
   },
   "/categories/integrations": {
-    "hash": "b091d1a9e0f5b5bf7a8a04436b3a132a4ff4a58aa46e2c4d0a1288381793261e",
-    "lastmod": "2026-12-12"
+    "hash": "32e22d3af983f64de179f447b328371246e90bb22e1ad16eec4fd2e603caf35e",
+    "lastmod": "2026-12-18"
   },
   "/categories/official": {
     "hash": "e741b8977e6836d0c76debb59360c03a847e48967cc79e31ea8cf720561c018e",
@@ -588,8 +592,8 @@
     "lastmod": "2026-11-03"
   },
   "/explore": {
-    "hash": "97df6e3ff9d76df8ce819de4fe9d909f6958c81aa065e100c889d6cc22bb79ed",
-    "lastmod": "2026-12-15"
+    "hash": "3b70a4b8ffda41684dffe2b46e286d1f3fc0ee00b41e05125ef6dd2da4fab64b",
+    "lastmod": "2026-12-18"
   },
   "/for-agents": {
     "hash": "0c64922b780a4166e91fee1b32b7cf4294ddb657cc73245846f8f95d9287da28",
@@ -1414,6 +1418,10 @@
   "/tools/tanstack-ai-decide": {
     "hash": "1622f94fdcfa75de265f4de73a30f9ca634f9effddccee96ff9eaec19c51fe0c",
     "lastmod": "2026-09-23"
+  },
+  "/tools/taoszhang-jevagent": {
+    "hash": "166ba7d7d6f63aaf76ada5ce583e5e74eca313f5eaeee8d27c860627343d3bac",
+    "lastmod": "2026-12-18"
   },
   "/tools/tencent-wepocketmodel": {
     "hash": "3741441b24398c0672c99756df33af775739a53b33206ae8d005b22fed2b405a",

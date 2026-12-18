@@ -17123,4 +17123,232 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
     metaDescription:
       "MIT Freefall: macOS voice and screen agent, any planner; Jev is one optional --decider among five. 2.8k stars on 2026-12-15. Not affiliated with TypeSafe.",
   },
+
+  "bigai-nlco-doppio": {
+    slug: "bigai-nlco-doppio",
+    status: "published",
+    problem:
+      "Full voice desktop agents that stop listening while they talk cannot recover when you correct them mid sentence, and planners that handle every control pick add latency on each click.",
+    targetUser:
+      "macOS 14 or later users with Xcode 16 plus and uv for a source build (or the standalone Mac ZIP) who can supply reasoning, decision, and optional speech API keys and want a full-duplex agent that pairs Terra style planning with fast Jev control selection.",
+    overview:
+      "Doppio (github.com/bigai-nlco/Doppio, MIT) is a full-duplex desktop agent for macOS 14 or later from the GitHub organization bigai-nlco. The README describes it as listening while it speaks and working in your apps: you can interrupt mid reply (for example to keep a title but change only one paragraph), and Doppio cancels pending work and queued audio, keeps your correction, and checks the current window before continuing. Architecture: a native Swift app handles capture, playback, overlays, and desktop input; a portable Python controller exchanges typed messages over private pipes and calls four independent APIs for decisions, reasoning, transcription, and speech synthesis. ScreenCaptureKit requests up to 20 frames per second; while the controller acknowledges one frame, the Mac keeps only the newest waiting frame per the README How it works table. Default decision settings in the README use model jev-1.14.0 at https://api.typesafe.ai/v1 with images true and key_env DOPPIO_DECISION_KEY; Doppio appends /systemone for direct Jev requests. docs/models.md documents OpenRouter (base_url https://openrouter.ai/api/v1, model typesafe/jev-1.14, /decisions route) and a local GS1 text-only server example (http://127.0.0.1:8010/v1, images false). Reasoning defaults to gpt-6.1-terra via https://api.openai.com/v1 with /responses streaming. docs/backend.md states the desktop limits the first choice request to 1.4 seconds for text or 2.5 seconds with an image; Jev can select a visible control directly, corroborate a Terra plan in one batch, or route disagreements through constrained Terra before dispatch. Quick start per README: macOS 14 plus, Xcode 16 plus, uv; make setup; configure .env and config/credentials.yaml; make doctor && make run. Standalone Mac ZIP users locate ~/Library/Application Support/Doppio/credentials.yaml per README. Public GitHub bigai-nlco/Doppio had 126 stars and 17 forks when checked 2026-12-18 UTC (repository created 2026-12-17). The README License section states MIT. The README roadmap lists reproducible latency measurements and a complete OSWorld 2.1 evaluation as future work; no published Jev versus baseline accuracy benchmarks appear in the sources reviewed here. This directory is not affiliated with TypeSafe, BIGAI NLCo, or OpenAI.",
+    creator: {
+      name: "BIGAI NLCo",
+      handle: "bigai-nlco",
+      githubUrl: "https://github.com/bigai-nlco",
+    },
+    jevUsage: {
+      flowRole:
+        "Fast visual and text control selection and plan corroboration while Terra (gpt-6.1-terra) handles multi-step reasoning and recovery",
+      primitives: ["Choice"],
+      stateIn:
+        "Bounded choice batches with optional screen images on the default Jev path (images true in README decision block); GS1 path is text-only per docs/models.md",
+      decisionOut:
+        "Choice distributions for direct controls, shortcut tables, plan corroboration, and target or scope safety checks before desktop input per docs/backend.md",
+      flowSteps: [
+        "Clone github.com/bigai-nlco/Doppio, run make setup, and edit .env (DOPPIO_REASONING_KEY, DOPPIO_DECISION_KEY) plus config/credentials.yaml per README Quick start",
+        "Keep the README decision block (jev-1.14.0, https://api.typesafe.ai/v1, images true) or switch to OpenRouter typesafe/jev-1.14 or local GS1 per docs/models.md",
+        "Set reasoning.model to gpt-6.1-terra (or your gateway) with streaming Responses support per docs/models.md",
+        "Run make doctor && make run; grant Accessibility and Screen and System Audio Recording on macOS",
+        "Type a command such as Open Calculator, then try a visual request such as Circle the clear button per README Run your first command",
+      ],
+      sourcedMetrics: [
+        {
+          claim:
+            "README How it works: ScreenCaptureKit up to 20 fps; desktop controller gives Jev up to 1.4 seconds for text or 2.5 seconds with an image for a direct control decision before Terra recovery.",
+          source: "github.com/bigai-nlco/Doppio README and docs/backend.md Decision recovery",
+        },
+        {
+          claim:
+            "docs/models.md: direct TypeSafe Jev ID jev-1.14.0 on POST /v1/systemone; OpenRouter accepts typesafe/jev-1.14 on /api/v1/decisions; desktop gateway caps initial attempt at 1.4 and 2.5 seconds respectively.",
+          source: "github.com/bigai-nlco/Doppio docs/models.md",
+        },
+        {
+          claim:
+            "Public GitHub bigai-nlco/Doppio had 126 stars and 17 forks when checked 2026-12-18 UTC; created 2026-12-17.",
+          source: "GitHub API, 2026-12-18",
+        },
+      ],
+    },
+    howJevIsUsed:
+      "Doppio wires Jev (or OpenRouter Jev, or local GS1) as the default fast decision service alongside a separate Terra reasoning API, not as an optional fifth string among offline heuristics like walidboulanouar-freefall (/apps/walidboulanouar-freefall). The README License section states Doppio includes code adapted from Freefall and points to mac/Resources/Freefall-LICENSE.txt; this listing still treats Freefall and Doppio as separate products with different architectures. Freefall documents any planner with five interchangeable decider backends and optional Jev; Doppio ships a fixed Swift plus Python full-duplex stack with barge-in cancellation, four API roles, and README default credentials centered on jev-1.14.0 plus gpt-6.1-terra. Versus milind-soni-tiptour-macos (/apps/milind-soni-tiptour-macos): TipTour is a menu-bar click companion over locally detected labels with a separate Gemini voice path; Doppio is a documented full-duplex voice and keyboard agent with ScreenCaptureKit framing and Terra planned multi-step editing. benchmark/README.md documents evaluation commands but no published Jev versus baseline accuracy table in the sources reviewed here. No affiliation with TypeSafe is claimed by this listing; you bring DOPPIO_DECISION_KEY or OpenRouter keys per README. Cite github.com/bigai-nlco/Doppio README, docs/backend.md, and docs/models.md.",
+    keyFeatures: [
+      "Full-duplex macOS 14 plus agent: interrupt speech cancels queued audio and pending work per README",
+      "Swift companion plus Python controller over private pipes",
+      "Default Jev jev-1.14.0 with images; OpenRouter and local GS1 alternatives in docs/models.md",
+      "Terra gpt-6.1-terra reasoning for plans and decision recovery per docs/backend.md",
+      "Six Vimeo usage demos linked from README Usage gallery",
+      "make doctor offline checks; make test-core and make test-mac documented in README Contribute",
+    ],
+    stack: [
+      "macOS 14 plus",
+      "Swift native app",
+      "Python controller (uv)",
+      "ScreenCaptureKit",
+      "TypeSafe Jev, OpenRouter Decisions, or GS1",
+      "MIT license",
+    ],
+    links: {
+      repo: "https://github.com/bigai-nlco/Doppio",
+      docs: "https://github.com/bigai-nlco/Doppio/blob/main/docs/backend.md",
+    },
+    pricingNote:
+      "MIT open source per README LICENSE (with Freefall-adapted code notice in mac/Resources/Freefall-LICENSE.txt). You pay reasoning, decision, ASR, and TTS providers you configure. The README License section states the optional VoxTurn model used in some voice setups has separate noncommercial terms (see docs/turns.md). Default paths expect DOPPIO_REASONING_KEY and DOPPIO_DECISION_KEY. Screen content and instructions may reach providers per README privacy notes.",
+    firstSeen: "2026-12-18",
+    relatedSlugs: ["walidboulanouar-freefall", "milind-soni-tiptour-macos"],
+    relatedLearnSlugs: ["use-cases", "system-one", "jev-vs-llm-classification"],
+    faq: [
+      {
+        question: "What is Doppio in one sentence?",
+        answer:
+          "Per the README, Doppio is a full-duplex desktop agent for macOS that listens while it speaks and works in your apps, with Swift handling capture and input and Python calling separate decision and reasoning APIs.",
+      },
+      {
+        question: "Which Jev model does Doppio use by default?",
+        answer:
+          "The README decision example sets model jev-1.14.0 at https://api.typesafe.ai/v1 with images true and key_env DOPPIO_DECISION_KEY; docs/models.md also documents OpenRouter typesafe/jev-1.14.",
+      },
+      {
+        question: "How long does Doppio wait on the first Jev decision?",
+        answer:
+          "docs/backend.md and the README How it works table state up to 1.4 seconds for text or 2.5 seconds with an image before Terra recovery; docs/models.md repeats the 1.4 and 2.5 second desktop caps.",
+      },
+      {
+        question: "How is Doppio different from Freefall?",
+        answer:
+          "Freefall (this directory) is an any-planner macOS voice agent with five optional decider strings including Jev. Doppio is BIGAI NLCo's full-duplex Swift plus Python stack with default jev-1.14.0 and Terra planning plus documented barge-in behavior per its README. The Doppio README License section also notes adapted Freefall code with a separate notice file.",
+      },
+      {
+        question: "Are there published Jev accuracy benchmarks in Doppio?",
+        answer:
+          "benchmark/README.md documents evaluation harness commands, but no Jev versus baseline accuracy table appears there or in the README sections reviewed here. The README roadmap still lists reproducible latency measurements and a complete OSWorld 2.1 evaluation as future work.",
+      },
+      {
+        question: "Is this listing affiliated with TypeSafe or BIGAI?",
+        answer:
+          "No. jev.aitools.fyi is an independent catalog. Doppio is third-party open source from bigai-nlco; TypeSafe hosts Jev when you configure the default decision API.",
+      },
+    ],
+    metaTitle: "Doppio: full-duplex macOS agent with Jev",
+    metaDescription:
+      "BIGAI NLCo MIT Doppio: full-duplex macOS 14+ agent; default Jev jev-1.14.0 plus Terra plans. 126 stars on 2026-12-18. Not affiliated.",
+  },
+
+  "taoszhang-jevagent": {
+    slug: "taoszhang-jevagent",
+    status: "published",
+    problem:
+      "Agent loops that generate long chain-of-thought answers for every action burn latency and GPU time, especially when environments already expose a finite candidate action list.",
+    targetUser:
+      "Researchers with Python 3.10 plus, PyTorch 2.6 plus, and access to an 80 GB GPU (A100, A800, or H100 recommended for 27B BF16) who want open JevAgent checkpoints, offline Crafter and AndroidControl eval scripts in the repo, and author-reported benchmark tables cited from the README.",
+    overview:
+      "JevAgent (github.com/taoszhang/JevAgent) implements the paper JevAgent: Bringing Decision Models into Agent Systems (arXiv:2612.26255). The README states JevAgent scores candidate actions in a single forward pass (choice, noul, and score outputs) via AutoModel.from_pretrained(..., trust_remote_code=True) or jev_agent.load_decision_model(...), then the harness executes the selected action. Five released 27B checkpoints on Hugging Face under taoszhang/ include JevAgent-Base-27B (8,192 context; README Model Zoo Decision Index Vision 77.42 and Text 68.08), JevAgent-BALROG-SFT-27B (16,384 context), JevAgent-BALROG-Crafter-RL-27B (16,384 context), JevAgent-GUI-SFT-27B (32,768 context), and JevAgent-GUI-RL-27B (32,768 context). Public SFT dataset taoszhang/JevAgent-SFT provides 480,434 BALROG steps plus 114,100 unique Mobile GUI steps per README. The README Main Results Crafter table reports JevAgent-BALROG-Crafter-RL-27B at 78.64% mean progress and 0.69 s per step on an A800 (4.52x speedup versus Generative Agent 27B CoT+RL at 55.00% and 3.12 s). The Mobile GUI table reports JevAgent-GUI-RL-27B at 82.76% AndroidWorld success and JevAgent-GUI-SFT-27B at 77.75% AndroidControl-High Overall and 76.94% OOD; JevAgent-GUI-RL-27B reports 77.58% AC-High Overall and 76.63% OOD. The README notes the online AndroidWorld runner and RL trainer are outside this package. README Quickstart requires Python >=3.10, PyTorch >=2.6, and recommends a single 80 GB GPU for 27B BF16 inference. README Acknowledgements and License: source code is Apache-2.0 (LICENSE); Crafter wrapper adapted from BALROG per THIRD_PARTY_NOTICES.txt; public model checkpoints use CC-BY-NC-4.0 for non-commercial research. Public GitHub taoszhang/JevAgent had 5 stars and 0 forks when checked 2026-12-18 UTC (created 2026-12-16). This directory is not affiliated with TypeSafe or the authors.",
+    creator: {
+      name: "Tao Zhang et al.",
+      handle: "taoszhang",
+      githubUrl: "https://github.com/taoszhang",
+    },
+    jevUsage: {
+      flowRole:
+        "Single-pass decision head over environment state and explicit option lists; harness executes the argmax action and loops on the next observation",
+      primitives: ["Choice", "Noul", "Score"],
+      stateIn:
+        "Natural-language state, option strings (and optional images for GUI checkpoints) per README quickstart_inference and demo_gui_grounding examples",
+      decisionOut:
+        "choice index with confidence, or noul/score modes per examples/quickstart_inference.py README section",
+      flowSteps: [
+        "git clone https://github.com/taoszhang/JevAgent.git && python -m pip install -e \".[all]\" per README Quickstart",
+        "Load a checkpoint: model = load_decision_model(\"taoszhang/JevAgent-GUI-RL-27B\") and call model.decide(state, options, instructions=...) per README Minimal Python Inference",
+        "Run python examples/quickstart_inference.py --model taoszhang/JevAgent-Base-27B for choice, noul, and score outputs",
+        "Optional: python -m jev_agent.inference.server --model taoszhang/JevAgent-BALROG-Crafter-RL-27B --port 8786 for dynamic batching across processes",
+        "Crafter eval: MODEL=taoszhang/JevAgent-BALROG-Crafter-RL-27B bash scripts/eval_crafter.sh per README Runnable Demos",
+      ],
+      sourcedMetrics: [
+        {
+          claim:
+            "README Crafter table: JevAgent-BALROG-Crafter-RL-27B mean progress 78.64% with latency 0.69 s per step on A800 (4.52x vs Generative Agent 27B at 55.00% and 3.12 s).",
+          source: "github.com/taoszhang/JevAgent README Main Results Crafter table",
+        },
+        {
+          claim:
+            "README Mobile GUI table: JevAgent-GUI-RL-27B AndroidWorld success 82.76%; JevAgent-GUI-SFT-27B AndroidControl-High Overall 77.75% and OOD 76.94%; JevAgent-GUI-RL-27B AC-High Overall 77.58% and OOD 76.63%.",
+          source: "github.com/taoszhang/JevAgent README Main Results Mobile GUI table",
+        },
+        {
+          claim:
+            "README Model Zoo: JevAgent-Base-27B Decision Index Vision 77.42 and Text 68.08 at 8,192 context.",
+          source: "github.com/taoszhang/JevAgent README Model Zoo table",
+        },
+        {
+          claim:
+            "Public GitHub taoszhang/JevAgent had 5 stars and 0 forks when checked 2026-12-18 UTC; created 2026-12-16.",
+          source: "GitHub API, 2026-12-18",
+        },
+      ],
+    },
+    howJevIsUsed:
+      "JevAgent ships trained 27B decision checkpoints and training recipes, not hosted api.typesafe.ai. openlair-lev (/tools/openlair-lev) loops a Kev-derived recurrent checkpoint across depths 1 to 4 in hidden space without answer text. qwenaudio-qwen-audio-jev (/tools/qwenaudio-qwen-audio-jev) is the Qwen Audio Team MIT stack with audio-native Choice, Noul, and Score heads on Qwen-Audio-3.1 checkpoints. JevAgent instead targets interactive games (BALROG Crafter) and mobile GUI benchmarks with five domain-tuned 27B policies plus public SFT data. Weights are CC-BY-NC-4.0 for non-commercial research while code is Apache-2.0 per README; online AndroidWorld and RL training are out of repo. Cite https://github.com/taoszhang/JevAgent?ref=jev.aitools.fyi and https://arxiv.org/abs/2612.26255?ref=jev.aitools.fyi.",
+    keyFeatures: [
+      "Five taoszhang/ 27B Hugging Face checkpoints (Base, BALROG SFT, Crafter RL, GUI SFT, GUI RL)",
+      "jev_agent.load_decision_model and trust_remote_code AutoModel paths",
+      "Distributed torchrun plus FSDP SFT scripts with HF export per README Supervised Fine-Tuning",
+      "Public taoszhang/JevAgent-SFT dataset (480,434 BALROG plus 114,100 unique GUI steps)",
+      "Local dynamic-batching HTTP server python -m jev_agent.inference.server",
+      "Crafter interactive eval and offline AndroidControl JSONL eval scripts in repo",
+    ],
+    stack: [
+      "Python 3.10 plus",
+      "PyTorch 2.6 plus",
+      "80 GB GPU recommended for 27B BF16",
+      "Hugging Face safetensors checkpoints",
+      "Apache-2.0 code",
+      "CC-BY-NC-4.0 weights (research)",
+    ],
+    links: {
+      repo: "https://github.com/taoszhang/JevAgent",
+      docs: "https://github.com/taoszhang/JevAgent#-quickstart",
+      post: "https://arxiv.org/abs/2612.26255",
+    },
+    pricingNote:
+      "Apache-2.0 inference and training code in the repository. Public checkpoints and dataset use CC-BY-NC-4.0 for non-commercial research per README weights license. You pay for GPU hardware, Hugging Face bandwidth, and optional VLM helper APIs for AndroidControl text parameters.",
+    firstSeen: "2026-12-18",
+    relatedSlugs: ["openlair-lev", "qwenaudio-qwen-audio-jev"],
+    relatedLearnSlugs: ["system-one", "jev-vs-llm-classification", "where-to-run-jev"],
+    faq: [
+      {
+        question: "What is JevAgent in one sentence?",
+        answer:
+          "Per the README, JevAgent scores candidate agent actions in a single forward pass and runs the harness loop on Crafter, AndroidControl, and related benchmarks described in the paper arXiv:2612.26255.",
+      },
+      {
+        question: "What licenses apply?",
+        answer:
+          "README states Apache-2.0 for repository code (see LICENSE) and CC-BY-NC-4.0 for public model checkpoints for non-commercial research; Crafter wrapper code is adapted from BALROG per THIRD_PARTY_NOTICES.txt.",
+      },
+      {
+        question: "Which GPU does 27B inference need?",
+        answer:
+          "README Quickstart recommends a single 80 GB GPU such as A100, A800, or H100 for 27B BF16 inference.",
+      },
+      {
+        question: "How is JevAgent different from OpenLAIR Lev?",
+        answer:
+          "Lev loops one recurrent checkpoint across depths for JevBench-style multiple choice. JevAgent releases separate 27B policies tuned for BALROG games and mobile GUI trajectories with README Crafter and AndroidWorld tables.",
+      },
+      {
+        question: "Does the repo include AndroidWorld online RL training?",
+        answer:
+          "No. The README states the online AndroidWorld runner and RL trainer are outside this package; this repo ships inference, Crafter eval, AndroidControl offline eval, and SFT scripts.",
+      },
+      {
+        question: "Is this listing affiliated with TypeSafe?",
+        answer:
+          "No. jev.aitools.fyi is an independent catalog. JevAgent is third-party research from taoszhang; cite README tables on your own hardware before production use.",
+      },
+    ],
+    metaTitle: "JevAgent: 27B open decision models for agents",
+    metaDescription:
+      "JevAgent arXiv 2612.26255: five 27B HF checkpoints, Crafter and AndroidWorld tables per README. Apache-2.0 code; NC weights. Not affiliated.",
+  },
 };
