@@ -17172,7 +17172,7 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
       ],
     },
     howJevIsUsed:
-      "Doppio wires Jev (or OpenRouter Jev, or local GS1) as the default fast decision service alongside a separate Terra reasoning API, not as an optional fifth string among offline heuristics like walidboulanouar-freefall (/apps/walidboulanouar-freefall). Freefall documents any planner with five interchangeable decider backends and optional Jev; Doppio ships a fixed Swift plus Python full-duplex architecture with barge-in cancellation, four API roles, and README default credentials centered on jev-1.14.0 plus gpt-6.1-terra. Versus milind-soni-tiptour-macos (/apps/milind-soni-tiptour-macos): TipTour is a menu-bar click companion over locally detected labels with a separate Gemini voice path; Doppio is a documented full-duplex voice and keyboard agent with ScreenCaptureKit framing and Terra planned multi-step editing. No affiliation with TypeSafe is claimed by this listing; you bring DOPPIO_DECISION_KEY or OpenRouter keys per README. Cite github.com/bigai-nlco/Doppio README, docs/backend.md, and docs/models.md.",
+      "Doppio wires Jev (or OpenRouter Jev, or local GS1) as the default fast decision service alongside a separate Terra reasoning API, not as an optional fifth string among offline heuristics like walidboulanouar-freefall (/apps/walidboulanouar-freefall). The README License section states Doppio includes code adapted from Freefall and points to mac/Resources/Freefall-LICENSE.txt; this listing still treats Freefall and Doppio as separate products with different architectures. Freefall documents any planner with five interchangeable decider backends and optional Jev; Doppio ships a fixed Swift plus Python full-duplex stack with barge-in cancellation, four API roles, and README default credentials centered on jev-1.14.0 plus gpt-6.1-terra. Versus milind-soni-tiptour-macos (/apps/milind-soni-tiptour-macos): TipTour is a menu-bar click companion over locally detected labels with a separate Gemini voice path; Doppio is a documented full-duplex voice and keyboard agent with ScreenCaptureKit framing and Terra planned multi-step editing. benchmark/README.md documents evaluation commands but no published Jev versus baseline accuracy table in the sources reviewed here. No affiliation with TypeSafe is claimed by this listing; you bring DOPPIO_DECISION_KEY or OpenRouter keys per README. Cite github.com/bigai-nlco/Doppio README, docs/backend.md, and docs/models.md.",
     keyFeatures: [
       "Full-duplex macOS 14 plus agent: interrupt speech cancels queued audio and pending work per README",
       "Swift companion plus Python controller over private pipes",
@@ -17194,7 +17194,7 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
       docs: "https://github.com/bigai-nlco/Doppio/blob/main/docs/backend.md",
     },
     pricingNote:
-      "MIT open source; you pay reasoning, decision, ASR, and TTS providers you configure. Default README paths expect DOPPIO_REASONING_KEY and DOPPIO_DECISION_KEY. Screen content and instructions may reach providers per README privacy notes.",
+      "MIT open source per README LICENSE (with Freefall-adapted code notice in mac/Resources/Freefall-LICENSE.txt). You pay reasoning, decision, ASR, and TTS providers you configure. The README License section states the optional VoxTurn model used in some voice setups has separate noncommercial terms (see docs/turns.md). Default paths expect DOPPIO_REASONING_KEY and DOPPIO_DECISION_KEY. Screen content and instructions may reach providers per README privacy notes.",
     firstSeen: "2026-12-18",
     relatedSlugs: ["walidboulanouar-freefall", "milind-soni-tiptour-macos"],
     relatedLearnSlugs: ["use-cases", "system-one", "jev-vs-llm-classification"],
@@ -17217,12 +17217,12 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
       {
         question: "How is Doppio different from Freefall?",
         answer:
-          "Freefall (this directory) is an any-planner macOS voice agent with five optional decider strings including Jev. Doppio is BIGAI NLCo's full-duplex Swift plus Python stack with default jev-1.14.0 and Terra planning plus documented barge-in behavior per its README.",
+          "Freefall (this directory) is an any-planner macOS voice agent with five optional decider strings including Jev. Doppio is BIGAI NLCo's full-duplex Swift plus Python stack with default jev-1.14.0 and Terra planning plus documented barge-in behavior per its README. The Doppio README License section also notes adapted Freefall code with a separate notice file.",
       },
       {
         question: "Are there published Jev accuracy benchmarks in Doppio?",
         answer:
-          "Not in the sources reviewed here. The README roadmap lists reproducible latency measurements and OSWorld 2.1 evaluation as future work.",
+          "benchmark/README.md documents evaluation harness commands, but no Jev versus baseline accuracy table appears there or in the README sections reviewed here. The README roadmap still lists reproducible latency measurements and a complete OSWorld 2.1 evaluation as future work.",
       },
       {
         question: "Is this listing affiliated with TypeSafe or BIGAI?",
