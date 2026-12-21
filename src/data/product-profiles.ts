@@ -17351,4 +17351,251 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
     metaDescription:
       "JevAgent arXiv 2612.26255: five 27B HF checkpoints, Crafter and AndroidWorld tables per README. Apache-2.0 code; NC weights. Not affiliated.",
   },
+
+  "limit-coding-duplexvoice": {
+    slug: "limit-coding-duplexvoice",
+    status: "published",
+    problem:
+      "Mandarin voice assistants on Mac often treat end-of-turn as a fixed silence timer or hide turn-taking inside one cloud model, which makes backchannels, polite interrupts, and mid-reply question switches hard to control locally.",
+    targetUser:
+      "Apple Silicon Mac users with Swift toolchain, Git, uv, and Python 3.12 who want a Mandarin-focused full-duplex desktop prototype with on-device ASR, Jev-style turn probability, local TTS, and optional DeepSeek chat after they download about 4.25 GB of models.",
+    overview:
+      "DuplexVoice (github.com/limit-coding/DuplexVoice, 小澜 · DuplexVoice) is limit-coding's Apple Silicon macOS Chinese full-duplex voice assistant prototype: it plays answers while listening, supports backchannels and interrupts, and keeps recognition, turn judgment, and nine TTS voices local. The README states original repository code is MIT (LICENSE) while default Jev-Tiny weights from Hugging Face are CC BY-NC-SA 4.0 non-commercial. Tested on Apple M2, 16 GB unified memory, macOS 26.6.2; older macOS versions are not verified. SwiftUI plus AVAudioEngine captures microphone audio with system voice processing including echo cancellation, streams 16 kHz mono signed PCM in 32 ms frames (512 samples) through anonymous pipes to a Python backend, and does not open local network ports or proactively save recordings, keys, or chat history per README 运行方式与边界. Public GitHub limit-coding/DuplexVoice had 53 stars and 3 forks when checked 2026-12-21 UTC (created 2026-12-20). This directory is not affiliated with TypeSafe or limit-coding.",
+    creator: {
+      name: "limit-coding",
+      handle: "limit-coding",
+      githubUrl: "https://github.com/limit-coding",
+    },
+    jevUsage: {
+      flowRole:
+        "Local FunAudioLLM/Qwen-Audio-3.1-Jev-Tiny turn_completion Noul on up to the last 128,000 samples (8 s at 16 kHz) of the utterance tail, combined with Silero VAD segmenting and transcript rules for ack and stop phrases",
+      primitives: ["Noul"],
+      stateIn:
+        "16 kHz mono PCM audio tail (waveform slice up to 128,000 samples) per backend/voice.py recognize(); QUESTION turn_completion criteria per backend/voice.py",
+      decisionOut:
+        "Probability that the speaker finished the current conversational turn (turn_completion); README notes prototype threshold below 0.48 extends waiting",
+      flowSteps: [
+        "git clone https://github.com/limit-coding/DuplexVoice.git && cd DuplexVoice && uv venv --python 3.12 && uv pip install -r requirements.txt per README 安装",
+        ".venv/bin/python download.py to fetch pinned mlx-community ASR and TTS weights plus FunAudioLLM/Qwen-Audio-3.1-Jev-Tiny with SHA-256 verification",
+        "./build.sh and open \"$HOME/Applications/小澜.app\"",
+        "Swift pipes stream 32 ms frames to Python; Qwen3-ASR provides rolling Mandarin captions; Jev-Tiny scores turn_completion on segment tail per voice.py",
+        "Optional: enable 智能对话 with DEEPSEEK_API_KEY; README states deepseek-flash with thinking disabled sends only confirmed text and up to 16 recent turns over SSE",
+      ],
+      sourcedMetrics: [
+        {
+          claim:
+            "README 模型来源与许可: mlx-community/Qwen3-ASR-0.6B-4bit Apache 2.0; FunAudioLLM/Qwen-Audio-3.1-Jev-Tiny weights CC BY-NC-SA 4.0; mlx-community/Qwen3-TTS-12Hz-0.6B-CustomVoice-4bit Apache 2.0; first download about 4.25 GB.",
+          source: "github.com/limit-coding/DuplexVoice README",
+        },
+        {
+          claim:
+            "backend/voice.py loads jev from models/jev and calls predict(..., QUESTION, audio=[waveform[-128000:]], audio_roles=[\"input\"]) returning turn_completion probability.",
+          source: "github.com/limit-coding/DuplexVoice backend/voice.py",
+        },
+        {
+          claim:
+            "README: Qwen3-ASR Mandarin-focused provisional captions from about 1.5 s, rolling every about 2 s, 90 s max continuous utterance; Silero VAD pauses playback after 3 consecutive voiced frames with about 384 ms trailing silence before final transcription.",
+          source: "github.com/limit-coding/DuplexVoice README 运行方式与边界",
+        },
+        {
+          claim:
+            "backend/turns.py Segmenter uses Silero with _ONSET=3 frames and _QUIET=12 frames at 32 ms per frame (384 ms tail) before end events, with RMS energy fallback if Silero is unavailable.",
+          source: "github.com/limit-coding/DuplexVoice backend/turns.py",
+        },
+        {
+          claim:
+            "Public GitHub limit-coding/DuplexVoice had 53 stars and 3 forks when checked 2026-12-21 UTC; created 2026-12-20.",
+          source: "GitHub API, 2026-12-21",
+        },
+      ],
+    },
+    howJevIsUsed:
+      "DuplexVoice runs Qwen-Audio-3.1-Jev-Tiny locally via MLX on audio tails, not hosted api.typesafe.ai. native-bond-lab-jev-interaction (/tools/native-bond-lab-jev-interaction) is a Python cascade where Jev answers multiple turn-taking Choice questions between any ASR, LLM, and TTS. qwenaudio-qwen-audio-jev (/tools/qwenaudio-qwen-audio-jev) documents the open Qwen Audio Team MIT stack and Hugging Face checkpoints with Choice, Noul, and Score heads for builders training or serving models. DuplexVoice is a single-language macOS app wiring one Noul turn_completion question into Silero VAD, Mandarin ASR, and local TTS with optional DeepSeek for replies. Repository MIT code does not relax CC BY-NC-SA 4.0 on default Jev-Tiny weights per README. Cite https://github.com/limit-coding/DuplexVoice?ref=jev.aitools.fyi.",
+    keyFeatures: [
+      "Native 小澜.app SwiftUI plus AVAudioEngine with interruptible playback",
+      "Local mlx Qwen3-ASR, Qwen-Audio-3.1-Jev-Tiny, and Qwen3-TTS stack (~4.25 GB)",
+      "Anonymous pipe IPC; no local network listeners per README",
+      "Nine local TTS voices; default local试音 echoes without cloud chat",
+      "Optional DeepSeek deepseek-flash SSE chat with confirmed text only",
+      "Ack and stop phrase rules in backend/turns.py (嗯嗯, 停一下, etc.)",
+    ],
+    stack: [
+      "Apple Silicon macOS (tested macOS 26.6.2 on M2 16 GB)",
+      "SwiftUI",
+      "Python 3.12",
+      "uv",
+      "MLX audio models",
+      "MIT repository code",
+    ],
+    links: {
+      repo: "https://github.com/limit-coding/DuplexVoice",
+      docs: "https://github.com/limit-coding/DuplexVoice#%E5%AE%89%E8%A3%85",
+    },
+    pricingNote:
+      "MIT for limit-coding repository code. Model weights use their own licenses; default Jev-Tiny is CC BY-NC-SA 4.0 non-commercial per README. Optional DeepSeek calls may incur API fees.",
+    firstSeen: "2026-12-21",
+    relatedSlugs: ["native-bond-lab-jev-interaction", "qwenaudio-qwen-audio-jev"],
+    relatedLearnSlugs: ["system-one", "use-cases", "where-to-run-jev"],
+    faq: [
+      {
+        question: "What is DuplexVoice in one sentence?",
+        answer:
+          "Per the README, DuplexVoice (小澜) is an Apple Silicon Mac prototype that listens while it speaks in Mandarin with local ASR, local Qwen-Audio-3.1-Jev-Tiny turn detection, local TTS, and optional DeepSeek chat.",
+      },
+      {
+        question: "What licenses apply?",
+        answer:
+          "The README states repository code is MIT (LICENSE) while downloaded model weights carry their own terms; default Jev-Tiny weights are CC BY-NC-SA 4.0 non-commercial.",
+      },
+      {
+        question: "Does DuplexVoice call hosted TypeSafe Jev?",
+        answer:
+          "No. backend/voice.py loads FunAudioLLM/Qwen-Audio-3.1-Jev-Tiny locally through MLX and scores turn_completion on device audio.",
+      },
+      {
+        question: "How is DuplexVoice different from Jev-Interaction?",
+        answer:
+          "Jev-Interaction batches many Choice turn-taking questions between any ASR and LLM in a server-friendly Python package. DuplexVoice is a macOS desktop app focused on Mandarin with a fixed local three-model stack and pipe IPC.",
+      },
+      {
+        question: "What are known limitations?",
+        answer:
+          "README lists no wake word, tool execution, or long-term memory; Mandarin focus; macOS 26.6.2 testing only with older macOS unverified; prototype turn threshold 0.48 per README.",
+      },
+      {
+        question: "Is this listing affiliated with TypeSafe?",
+        answer:
+          "No. jev.aitools.fyi is an independent catalog. DuplexVoice is third-party open source from limit-coding.",
+      },
+    ],
+    metaTitle: "DuplexVoice: full-duplex Mac voice app with Jev",
+    metaDescription:
+      "limit-coding MIT DuplexVoice: Apple Silicon macOS Mandarin voice app with local Jev-Tiny turn detection, ASR, and TTS. 53 stars on 2026-12-21. Not affiliated.",
+  },
+
+  "ant-intl-shield-jev-1-0": {
+    slug: "ant-intl-shield-jev-1-0",
+    status: "published",
+    problem:
+      "Enterprise governance, risk, and compliance workflows need calibrated probabilities on multi-obligation checklists and filings, but chain-of-thought judges and per-option loops are slow, miscalibrated, or force guesses when evidence or options are missing.",
+    targetUser:
+      "GRC and ML researchers with CUDA multi-GPU training capacity who want Ant International's Apache-2.0 CMDA recipes, evaluation harnesses, and README-reported GRC-Decision-Index tables for Shield-Jev 1.0 at 9B and 27B, plus the arXiv 2612.21442 paper, while noting the README points to a sibling benchmark checkout and does not link public checkpoint downloads.",
+    overview:
+      "Shield-Jev 1.0 (github.com/ant-intl/Shield-Jev-1.0, Apache-2.0 LICENSE) is Ant International's calibrated enterprise risk decision model family at 9B and 27B, trained with Calibrated Multi-Task Decision Adaptation (CMDA) on the 12-domain Shield-Jev-Data corpus (3.04M GRC decisions per README Executive Summary). The README reports native T=1.0 probability calibration, single-pass multi-select scoring, and counterfactual abstention without post-hoc temperature scaling on GRC-Decision-Index (692,656 decisions, 78 benchmarks, 12 domains). Authors listed in README Team: Kangzhi Zhang, Suyang Zhong, Jingzhe Zhu, Liyao Sun, Daoyuan Lin, Jing Wang, Zilin Wang, Zeqi Ren, Tian Gan, Hui Wei, Qingqing Sun, Shuai Chen, Tianyi Zhang. LEGAL.md states Chinese comments are the governing version when translations differ. Public GitHub ant-intl/Shield-Jev-1.0 had 7 stars and 1 fork when checked 2026-12-21 UTC (created 2026-12-14, pushed 2026-12-21). This directory is not affiliated with TypeSafe or Ant International.",
+    creator: {
+      name: "Ant International (Kangzhi Zhang et al.)",
+      handle: "ant-intl",
+      githubUrl: "https://github.com/ant-intl",
+    },
+    jevUsage: {
+      flowRole:
+        "CMDA-trained Qwen3.5 hybrid backbone with rank-32 LoRA and five scalar multi-select readout parameters producing calibrated categorical and checklist decisions at T=1.0 in one forward pass",
+      primitives: ["Choice", "Noul", "Score"],
+      stateIn:
+        "Enterprise GRC prompts and candidate option sets per five-field decision schema in repository core/ and evaluators/ (README Companion Benchmark section)",
+      decisionOut:
+        "Calibrated probabilities for governance, risk, and compliance decisions; single-pass multi-select checklist scores; abstention on absent options and insufficient evidence per README tables",
+      flowSteps: [
+        "Clone github.com/ant-intl/Shield-Jev-1.0 and install Python dependencies per README expandable commands",
+        "PYTHONPATH=. python3 -m jev_pipeline validate --config configs/pipeline_512k_9b.json and configs/pipeline_512k_27b.json",
+        "Train: PYTHONPATH=. torchrun --standalone --nproc_per_node=16 -m training.trainers.shield_jev.train --config configs/shield_jev_9b_arm23.json (configs/shield_jev_9b_arm23.json sets lora_rank 32, steps 4000, global batch 128 via train_batch_size 2 times accumulation 4 times 16 GPUs)",
+        "Evaluate with sibling ../benchmark checkout: PYTHONPATH=. python3 -m evaluators.benchmark --config configs/eval_grc.yaml per README",
+      ],
+      sourcedMetrics: [
+        {
+          claim:
+            "README GRC-Decision-Index: Shield-Jev-1.0-9B 82.15% macro accuracy (+5.31 pp over elephant-1) and 0.0652 ECE (-36.4% calibration error), surpassing evaluated 9B and 27B open baselines; Shield-Jev-1.0-27B 84.26% macro accuracy and 0.0598 ECE, ranking first across Governance, Risk Management, and Compliance pillars in the README pillar table.",
+          source: "github.com/ant-intl/Shield-Jev-1.0 README GRC-Decision-Index Leaderboard",
+        },
+        {
+          claim:
+            "README multi-select: across 13,379 checklists (78,190 candidate options), CMDA enables 5.84x fewer forward passes with 45.50% (9B) and 54.73% (27B) Exact-Set Accuracy and 83.21% (9B) and 86.25% (27B) Micro-F1 in one forward pass.",
+          source: "github.com/ant-intl/Shield-Jev-1.0 README Multi-Select section",
+        },
+        {
+          claim:
+            "README abstention: on 1,200 Equal-K Absent-Option pairs, paired success 61.58% (+20.41 pp, 9B) and 87.67% (+17.84 pp, 27B); Insufficient-Evidence pairs 75.00% (9B) and 72.42% (27B) zero-shot transfer.",
+          source: "github.com/ant-intl/Shield-Jev-1.0 README Counterfactual Paired Abstention table",
+        },
+        {
+          claim:
+            "README serving: on one 48 GB L20 GPU, Shield-Jev-1.0-9B single-pass BS=1 median latency 277 ms P50 (29.2x faster than CoT judge row), 135k-token filing 20.7 GiB peak and 2,866 tok/s, 20-check warm latency 78 to 82 ms with 1.76 GiB prefix cache (18.4x speedup vs uncached).",
+          source: "github.com/ant-intl/Shield-Jev-1.0 README Production Serving Efficiency table",
+        },
+        {
+          claim:
+            "README CMDA: freezes hybrid Qwen3.5 backbone, trains rank-32 LoRA plus five scalar multi-select readout parameters over 512k examples (4,000 steps, global batch size 128).",
+          source: "github.com/ant-intl/Shield-Jev-1.0 README CMDA Architecture section",
+        },
+        {
+          claim:
+            "Public GitHub ant-intl/Shield-Jev-1.0 had 7 stars and 1 fork when checked 2026-12-21 UTC.",
+          source: "GitHub API, 2026-12-21",
+        },
+      ],
+    },
+    howJevIsUsed:
+      "Shield-Jev 1.0 is an enterprise GRC-specialized open training and evaluation stack, not hosted TypeSafe System One. taoszhang-jevagent (/tools/taoszhang-jevagent) releases five 27B agent decision checkpoints with Crafter and mobile GUI README tables and public Hugging Face weights. openlair-lev (/tools/openlair-lev) loops Kev-derived recurrent checkpoints across depths 1 to 4 for JevBench-style multiple choice without reasoning text. Shield-Jev instead targets 12 GRC domains with CMDA calibration, single-pass multi-select readout, and abstention benchmarks in README and arXiv 2612.21442. The README hosts evaluation suites in a companion benchmark sibling checkout and does not link direct public checkpoint weights in the README body reviewed here. Cite https://github.com/ant-intl/Shield-Jev-1.0?ref=jev.aitools.fyi and https://arxiv.org/abs/2612.21442?ref=jev.aitools.fyi.",
+    keyFeatures: [
+      "Shield-Jev-1.0-9B and Shield-Jev-1.0-27B CMDA recipes in configs/",
+      "GRC-Decision-Index leaderboard tables at T=1.0 per README",
+      "Single-pass multi-select with five learned readout scalars",
+      "Absent-option and insufficient-evidence abstention benchmarks",
+      "135k-token single-GPU serving rows on NVIDIA L20 in README",
+      "jev_pipeline, training.trainers.shield_jev, evaluators.benchmark layout",
+    ],
+    stack: [
+      "Python 3",
+      "PyTorch torchrun DDP",
+      "Qwen3.5 hybrid backbone per README",
+      "Rank-32 LoRA",
+      "Apache-2.0 repository",
+      "Companion benchmark checkout for full suites",
+    ],
+    links: {
+      repo: "https://github.com/ant-intl/Shield-Jev-1.0",
+      docs: "https://github.com/ant-intl/Shield-Jev-1.0#-companion-benchmark--minimal-reproduction",
+      post: "https://arxiv.org/abs/2612.21442",
+    },
+    pricingNote:
+      "Apache-2.0 training, evaluation, and deployment code in the repository. You pay for GPU hardware and any data access you arrange. README does not link public model weight downloads in the sections cited here.",
+    firstSeen: "2026-12-21",
+    relatedSlugs: ["taoszhang-jevagent", "openlair-lev"],
+    relatedLearnSlugs: ["system-one", "jev-vs-llm-classification", "where-to-run-jev"],
+    faq: [
+      {
+        question: "What is Shield-Jev 1.0 in one sentence?",
+        answer:
+          "Per the README Executive Summary, Shield-Jev 1.0 provides 9B and 27B enterprise GRC decision models trained with CMDA for native T=1.0 calibration, single-pass multi-select, and abstention on Shield-Jev-Data.",
+      },
+      {
+        question: "Where do the benchmark numbers come from?",
+        answer:
+          "Macro accuracy, ECE, multi-select, abstention, and serving tables in this listing cite github.com/ant-intl/Shield-Jev-1.0 README and the paper arXiv:2612.21442. Rerun evaluators with the companion benchmark checkout before production claims.",
+      },
+      {
+        question: "Are model weights on Hugging Face in the README?",
+        answer:
+          "The README sections reviewed for this listing describe training and evaluation commands and reference a sibling benchmark repository; they do not link direct public checkpoint downloads in the README body.",
+      },
+      {
+        question: "How is Shield-Jev different from JevAgent?",
+        answer:
+          "JevAgent ships five public 27B agent policies with game and GUI benchmark tables. Shield-Jev targets enterprise GRC domains with CMDA calibration and checklist-focused README metrics at 9B and 27B.",
+      },
+      {
+        question: "How is Shield-Jev different from Lev?",
+        answer:
+          "Lev loops recurrent depths for general JevBench-style multiple choice. Shield-Jev applies CMDA to GRC filings and multi-obligation checklists with README GRC-Decision-Index and abstention suites.",
+      },
+      {
+        question: "Is this listing affiliated with TypeSafe or Ant International?",
+        answer:
+          "No. jev.aitools.fyi is an independent catalog. Shield-Jev 1.0 is third-party research from ant-intl.",
+      },
+    ],
+    metaTitle: "Shield-Jev 1.0: Ant International GRC decision model",
+    metaDescription:
+      "Ant International Apache-2.0 Shield-Jev 1.0: CMDA GRC models at 9B and 27B per README tables. Training code on GitHub; 7 stars on 2026-12-21. Not affiliated.",
+  },
 };

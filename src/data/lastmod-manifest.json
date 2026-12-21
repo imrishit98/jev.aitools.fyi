@@ -263,6 +263,10 @@
     "hash": "e4377e0fc40aa7ff2b23bda18e282088ce5f1a8085012be73a4f2513fedec40b",
     "lastmod": "2026-09-30"
   },
+  "/apps/limit-coding-duplexvoice": {
+    "hash": "d6a948dda1d45ffbc26a651b7fea7e14dba415e76acd999d611d8ef42a226ecf",
+    "lastmod": "2026-12-21"
+  },
   "/apps/little-planet-labs-jev-playground": {
     "hash": "f1b7729ebd860228d50689881ef243988e6d86ad008141fd1c1b2aebae3f9db7",
     "lastmod": "2026-09-17"
@@ -544,8 +548,8 @@
     "lastmod": "2026-11-21"
   },
   "/categories/applications": {
-    "hash": "ab901f558dab38c4cd812ffe0499b96fe21e1560dff6d4d083086e7df189325d",
-    "lastmod": "2026-12-07"
+    "hash": "c349956600a6dad161c7c2735983a892432ac438d863c6b577428a94a1c07487",
+    "lastmod": "2026-12-21"
   },
   "/categories/benchmarks": {
     "hash": "7df9d856e167707e7a4cd87906b124c290dc2a011df3dd91465d05a330295665",
@@ -564,8 +568,8 @@
     "lastmod": "2026-11-18"
   },
   "/categories/integrations": {
-    "hash": "32e22d3af983f64de179f447b328371246e90bb22e1ad16eec4fd2e603caf35e",
-    "lastmod": "2026-12-18"
+    "hash": "76c701a02e37024a4a525d3d2e9fa00c5b04438d5e6003740e601ebaaaf246b9",
+    "lastmod": "2026-12-21"
   },
   "/categories/official": {
     "hash": "e741b8977e6836d0c76debb59360c03a847e48967cc79e31ea8cf720561c018e",
@@ -592,8 +596,8 @@
     "lastmod": "2026-11-03"
   },
   "/explore": {
-    "hash": "3b70a4b8ffda41684dffe2b46e286d1f3fc0ee00b41e05125ef6dd2da4fab64b",
-    "lastmod": "2026-12-18"
+    "hash": "77ec3d19c5a13ec1bb1e3aa517d4a1313844d8d36b188b1a35f7fb15cd94b2ef",
+    "lastmod": "2026-12-21"
   },
   "/for-agents": {
     "hash": "0c64922b780a4166e91fee1b32b7cf4294ddb657cc73245846f8f95d9287da28",
@@ -990,6 +994,10 @@
   "/tools/anpicasso-hermes-jev-approvals": {
     "hash": "182964a05dc8171ce4ddc953912511b94b09a90037535a4c2f4e2ab0f0bee716",
     "lastmod": "2026-09-23"
+  },
+  "/tools/ant-intl-shield-jev-1-0": {
+    "hash": "83191b766ef5d18bc4440ef1a0ad3ae474a0b603613047207c48047ef26c089d",
+    "lastmod": "2026-12-21"
   },
   "/tools/arunav25-jev-mcp": {
     "hash": "07fc2b24f0cad073dea0b69fb7cc55b0592ff4de15cb6140c660abccfa9f2465",

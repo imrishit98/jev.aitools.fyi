@@ -3164,5 +3164,42 @@
     "sourcePlatform": "github",
     "detailPage": true,
     "updatedAt": "2026-12-18"
+  },
+  {
+    "slug": "limit-coding-duplexvoice",
+    "title": "DuplexVoice: full-duplex Mac voice app with Jev",
+    "oneLiner": "小澜 DuplexVoice (limit-coding): Apple Silicon macOS Mandarin voice assistant with local mlx ASR, FunAudioLLM Qwen-Audio-3.1-Jev-Tiny turn detection, Qwen3-TTS, optional DeepSeek chat.",
+    "description": "DuplexVoice (github.com/limit-coding/DuplexVoice) is a native SwiftUI plus Python desktop prototype that streams 16 kHz audio over pipes while Jev-Tiny scores turn completion on the last 8 s of audio. Distinct from native-bond-lab-jev-interaction and qwenaudio-qwen-audio-jev in this directory.",
+    "category": "applications",
+    "tags": ["applications", "macos", "voice", "mandarin", "local-inference"],
+    "language": "Python",
+    "stars": 53,
+    "url": "https://github.com/limit-coding/DuplexVoice",
+    "repoUrl": "https://github.com/limit-coding/DuplexVoice",
+    "badges": [],
+    "creatorHandle": "limit-coding",
+    "creatorName": "limit-coding",
+    "sourcePlatform": "github",
+    "detailPage": true,
+    "updatedAt": "2026-12-21"
+  },
+  {
+    "slug": "ant-intl-shield-jev-1-0",
+    "title": "Shield-Jev 1.0: Ant International GRC decision model",
+    "oneLiner": "Shield-Jev 1.0 (Ant International): 9B and 27B CMDA-trained enterprise GRC decision models with native T=1.0 calibration, single-pass multi-select, and abstention per README and arXiv 2612.21442.",
+    "description": "ant-intl/Shield-Jev-1.0 ships Apache-2.0 CMDA training, evaluation, and deployment code on Shield-Jev-Data; README references a sibling benchmark checkout for suites and does not link public checkpoint weights. Distinct from taoszhang-jevagent and openlair-lev here.",
+    "category": "integrations",
+    "tags": ["integrations", "open-source", "decision-model", "research", "grc"],
+    "language": "Python",
+    "stars": 7,
+    "url": "https://arxiv.org/abs/2612.21442",
+    "repoUrl": "https://github.com/ant-intl/Shield-Jev-1.0",
+    "postUrl": "https://arxiv.org/abs/2612.21442",
+    "badges": [],
+    "creatorHandle": "ant-intl",
+    "creatorName": "Ant International (Kangzhi Zhang et al.)",
+    "sourcePlatform": "github",
+    "detailPage": true,
+    "updatedAt": "2026-12-21"
   }
 ]
