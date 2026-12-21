@@ -17415,7 +17415,7 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
       "Native 小澜.app SwiftUI plus AVAudioEngine with interruptible playback",
       "Local mlx Qwen3-ASR, Qwen-Audio-3.1-Jev-Tiny, and Qwen3-TTS stack (~4.25 GB)",
       "Anonymous pipe IPC; no local network listeners per README",
-      "Nine local TTS voices; default local试音 echoes without cloud chat",
+      "Nine local TTS voices; default local test mode (本地试音) only echoes without cloud chat",
       "Optional DeepSeek deepseek-flash SSE chat with confirmed text only",
       "Ack and stop phrase rules in backend/turns.py (嗯嗯, 停一下, etc.)",
     ],
@@ -17479,9 +17479,9 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
     problem:
       "Enterprise governance, risk, and compliance workflows need calibrated probabilities on multi-obligation checklists and filings, but chain-of-thought judges and per-option loops are slow, miscalibrated, or force guesses when evidence or options are missing.",
     targetUser:
-      "GRC and ML researchers with CUDA multi-GPU training capacity who want Ant International's Apache-2.0 CMDA recipes, evaluation harnesses, and README-reported GRC-Decision-Index tables for Shield-Jev 1.0 at 9B and 27B, plus the arXiv 2612.21442 paper, while noting the README points to a sibling benchmark checkout and does not link public checkpoint downloads.",
+      "GRC and ML researchers with CUDA multi-GPU training capacity who want Ant International's Apache-2.0 CMDA recipes, evaluation harnesses, and README-reported GRC-Decision-Index tables for Shield-Jev 1.0 at 9B and 27B, while noting the README points to a sibling benchmark checkout and does not link public checkpoint downloads or an arXiv preprint URL.",
     overview:
-      "Shield-Jev 1.0 (github.com/ant-intl/Shield-Jev-1.0, Apache-2.0 LICENSE) is Ant International's calibrated enterprise risk decision model family at 9B and 27B, trained with Calibrated Multi-Task Decision Adaptation (CMDA) on the 12-domain Shield-Jev-Data corpus (3.04M GRC decisions per README Executive Summary). The README reports native T=1.0 probability calibration, single-pass multi-select scoring, and counterfactual abstention without post-hoc temperature scaling on GRC-Decision-Index (692,656 decisions, 78 benchmarks, 12 domains). Authors listed in README Team: Kangzhi Zhang, Suyang Zhong, Jingzhe Zhu, Liyao Sun, Daoyuan Lin, Jing Wang, Zilin Wang, Zeqi Ren, Tian Gan, Hui Wei, Qingqing Sun, Shuai Chen, Tianyi Zhang. LEGAL.md states Chinese comments are the governing version when translations differ. Public GitHub ant-intl/Shield-Jev-1.0 had 7 stars and 1 fork when checked 2026-12-21 UTC (created 2026-12-14, pushed 2026-12-21). This directory is not affiliated with TypeSafe or Ant International.",
+      "Shield-Jev 1.0 (github.com/ant-intl/Shield-Jev-1.0, Apache-2.0 LICENSE) is Ant International's calibrated enterprise risk decision model family at 9B and 27B, trained with Calibrated Multi-Task Decision Adaptation (CMDA) on the 12-domain Shield-Jev-Data corpus (3.04M GRC decisions per README Executive Summary). The repository README reviewed 2026-12-21 does not link arXiv; arxiv.org/abs/2612.21442 lists the same title and author team with an abstract that mirrors the README headline metrics (verified 2026-12-21). The README reports native T=1.0 probability calibration, single-pass multi-select scoring, and counterfactual abstention without post-hoc temperature scaling on GRC-Decision-Index (692,656 decisions, 78 benchmarks, 12 domains). Authors listed in README Team: Kangzhi Zhang, Suyang Zhong, Jingzhe Zhu, Liyao Sun, Daoyuan Lin, Jing Wang, Zilin Wang, Zeqi Ren, Tian Gan, Hui Wei, Qingqing Sun, Shuai Chen, Tianyi Zhang. LEGAL.md states Chinese comments are the governing version when translations differ. Public GitHub ant-intl/Shield-Jev-1.0 had 7 stars and 1 fork when checked 2026-12-21 UTC (created 2026-12-14, pushed 2026-12-21). This directory is not affiliated with TypeSafe or Ant International.",
     creator: {
       name: "Ant International (Kangzhi Zhang et al.)",
       handle: "ant-intl",
@@ -17535,7 +17535,7 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
       ],
     },
     howJevIsUsed:
-      "Shield-Jev 1.0 is an enterprise GRC-specialized open training and evaluation stack, not hosted TypeSafe System One. taoszhang-jevagent (/tools/taoszhang-jevagent) releases five 27B agent decision checkpoints with Crafter and mobile GUI README tables and public Hugging Face weights. openlair-lev (/tools/openlair-lev) loops Kev-derived recurrent checkpoints across depths 1 to 4 for JevBench-style multiple choice without reasoning text. Shield-Jev instead targets 12 GRC domains with CMDA calibration, single-pass multi-select readout, and abstention benchmarks in README and arXiv 2612.21442. The README hosts evaluation suites in a companion benchmark sibling checkout and does not link direct public checkpoint weights in the README body reviewed here. Cite https://github.com/ant-intl/Shield-Jev-1.0?ref=jev.aitools.fyi and https://arxiv.org/abs/2612.21442?ref=jev.aitools.fyi.",
+      "Shield-Jev 1.0 is an enterprise GRC-specialized open training and evaluation stack, not hosted TypeSafe System One. taoszhang-jevagent (/tools/taoszhang-jevagent) releases five 27B agent decision checkpoints with Crafter and mobile GUI README tables and public Hugging Face weights. openlair-lev (/tools/openlair-lev) loops Kev-derived recurrent checkpoints across depths 1 to 4 for JevBench-style multiple choice without reasoning text. Shield-Jev instead targets 12 GRC domains with CMDA calibration, single-pass multi-select readout, and abstention benchmarks in the README tables. The README hosts evaluation suites in a companion benchmark sibling checkout and does not link direct public checkpoint weights in the README body reviewed here. Optional companion preprint: https://arxiv.org/abs/2612.21442?ref=jev.aitools.fyi (not linked from the repo README as of 2026-12-21). Cite https://github.com/ant-intl/Shield-Jev-1.0?ref=jev.aitools.fyi.",
     keyFeatures: [
       "Shield-Jev-1.0-9B and Shield-Jev-1.0-27B CMDA recipes in configs/",
       "GRC-Decision-Index leaderboard tables at T=1.0 per README",
@@ -17571,7 +17571,7 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
       {
         question: "Where do the benchmark numbers come from?",
         answer:
-          "Macro accuracy, ECE, multi-select, abstention, and serving tables in this listing cite github.com/ant-intl/Shield-Jev-1.0 README and the paper arXiv:2612.21442. Rerun evaluators with the companion benchmark checkout before production claims.",
+          "Macro accuracy, ECE, multi-select, abstention, and serving tables in this listing cite github.com/ant-intl/Shield-Jev-1.0 README benchmark tables. arxiv.org/abs/2612.21442 matches the README title and headline abstract numbers but is not linked from the repository README. Rerun evaluators with the companion benchmark checkout before production claims.",
       },
       {
         question: "Are model weights on Hugging Face in the README?",
