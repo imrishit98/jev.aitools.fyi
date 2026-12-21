@@ -363,6 +363,10 @@ export const editorialBlurbsBySlug: Record<string, string> = {
     "BIGAI NLCo's Doppio had 126 GitHub stars within a day of the Dec 17 launch (checked 2026-12-18). It keeps listening while it speaks on macOS 14+, cancels mid-reply work on barge-in, and caps first Jev control picks at 1.4s to 2.5s per docs/backend.md while Terra plans longer edits.",
   "taoszhang-jevagent":
     "JevAgent's README reports Crafter mean progress 78.64% at 0.69 s per step on an A800 for the Crafter RL 27B checkpoint, and AndroidWorld success 82.76% for the GUI RL 27B model. Code is Apache-2.0; public weights are CC-BY-NC-4.0 research only.",
+  "limit-coding-duplexvoice":
+    "DuplexVoice (小澜) had 53 GitHub stars when checked 2026-12-21 UTC. limit-coding's Apple Silicon prototype keeps ASR, FunAudioLLM Qwen-Audio-3.1-Jev-Tiny turn detection, and nine local TTS voices on disk while Swift pipes 32 ms PCM frames into Python; default mode only echoes until you opt into DeepSeek.",
+  "ant-intl-shield-jev-1-0":
+    "Ant International's Shield-Jev 1.0 README claims 82.15% macro accuracy at 9B and 84.26% at 27B on GRC-Decision-Index at T=1.0, with CMDA rank-32 LoRA plus five multi-select readout scalars. The repo had 7 stars on 2026-12-21 UTC and publishes training and eval code, not linked public weights in the README.",
 };
 
 export function getHandwrittenEditorialBlurb(slug: string): string | undefined {
