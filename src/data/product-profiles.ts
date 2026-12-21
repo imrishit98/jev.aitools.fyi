@@ -17535,7 +17535,7 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
       ],
     },
     howJevIsUsed:
-      "Shield-Jev 1.0 is an enterprise GRC-specialized open training and evaluation stack, not hosted TypeSafe System One. taoszhang-jevagent (/tools/taoszhang-jevagent) releases five 27B agent decision checkpoints with Crafter and mobile GUI README tables and public Hugging Face weights. openlair-lev (/tools/openlair-lev) loops Kev-derived recurrent checkpoints across depths 1 to 4 for JevBench-style multiple choice without reasoning text. Shield-Jev instead targets 12 GRC domains with CMDA calibration, single-pass multi-select readout, and abstention benchmarks in the README tables. The README hosts evaluation suites in a companion benchmark sibling checkout and does not link direct public checkpoint weights. Companion preprint on arXiv (2612.21442) via links.post. Cite https://github.com/ant-intl/Shield-Jev-1.0?ref=jev.aitools.fyi.",
+      "Shield-Jev 1.0 is an enterprise GRC-specialized open training and evaluation stack, not hosted TypeSafe System One. taoszhang-jevagent (/tools/taoszhang-jevagent) releases five 27B agent decision checkpoints with Crafter and mobile GUI README tables and public Hugging Face weights. openlair-lev (/tools/openlair-lev) loops Kev-derived recurrent checkpoints across depths 1 to 4 for JevBench-style multiple choice without reasoning text. Shield-Jev instead targets 12 GRC domains with CMDA calibration, single-pass multi-select readout, and abstention benchmarks in the README tables. The README hosts evaluation suites in a companion benchmark sibling checkout and does not link direct public checkpoint weights. Companion preprint: https://arxiv.org/abs/2612.21442?ref=jev.aitools.fyi. Cite https://github.com/ant-intl/Shield-Jev-1.0?ref=jev.aitools.fyi.",
     keyFeatures: [
       "Shield-Jev-1.0-9B and Shield-Jev-1.0-27B CMDA recipes in configs/",
       "GRC-Decision-Index leaderboard tables at T=1.0 per README",
@@ -17576,7 +17576,7 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
       {
         question: "Is there an arXiv preprint?",
         answer:
-          "A companion preprint is listed at arXiv:2612.21442 (see links.post). The github.com/ant-intl/Shield-Jev-1.0 README does not link it.",
+          "Yes. A companion preprint is on arXiv (2612.21442). The github.com/ant-intl/Shield-Jev-1.0 README does not link it.",
       },
       {
         question: "Are model weights on Hugging Face in the README?",
