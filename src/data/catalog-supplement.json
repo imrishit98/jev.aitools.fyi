@@ -3201,5 +3201,23 @@
     "sourcePlatform": "github",
     "detailPage": true,
     "updatedAt": "2026-12-21"
+  },
+  {
+    "slug": "awesamarth-jevdrive",
+    "title": "jevdrive: Jev-driven computer use for coding agents",
+    "oneLiner": "awesamarth jevdrive (MIT, npm jevdrive): macOS alpha tool where TypeSafe Jev picks each GUI step and Cua Driver executes; MCP, CLI, and JS for Claude Code, Codex, and Pi.",
+    "description": "jevdrive (github.com/awesamarth/jevdrive) turns one end-state goal into a background click loop for coding agents. Distinct from shhivv-arc-cua, awlevin-typesafe-computer-use, and lahfir-agent-desktop in this directory.",
+    "category": "browser-computer-use",
+    "tags": ["browser-computer-use", "macos", "computer-use", "mcp", "cua-driver"],
+    "language": "TypeScript",
+    "stars": 39,
+    "url": "https://github.com/awesamarth/jevdrive",
+    "repoUrl": "https://github.com/awesamarth/jevdrive",
+    "badges": ["mcp"],
+    "creatorHandle": "awesamarth",
+    "creatorName": "Samarth Saxena",
+    "sourcePlatform": "github",
+    "detailPage": true,
+    "updatedAt": "2026-12-24"
   }
 ]
