@@ -95,6 +95,10 @@
     "hash": "f145d136509edadc24e16a60d15979ab157cf7eae1e40e8a4af5c17cbf71251c",
     "lastmod": "2026-09-20"
   },
+  "/apps/awesamarth-jevdrive": {
+    "hash": "2f3501f334d60309e1b9716456a118bcd060cbdb920109c71cdc29b8df76bb42",
+    "lastmod": "2026-12-24"
+  },
   "/apps/awlevin-typesafe-computer-use": {
     "hash": "c5d8ddd71859a9d1cefb1c112fccbb8bbef7c0ab8a69ce5f6ed718dec32a852d",
     "lastmod": "2026-10-09"
@@ -556,8 +560,8 @@
     "lastmod": "2026-12-09"
   },
   "/categories/browser-computer-use": {
-    "hash": "e050d5167b7ff2663eca5648017804d9ec2fa2c130f759824aded780f2ad307b",
-    "lastmod": "2026-12-18"
+    "hash": "cf1d8164a594e40fbeae491a02ccda23da6b5d9d35193d4b773a70c154815dca",
+    "lastmod": "2026-12-24"
   },
   "/categories/games": {
     "hash": "e2e3a631197720aaa399d96139b14e6ae132dbb956648fb71f1bb5eeea46e5f4",
@@ -596,8 +600,8 @@
     "lastmod": "2026-11-03"
   },
   "/explore": {
-    "hash": "80ea0e9314ea67a1623f818f667f14dd63423d91bda7c7d635109800eb948a5e",
-    "lastmod": "2026-12-21"
+    "hash": "24e9df8043a00183c93fb3e6485956047e4e861ff8c6c55a1081d4ad8adf0521",
+    "lastmod": "2026-12-24"
   },
   "/for-agents": {
     "hash": "0c64922b780a4166e91fee1b32b7cf4294ddb657cc73245846f8f95d9287da28",

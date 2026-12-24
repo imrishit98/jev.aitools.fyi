@@ -367,6 +367,8 @@ export const editorialBlurbsBySlug: Record<string, string> = {
     "DuplexVoice (小澜) had 53 GitHub stars when checked 2026-12-21 UTC. limit-coding's Apple Silicon prototype keeps ASR, FunAudioLLM Qwen-Audio-3.1-Jev-Tiny turn detection, and nine local TTS voices on disk while Swift pipes 32 ms PCM frames into Python; default mode only echoes until you opt into DeepSeek.",
   "ant-intl-shield-jev-1-0":
     "Ant International's Shield-Jev 1.0 README claims 82.15% macro accuracy at 9B and 84.26% at 27B on GRC-Decision-Index at T=1.0, with CMDA rank-32 LoRA plus five multi-select readout scalars. The repo had 7 stars on 2026-12-21 UTC and publishes training and eval code, not linked public weights in the README.",
+  "awesamarth-jevdrive":
+    "jevdrive had 39 GitHub stars when checked 2026-12-24 UTC. Samarth Saxena's MIT macOS alpha hands a plain GUI goal to a loop where TypeSafe Jev picks each click (~0.3 to 1 s per skills/jevdrive/SKILL.md) and Cua Driver acts in the background; api.npmjs.org counted 2,426 weekly npm downloads for 2026-12-17 to 2026-12-23. README timing tables are a one Mac spot check, not a benchmark.",
 };
 
 export function getHandwrittenEditorialBlurb(slug: string): string | undefined {

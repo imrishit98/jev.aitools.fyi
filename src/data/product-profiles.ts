@@ -17603,4 +17603,145 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
     metaDescription:
       "Ant International Apache-2.0 Shield-Jev 1.0: CMDA GRC models at 9B and 27B per README tables. Training code on GitHub; 7 stars on 2026-12-21. Not affiliated.",
   },
+
+  "awesamarth-jevdrive": {
+    slug: "awesamarth-jevdrive",
+    status: "published",
+    problem:
+      "Coding agents that operate a GUI themselves pay a full planner turn for every click, which adds latency and cost on menu walks, multi-page forms, and settings navigation.",
+    targetUser:
+      "macOS users with Node.js 22 or later (or Bun) and a TypeSafe API key who want Claude Code, Codex or ChatGPT desktop, or Pi to delegate click-heavy GUI goals to a background loop while they supply text only on handoff.",
+    overview:
+      "jevdrive (github.com/awesamarth/jevdrive, MIT per LICENSE and package.json) is Samarth Saxena's alpha macOS tool for cheap, fast computer use for agents: you give one end-state goal and jevdrive runs the click loop in the background while TypeSafe Jev picks each step and Cua Driver performs it through the app's accessibility tree or a semantic browser page snapshot. The README positions it as alpha and macOS only so far. It ships as an MCP server, CLI (`jevdrive run`), and JavaScript library (`runTask` from jevdrive). Public GitHub awesamarth/jevdrive had 39 stars and 0 forks when checked 2026-12-24 UTC (repository created 2026-11-21, pushed 2026-12-23). npm package jevdrive is at 0.1.0-alpha.12 per package.json. This directory is not affiliated with TypeSafe, Cua, or Samarth Saxena.",
+    creator: {
+      name: "Samarth Saxena",
+      handle: "awesamarth",
+      xUrl: "https://x.com/awesamarth_",
+      githubUrl: "https://github.com/awesamarth",
+    },
+    jevUsage: {
+      flowRole:
+        "Each step, Jev answers which listed action comes next and whether the goal is already reached in one System One request while Cua Driver reads and mutates the UI",
+      primitives: ["Choice"],
+      stateIn:
+        "Goal text, app name, window title, optional page URL, actions taken so far, and a structured tree string from Cua Driver (accessibility tree or browser snapshot) per README How it works and src/decide/jev.ts state block",
+      decisionOut:
+        "Choice over candidate action ids (or handoff), optional completion judgment, optional lookahead for the following control on small windows per src/decide/jev.ts",
+      flowSteps: [
+        "On macOS, run npm install -g jevdrive and jevdrive setup (TypeSafe key, driver permissions, MCP registration) per README Install",
+        "Agent calls MCP run_task with a goal such as opening System Settings Bluetooth, or CLI jevdrive run \"The Bluetooth page is open in System Settings\" --app \"System Settings\"",
+        "Each step: jevdrive lists actions, Jev picks one plus completion; Cua Driver executes in the same call",
+        "Return done when success checks match, unverified when Jev judges complete, or handoff when Jev needs text or is unsure; resume continues per README Results",
+        "For many checkbox or radio choices on one Chromium tab, read_page plus batch applies selections without a Jev call per action per README and skills/jevdrive/SKILL.md",
+      ],
+      sourcedMetrics: [
+        {
+          claim:
+            "src/decide/jev.ts sets JEV_MODEL to jev-1.16.0 and calls client.systemOne with Choice questions next_* and optional completion.",
+          source: "github.com/awesamarth/jevdrive src/decide/jev.ts",
+        },
+        {
+          claim:
+            "skills/jevdrive/SKILL.md states Jev picks one element per step in about 0.3 to 1 s at a fraction of a cent per task.",
+          source: "github.com/awesamarth/jevdrive skills/jevdrive/SKILL.md",
+        },
+        {
+          claim:
+            "README Why tables (author spot check, one Mac, median of 5 runs, every run passed): Codex with gpt-6.3-astra medium, jevdrive versus ChatGPT Computer Use versus Cua Driver direct on six tasks; Claude Code with Claude Opus 5.5 medium, jevdrive versus Cua Driver on six tasks; README states Jev's own share is under $0.001 per task.",
+          source: "github.com/awesamarth/jevdrive README",
+        },
+        {
+          claim:
+            "README Dec 23 rerun after Cua Driver 0.85: on Wikipedia follow one link, jevdrive 9.2 s and $0.02 versus Cua 8.5 s and $0.05 (Claude Code, median of 3); README notes Cua narrowed the gap on that browser task.",
+          source: "github.com/awesamarth/jevdrive README",
+        },
+        {
+          claim:
+            "bench/README.md documents agent-level measurement: same agent, one GUI tool per arm, 5 repeats, grade the actual window, not the agent claim.",
+          source: "github.com/awesamarth/jevdrive bench/README.md",
+        },
+        {
+          claim:
+            "Public GitHub awesamarth/jevdrive had 39 stars and 0 forks when checked 2026-12-24 UTC.",
+          source: "GitHub API, 2026-12-24",
+        },
+        {
+          claim:
+            "api.npmjs.org reported 2,426 downloads for package jevdrive for 2026-12-17 through 2026-12-23.",
+          source: "api.npmjs.org downloads API, 2026-12-24",
+        },
+      ],
+    },
+    howJevIsUsed:
+      "Jev is the step engine, not an optional gate: each loop turn is a TypeSafe Choice (plus completion) over finite Cua Driver actions. The calling agent passes a plain end-state goal and optional inputs; jevdrive hides the click loop and returns done, unverified, or handoff with resume. Versus shhivv-arc-cua (/apps/shhivv-arc-cua): arc-cua is a bounded subtask loop with planner-supplied verification and max_actions on top of arc-driver MCP tools; jevdrive owns the full loop from one goal. Versus awlevin-typesafe-computer-use (/apps/awlevin-typesafe-computer-use): Aaron Levin's Python clicker is a standalone dry-run CLI with OCR and accessibility lists; jevdrive is an MCP server and npm library aimed at Codex, Claude Code, and Pi with Cua Driver plus optional Poltergeist on Apple Silicon. Versus lahfir-agent-desktop (/apps/lahfir-agent-desktop): Agent Desktop exposes Rust accessibility snapshot refs for a harness that calls Jev; jevdrive runs that harness internally. Versus walidboulanouar-freefall (/apps/walidboulanouar-freefall) and bigai-nlco-doppio (/apps/bigai-nlco-doppio): those are voice desktop agents for a person; jevdrive is a tool for coding agents (optional jevdrive voice per docs/voice.md is secondary). README timing and cost tables are the author's spot check on one Mac; the README calls it a spot check, not a benchmark, with Claude Code jevdrive columns re-measured Dec 18 for 0.1.0-alpha.7 and other columns from Dec 14. Cite github.com/awesamarth/jevdrive README, bench/README.md, docs/voice.md, and skills/jevdrive/SKILL.md.",
+    keyFeatures: [
+      "MCP tools run_task, run_tasks, read_page, batch, resume, status, stop",
+      "CLI and JavaScript library; setup registers MCP with Claude Code, Codex or ChatGPT desktop, and Pi",
+      "Uses user Chrome, Brave, Edge, Chromium, Vivaldi, or Opera with logins, or isolated throwaway browser profile",
+      "Poltergeist Cua Driver fork on Apple Silicon; Intel offered Cua's official installer per README Troubleshooting",
+      "read_page and batch for many form controls without per-action Jev calls",
+      "Local run logs under ~/.jevdrive/runs/; optional jevdrive voice transcript mode per docs/voice.md",
+    ],
+    stack: [
+      "TypeScript",
+      "macOS (darwin per package.json)",
+      "Node.js 22+ or Bun",
+      "TypeSafe Jev via @typesafe-ai/sdk",
+      "Cua Driver (@trycua/cua-driver) or Poltergeist",
+      "MIT license",
+    ],
+    links: {
+      repo: "https://github.com/awesamarth/jevdrive",
+      docs: "https://github.com/awesamarth/jevdrive#install",
+    },
+    pricingNote:
+      "MIT open source. Requires TYPESAFE_API_KEY or key saved by jevdrive setup per README. TypeSafe Jev usage is billed per README cost estimates; Jev share under $0.001 per task in the author's tables.",
+    firstSeen: "2026-12-24",
+    relatedSlugs: [
+      "shhivv-arc-cua",
+      "awlevin-typesafe-computer-use",
+      "lahfir-agent-desktop",
+    ],
+    relatedLearnSlugs: ["use-cases", "system-one", "jev-vs-llm-classification"],
+    faq: [
+      {
+        question: "What is jevdrive in one sentence?",
+        answer:
+          "Per the README, jevdrive is cheap, fast computer use for agents: your agent gives a GUI goal and jevdrive clicks in the background while TypeSafe Jev picks each step and Cua Driver performs it.",
+      },
+      {
+        question: "Which Jev model does jevdrive use?",
+        answer:
+          "src/decide/jev.ts sets JEV_MODEL to jev-1.16.0 and posts to client.systemOne.",
+      },
+      {
+        question: "What do done, unverified, and handoff mean?",
+        answer:
+          "README Results: done matches your success check (exact window title or page URL); unverified means Jev judged the goal complete and returns final_view; handoff means Jev needs text, is unsure, or made no progress, and resume continues.",
+      },
+      {
+        question: "How is jevdrive different from using Cua Driver directly?",
+        answer:
+          "README tables compare the same agent with only the GUI tool changed. jevdrive batches navigation into one tool call with Jev Choices each step; direct Cua arms in the README are slower on most listed tasks, though README notes Cua Driver 0.85 closed the gap on one Wikipedia link task in a Dec 23 rerun.",
+      },
+      {
+        question: "What platforms does jevdrive support?",
+        answer:
+          "README states alpha macOS only. package.json engines require Node 22+ on darwin. README Troubleshooting says Poltergeist is Apple Silicon only and Intel is untested, with Cua's installer offered instead.",
+      },
+      {
+        question: "Are the README speed and cost numbers independent benchmarks?",
+        answer:
+          "No. The README labels them a spot check, not a benchmark, on one Mac with a handful of runs. bench/README.md describes a separate agent-level harness with 5 repeats and UI grading rules.",
+      },
+      {
+        question: "Is this listing affiliated with TypeSafe or the author?",
+        answer:
+          "No. jev.aitools.fyi is an independent catalog. jevdrive is third-party open source from awesamarth; TypeSafe hosts Jev when you supply an API key.",
+      },
+    ],
+    metaTitle: "jevdrive: Jev-driven computer use for coding agents",
+    metaDescription:
+      "awesamarth MIT jevdrive: macOS MCP and CLI where TypeSafe Jev picks each GUI step and Cua Driver acts. 39 stars on 2026-12-24. Alpha. Not affiliated.",
+  },
 };
