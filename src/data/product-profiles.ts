@@ -17652,7 +17652,7 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
         },
         {
           claim:
-            "README Dec 23 rerun after Cua Driver 0.85: on Wikipedia follow one link, jevdrive 9.2 s and $0.02 versus Cua 8.5 s and $0.05 (Claude Code, median of 3); README notes Cua narrowed the gap on that browser task.",
+            "README Dec 23 rerun after Cua Driver 0.85: on Wikipedia follow one link, jevdrive 9.2 s and $0.02 versus Cua 8.5 s and $0.05 (Claude Code, median of 3); README shows Cua faster on that one browser task.",
           source: "github.com/awesamarth/jevdrive README",
         },
         {
@@ -17722,7 +17722,7 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
       {
         question: "How is jevdrive different from using Cua Driver directly?",
         answer:
-          "README tables compare the same agent with only the GUI tool changed. jevdrive batches navigation into one tool call with Jev Choices each step; direct Cua arms in the README are slower on most listed tasks, though README notes Cua Driver 0.85 closed the gap on one Wikipedia link task in a Dec 23 rerun.",
+          "README tables compare the same agent with only the GUI tool changed. jevdrive batches navigation into one tool call with Jev Choices each step; direct Cua arms in the README are slower on most listed tasks, though the README Dec 23 rerun shows Cua Driver 0.85 faster on the one-link Wikipedia task (8.5 s vs 9.2 s).",
       },
       {
         question: "What platforms does jevdrive support?",
