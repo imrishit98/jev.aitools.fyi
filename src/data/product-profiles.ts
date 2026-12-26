@@ -8601,9 +8601,9 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
           "Upstream README and evals/results/relevance-threshold-2026-09-27.md, total-cost-2026-09-28.md, and speed-2026-09-28.md in the dzhng/jevgrep repo.",
       },
     ],
-    metaTitle: "jevgrep (dzhng/jevgrep): Jev code search for agents",
+    metaTitle: "jevgrep (jg): repo search for coding agents with Jev",
     metaDescription:
-      "For coding agents that should not read a whole repo. jg walks folders with Jev and prints excerpts. A README eval kept 8 of 10 SWE-bench solves at lower cost.",
+      "jevgrep is a command line tool for coding agents. Ask a question about a repo and jg returns the files and exact excerpts. How it works, setup, and limits.",
   },
 
   "openbyteinc-quantdinger": {
@@ -11702,7 +11702,7 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
     targetUser:
       "Developers running Codex, Claude Code, OpenCode, Kilo, Gemini CLI, or Devin locally who want Jev to steer tool_choice without replacing their login.",
     overview:
-      "jev-gateway (github.com/vinilana/jev-gateway, MIT, npm jev-gateway 0.5.1) is vinilana's localhost proxy for coding agents. Launchers jev-codex, jev-claude, jev-opencode, jev-kilo, jev-gemini, and jev-devin start a background gateway on 127.0.0.1, then run the real CLI unchanged. Each turn the gateway asks Jev which tool fits. When Jev is confident, Codex requests can be rewritten toward that tool. When Jev is unsure or offline, traffic passes through unchanged. First-run setup stores keys in ~/.jev-gateway/.env after one live Jev check. Jev can be reached via TypeSafe, OpenRouter, Vercel AI Gateway, or OpenCode Zen per the README provider table.",
+      "jev-gateway (github.com/vinilana/jev-gateway, MIT, npm jev-gateway 0.6.0) is vinilana's localhost proxy for coding agents. Launchers jev-codex, jev-claude, jev-opencode, jev-kilo, jev-gemini, and jev-devin start a background gateway on 127.0.0.1, then run the real CLI unchanged. Each turn the gateway asks Jev which tool fits. When Jev is confident, Codex requests can be rewritten toward that tool. When Jev is unsure or offline, traffic passes through unchanged. First-run setup stores keys in ~/.jev-gateway/.env after one live Jev check. Jev can be reached via TypeSafe, OpenRouter, Vercel AI Gateway, or OpenCode Zen per the README provider table.",
     creator: {
       name: "vinilana",
       handle: "vinilana",
@@ -11788,7 +11788,7 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
     ],
     metaTitle: "jev-gateway: Jev tool routing for Codex and Claude",
     metaDescription:
-      "vinilana/jev-gateway npm 0.5.1 proxies coding agents on localhost. Jev picks tools each turn, fails open, and documents Claude hint limits vs Codex force.",
+      "vinilana/jev-gateway proxies coding agents on localhost. Jev picks tools each turn, fails open, and documents Claude hint limits vs Codex force.",
   },
 
   "apolinario-decision-index": {

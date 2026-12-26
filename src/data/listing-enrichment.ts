@@ -35,7 +35,7 @@ export const listingEnrichmentBySlug: Record<string, ListingEnrichment> = {
       "Hermes Agent plugin using TypeSafe Jev for smart shell approvals. Measured latency vs a chat LLM reviewer, six parallel questions per command.",
     leadCallout: {
       beforeLink:
-        "Want the full Hermes Agent plus Jev setup, including skill routing and MCP? Read the ",
+        "Want the full Hermes Agent plus Jev setup, including the plugin that adds Jev tools? Read the ",
       linkLabel: "Hermes Agent + Jev guide",
       linkHref: "/guides/jev-with-ai-agents/hermes",
       afterLink: " first.",
@@ -477,7 +477,7 @@ export const listingEnrichmentBySlug: Record<string, ListingEnrichment> = {
     setupNotes:
       "Requires an existing Codex Router install, LiteLLM sidecar, and TYPESAFE_API_KEY. README documents AGENTS.md for AI-assisted setup, kill switch file, and ~/.codex/codex-router/jev-router-live.jsonl decision logs.",
     caveats:
-      "Historical simulation figures in README are not measured Codex quota savings. Fail-open uses a logged technical fallback route when Jev errors; read BACKTEST.md before trusting headline percentages.",
+      "The owner archived the repository on 24 September 2026, so it is read-only and gets no fixes. Historical simulation figures in README are not measured Codex quota savings. Fail-open uses a logged technical fallback route when Jev errors; read BACKTEST.md before trusting headline percentages.",
     sections: [
       {
         heading: "Routing at the Codex edge",

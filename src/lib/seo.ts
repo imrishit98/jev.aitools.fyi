@@ -421,7 +421,7 @@ export function explorePageSeo() {
 
 export function developersPageSeo() {
   return pageSeo({
-    title: "Developers and agents: OpenAPI, llms.txt, and discovery",
+    title: "Jev directory for developers: OpenAPI and llms.txt",
     description:
       "How agents read Jev.aitools.fyi: OpenAPI, llms.txt, sitemap, search-index.json, Markdown negotiation on /, and structured JSON errors for unknown /api/* routes.",
     path: "/developers",
