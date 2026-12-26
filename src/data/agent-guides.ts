@@ -159,7 +159,7 @@ systemctl --user restart hermes-gateway`,
       {
         h: "Pitfalls",
         body:
-          "jev-approvals is a reviewer, not a sandbox. An approved command still runs with your permissions.\n\nEach flagged command and your policy text go to the provider you chose. The plugin tries to remove credentials first, but the catalog calls that best effort.\n\nErrors and unclear answers go to you. A command that was cut short because of its length is never approved automatically.\n\nA local server on plain HTTP does not work with this plugin. It accepts only HTTPS on port 443.",
+          "jev-approvals is a reviewer, not a sandbox. An approved command still runs with your permissions.\n\nEach flagged command and your policy text go to the provider you chose. The plugin redacts the command first, but the catalog calls that best effort.\n\nErrors and unclear answers go to you. A command that was cut short because of its length is never approved automatically.\n\nA local server on plain HTTP does not work with this plugin. It accepts only HTTPS on port 443.",
       },
       {
         h: "Other Hermes and Jev projects",
@@ -474,8 +474,8 @@ npx skills add typesafe-ai/skills --skill typesafe-ai`,
         code: {
           lang: "bash",
           content: `npm install -g jev-gateway
-jev-codex
-jev-opencode`,
+jev-codex      # in place of codex
+jev-opencode   # in place of opencode`,
         },
       },
       {

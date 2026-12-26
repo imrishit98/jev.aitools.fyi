@@ -142,7 +142,7 @@ auto_mode = AutoModeMiddleware(
       {
         question: "Can I route models every turn instead of once per run?",
         answer:
-          "ModelRouterMiddleware documents once-per-run classification of the latest human message. For per-turn routing in other hosts, see directory routers such as jev-codex-router or OpenClaw jev-claw.",
+          "ModelRouterMiddleware documents once-per-run classification of the latest human message. For per-turn routing in other hosts, see directory routers such as jev-router or OpenClaw jev-claw.",
       },
       {
         question: "LangChain vs MCP for the same gate?",
@@ -302,7 +302,7 @@ evaluate setup mcp`,
       {
         h: "Jev in VS Code",
         body:
-          "These steps use system1-mcp, a community MCP server for Jev. It runs through uvx, which comes with uv, and needs Python 3.10 or newer.\n\n1. Save your TypeSafe key once: uvx system1-mcp config set-key. The key stays in your home folder, not in the project.\n\n2. Create .mcp.json in the root folder of your project with the entry below. The top-level key is mcpServers.\n\n3. In Copilot Chat, choose Copilot as the session target. If VS Code asks you to trust the server, review it first, because a local MCP server runs code on your machine.\n\n4. Check that it works. Ask for something small and name the server, for example: use system1 fast_guard to check the command git status. Then expand the tool call. An answer without a tool call does not prove the connection.\n\nTo have Jev in every project, add the server for your user instead. Run Chat: Open Customizations, open MCP Servers, select Add Server, choose Command (stdio), enter uvx system1-mcp and a server ID, then choose Global and Copilot Global.\n\nIf your VS Code has no session target menu, it may be an older version. Update it, or use the older format in the next section and select Agent in Copilot Chat.",
+          "These steps use system1-mcp, a community MCP server for Jev. It runs through uvx, which comes with uv, and needs Python 3.10 or newer.\n\n1. Save your TypeSafe key once: uvx system1-mcp config set-key. The key stays in your home folder, not in the project.\n\n2. Create .mcp.json in the root folder of your project with the entry below. The top-level key is mcpServers.\n\n3. In Copilot Chat, choose Copilot as the session target. If VS Code asks you to trust the server, review it first, because a local MCP server runs code on your machine.\n\n4. Check that it works. Ask for something small and name the server, for example: use system1 fast_guard to check the command git status. Then expand the tool call. An answer without a tool call does not prove the connection.\n\nTo have Jev in every project, add the server for your user instead. Run Chat: Open Customizations, open MCP Servers, select Add Server, choose Command (stdio), enter uvx system1-mcp and a server ID, then choose Global and Copilot Global.\n\nIf your VS Code has no session target menu, it may be an older version. Update it. If you cannot, put the same command and args under a servers key in .vscode/mcp.json, click Start, and select Agent in Copilot Chat.",
         code: {
           lang: "json",
           content: `{
@@ -342,12 +342,12 @@ uvx system1-mcp doctor`,
       {
         h: "Other Jev MCP servers",
         body:
-          "Any stdio Jev server can use the same .mcp.json shape. Change the command and args.\n\njev-judge-mcp has one judge tool. Its command is npx and its args are -y and jev-judge-mcp. It needs TYPESAFE_API_KEY in the environment and does not load .env files.\n\ntypesafe-mcp, now in the system-one-connector repository, has one evaluate tool. Its setup command covers Claude Code, Claude Desktop, Codex, and Hermes, not VS Code. For Copilot, add it by hand with the full path to the evaluate binary and the single argument mcp.",
+          "Any stdio Jev server can use the same .mcp.json shape. Change the command and args.\n\njev-judge-mcp has one judge tool. Its command is npx and its args are -y and jev-judge-mcp. It needs TYPESAFE_API_KEY in the environment and does not load .env files. Pass the key with the env block shown above.\n\ntypesafe-mcp, now in the system-one-connector repository, has one evaluate tool. Its setup command covers Claude Code, Claude Desktop, Codex, and Hermes, not VS Code. For Copilot, add it by hand with the full path to the evaluate binary and the single argument mcp.",
       },
       {
         h: "Copilot CLI and cloud coding agent",
         body:
-          "Copilot CLI has its own command for adding a server, shown below. It saves to ~/.copilot/mcp-config.json, the Copilot user file that the VS Code docs also name.\n\nThe CLI reads .mcp.json and .github/mcp.json in a project too. If one folder has both, .mcp.json wins. Project servers load only after you trust the folder.\n\nThe CLI does not read .vscode/mcp.json.\n\nCopilot cloud agent uses neither file. A repository admin pastes an mcpServers block on GitHub under Settings, Copilot, MCP servers. Secrets named there need the COPILOT_MCP_ prefix.",
+          "Copilot CLI has its own command for adding a server, shown below. It saves to ~/.copilot/mcp-config.json, the Copilot user file that the VS Code docs also name.\n\nThe CLI reads .mcp.json and .github/mcp.json in a project too. If one folder has both, .mcp.json wins. Project servers load only after you trust the folder.\n\nThe CLI does not read .vscode/mcp.json.\n\nCopilot cloud agent is set up on GitHub instead. A repository admin pastes an mcpServers block on GitHub under Settings, Copilot, MCP servers. Secrets named there need the COPILOT_MCP_ prefix.",
         code: {
           lang: "bash",
           content: `copilot mcp add system1 -- uvx system1-mcp`,
@@ -383,7 +383,7 @@ uvx system1-mcp doctor`,
       {
         question: "Can I use jev-judge-mcp?",
         answer:
-          "Yes. In .mcp.json, add a server under mcpServers with the command npx and the args -y and jev-judge-mcp. Set TYPESAFE_API_KEY in the environment that starts VS Code.",
+          "Yes. In .mcp.json, add a server under mcpServers with the command npx and the args -y and jev-judge-mcp. Add the env block shown above, which passes ${TYPESAFE_API_KEY}, and set that variable in the environment that starts VS Code.",
       },
     ],
     relatedCatalogSlugs: [

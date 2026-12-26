@@ -728,7 +728,7 @@
     "lastmod": "2026-09-26"
   },
   "/guides/jev-with-ai-agents/codex-and-opencode": {
-    "hash": "95bf5fb07fbd2174fb05b46606c0e283428b7fc18b3aef38cff3485d16c4de56",
+    "hash": "441373b96ae64e38a4421ca8a0ea6dd75e44895042ae55a2307d2cb55b212500",
     "lastmod": "2026-12-26"
   },
   "/guides/jev-with-ai-agents/cursor-mcp-and-skills": {
@@ -740,16 +740,16 @@
     "lastmod": "2026-09-26"
   },
   "/guides/jev-with-ai-agents/github-copilot-agent": {
-    "hash": "ddc45f0f3077074562da385ea0a9fae95a655c63580ce64b0154cbb252e933b7",
+    "hash": "a7b9fdb351530df33a2f98f4193309e7785c85fe8c77510bae366b4578a19bf8",
     "lastmod": "2026-12-26"
   },
   "/guides/jev-with-ai-agents/hermes": {
-    "hash": "28f1e3e7803ee2aec447367adebbfed3a78783e26769f8f41280589a885d9d79",
+    "hash": "54433f9456670adabc59bb0d09926b1fd96c06f968dc2fd7fbc4eeb58178c544",
     "lastmod": "2026-12-26"
   },
   "/guides/jev-with-ai-agents/langchain-langgraph": {
-    "hash": "7b761be6363c757d6dc796ebdd9fa1f2d8201f6c2347e1bb9247560c4851bcab",
-    "lastmod": "2026-09-30"
+    "hash": "da61001f66038aa2d9524815adbc0cce697570a3eac681edf7218292a80f7fd2",
+    "lastmod": "2026-12-26"
   },
   "/guides/jev-with-ai-agents/openclaw": {
     "hash": "2da1726b05a6799816b109727e607618a959a032613359a00a1e8d0ffac8e1fb",
@@ -1500,8 +1500,8 @@
     "lastmod": "2026-09-17"
   },
   "/tools/vinilana-jev-gateway": {
-    "hash": "8fc45629c695cbfe47b008a555a943659db8c221e21660a1f3fccb560bff558e",
-    "lastmod": "2026-10-07"
+    "hash": "1f9ee1531fc2974c93454e0e9c493632ea1071307f572fee19522cdc6b39844c",
+    "lastmod": "2026-12-26"
   },
   "/tools/wfzyx-von": {
     "hash": "a27f32431f87a6273f50564eafe1aaf7edb8b32f69a2a163c9c322a8ff26bb9d",
