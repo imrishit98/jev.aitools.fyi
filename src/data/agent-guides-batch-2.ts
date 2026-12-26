@@ -292,155 +292,98 @@ evaluate setup mcp`,
   "github-copilot-agent": {
     slug: "github-copilot-agent",
     title: "GitHub Copilot Agent Mode + Jev",
-    tagline: "Workspace .vscode/mcp.json uses servers. Copilot CLI uses mcpServers.",
+    tagline: "The current file is .mcp.json with mcpServers. The older .vscode/mcp.json uses servers.",
     seoTitle: "GitHub Copilot Agent + Jev: MCP in VS Code",
     seoDescription:
-      "Jev in VS Code is an MCP server you start and trust, then use in Copilot Agent mode. .vscode/mcp.json uses servers. Copilot CLI uses mcpServers.",
+      "Jev in VS Code runs as an MCP server for GitHub Copilot. Add it to .mcp.json under mcpServers. Older .vscode/mcp.json setups can migrate.",
     whyJev:
-      "Jev in VS Code is an MCP server that GitHub Copilot can call from Agent mode.\n\nAdd it under servers in the workspace file .vscode/mcp.json, or run MCP: Add Server. Then click Start and trust the server.\n\nOpen Copilot Chat, select Agent, and confirm the tools in the tools list.\n\nTools such as system1-mcp fast_guard return a typed check so the agent does not invent a yes or no from a paragraph.",
+      "Jev in VS Code is an MCP server that GitHub Copilot can call. It is not a model you pick in Copilot Chat.\n\nTo use Jev with GitHub Copilot, save a TypeSafe key, add a Jev MCP server to .mcp.json in your project, and ask Copilot to use one of its tools.\n\nTools such as system1-mcp fast_guard return a typed check, so the agent does not invent a yes or no from a paragraph.\n\nThe steps below follow the VS Code docs dated 15 December 2026, which we read on 26 December 2026. We did not run them ourselves.",
     sections: [
       {
         h: "Jev in VS Code",
         body:
-          "Use Jev in VS Code by registering an MCP server and opening it in Copilot Agent mode.\n\n1. Create the workspace file .vscode/mcp.json with a top-level servers entry.\n\nFor system1-mcp the command is uvx and the args are system1-mcp.\n\nOr run MCP: Add Server from the Command Palette, choose Command (stdio), and save to that workspace file.\n\nThe same flow is Add Server under Chat: Open Customizations, then MCP Servers.\n\n2. Save the file. Click Start at the top of the server list. When VS Code asks, confirm that you trust the server.\n\nAfter you trust the workspace, servers in .vscode/mcp.json can start without a separate MCP trust prompt.\n\n3. Open Copilot Chat and select Agent from the agent dropdown.\n\n4. Open the tools list and confirm the Jev server's tools are there.\n\nGitHub's VS Code steps call this control the tools icon. The VS Code MCP quickstart calls it Configure Tools.\n\nVS Code also documents the workspace file .mcp.json. Its top-level key is mcpServers.\n\nCopilot harness sessions read that file directly. They do not read .vscode/mcp.json directly.\n\nThey can receive a forwarded copy, except servers that use interactive input variables such as ${input:...}.",
+          "These steps use system1-mcp, a community MCP server for Jev. It runs through uvx, which comes with uv, and needs Python 3.10 or newer.\n\n1. Save your TypeSafe key once: uvx system1-mcp config set-key. The key stays in your home folder, not in the project.\n\n2. Create .mcp.json in the root folder of your project with the entry below. The top-level key is mcpServers.\n\n3. In Copilot Chat, choose Copilot as the session target. If VS Code asks you to trust the server, review it first, because a local MCP server runs code on your machine.\n\n4. Check that it works. Ask for something small and name the server, for example: use system1 fast_guard to check the command git status. Then expand the tool call. An answer without a tool call does not prove the connection.\n\nTo have Jev in every project, add the server for your user instead. Run Chat: Open Customizations, open MCP Servers, select Add Server, choose Command (stdio), enter uvx system1-mcp and a server ID, then choose Global and Copilot Global.\n\nIf your VS Code has no session target menu, it may be an older version. Update it, or use the older format in the next section and select Agent in Copilot Chat.",
         code: {
           lang: "json",
           content: `{
-  "servers": {
+  "mcpServers": {
     "system1": {
+      "type": "stdio",
       "command": "uvx",
       "args": ["system1-mcp"],
-      "env": {
-        "TYPESAFE_API_KEY": "\${input:typesafe-api-key}"
-      }
-    }
-  },
-  "inputs": [
-    {
-      "type": "promptString",
-      "id": "typesafe-api-key",
-      "description": "TypeSafe API key for Jev (never commit literals)"
-    }
-  ]
-}`,
-        },
-      },
-      {
-        h: "Agent mode for MCP tools",
-        body:
-          "GitHub's VS Code walkthrough uses Agent mode for MCP. Open Copilot Chat from the chat icon, select Agent from the agent dropdown, make sure the server is running, then use the tools icon to see servers and tools. Select Agent when you want Copilot to call Jev MCP tools.",
-      },
-      {
-        h: "Which file uses servers",
-        body:
-          "The top-level key depends on the file.\n\nWorkspace .vscode/mcp.json and the VS Code user profile file mcp.json use servers.\n\nThe workspace file .mcp.json and the Copilot user file use mcpServers.\n\nA Cursor or Claude Desktop file that starts with mcpServers does not match .vscode/mcp.json.\n\nCopilot CLI also skips .vscode/mcp.json because that file uses servers.\n\nFor a new shared server, VS Code prefers .mcp.json or Copilot Global.\n\nThe Add Server flow lists .vscode/mcp.json and the user-profile mcp.json as deprecated compatibility destinations.\n\nThe file .vscode/mcp.json is still what GitHub's VS Code steps use, and it is where VS Code input variables work.",
-      },
-      {
-        h: "Install system1-mcp for Copilot",
-        body:
-          "system1-mcp documents four tools: fast_guard, fast_judge, fast_verify, and fast_score.\n\nIts installer autodetects Claude Desktop, Cursor, Google Antigravity, Windsurf, Roo Code, Cline, and Zed.\n\nIt does not name Visual Studio Code, so uvx system1-mcp install is not the VS Code setup.\n\nAdd the server in .vscode/mcp.json yourself, then run uvx system1-mcp doctor.\n\nIf the key is already in ~/.system1/config.json, the README says the env block is optional.\n\nDo not commit a live key. The sample above uses a VS Code input prompt.\n\nCopilot harness sessions skip servers that use those input variables.",
-        code: {
-          lang: "bash",
-          content: `export TYPESAFE_API_KEY="tsk_..."
-uvx system1-mcp doctor`,
-        },
-      },
-      {
-        h: "typesafe-mcp alternative",
-        body:
-          "itsmostafa/typesafe-mcp, the system-one-connector README, exposes one evaluate tool for POST /v1/systemone shaped calls.\n\nInstall with the system-one-connector install script, then run evaluate setup mcp with TYPESAFE_API_KEY set.\n\nThat command registers Claude Code, Claude Desktop, Codex, and Hermes. It does not register Visual Studio Code.\n\nFor VS Code, the manual config runs the evaluate binary with args mcp.\n\nThe installer places that binary in ~/.local/bin unless EVALUATE_INSTALL_DIR is set.\n\nPut the command under servers in .vscode/mcp.json.\n\nThe project example uses mcpServers and a literal env value. Change the key to servers for this file.\n\nUse a VS Code input if you do not want the key in git. Pair it with typesafe-ai/skills when you want notes on when to call evaluate.",
-        code: {
-          lang: "json",
-          content: `{
-  "servers": {
-    "evaluate": {
-      "command": "/absolute/path/to/evaluate",
-      "args": ["mcp"],
-      "env": {
-        "TYPESAFE_API_KEY": "\${input:typesafe-api-key}"
-      }
+      "tools": ["*"]
     }
   }
 }`,
         },
       },
       {
-        h: "Copilot CLI and cloud coding agent",
+        h: "Already using .vscode/mcp.json",
         body:
-          "Copilot CLI user servers live in ~/.copilot/mcp-config.json under mcpServers.\n\nWhen COPILOT_HOME is set, the user file is $COPILOT_HOME/mcp-config.json.\n\nOtherwise the user file is ~/.copilot/mcp-config.json.\n\ncopilot mcp add writes ~/.copilot/mcp-config.json.\n\nProject files are .mcp.json and .github/mcp.json.\n\nThey use mcpServers, or a bare object whose keys are server names.\n\nThe CLI does not read .vscode/mcp.json.\n\nCopilot cloud agent does not use the VS Code file either.\n\nA repository admin pastes an mcpServers JSON block on GitHub under Settings, then Copilot, then MCP servers.\n\nSecrets and variables named in that block must use the COPILOT_MCP_ prefix.\n\nCloud agent and Copilot code review support MCP tools only.\n\nThey do not support MCP resources or prompts, and they do not support remote MCP servers that use OAuth.\n\nA local command has to exist on the GitHub Actions runner.\n\nThe docs name uv and pipx as examples that are not installed by default and may need a copilot-setup-steps workflow.",
-      },
-      {
-        h: "Visual Studio and enterprise",
-        body:
-          "Visual Studio 17.14 or later can use MCP with Copilot.\n\nThis is Visual Studio, not Visual Studio Code.\n\nOpen GitHub Copilot Chat, select Agent, click the tools icon, then the plus icon, fill in the server, and save.\n\nThe Visual Studio mcp.json examples use a top-level servers key for HTTP servers and for local stdio servers.\n\nVS Code says organizations centrally manage MCP server access with Copilot enterprise-managed settings.\n\nGitHub has a separate MCP servers in Copilot policy for Copilot Business and Copilot Enterprise.\n\nThat policy is disabled by default.\n\nIt does not govern Copilot Free, Copilot Pro, Copilot Pro+, or Copilot Max.",
-      },
-      {
-        h: "Environment keys",
-        body:
-          "Create a TypeSafe API key in the console linked under Primary sources.\n\nYou can also route through Vercel AI Gateway or OpenRouter where the integration documents it.\n\nExport TYPESAFE_API_KEY for VS Code Copilot Agent and MCP child processes.\n\nSome MCP clients accept AI_GATEWAY_API_KEY for gateway-hosted Jev. Follow that integration README.\n\nNever commit keys into repos or paste them into chat logs.",
+          "Many older guides, including earlier versions of this page, put Jev in .vscode/mcp.json under a servers key.\n\nThe VS Code docs now call that file, and the mcp.json in your VS Code profile, a deprecated format kept for existing setups. They say not to use it for new Copilot configurations.\n\nOne reason an old Jev setup can stop showing up is the key prompt. Copilot sessions do not read .vscode/mcp.json directly. VS Code can forward some servers from it, but not one that asks for a key with ${input:...}.\n\nTo move it, run Chat: Open Customizations, open MCP Servers, and select Migrate. Workspace servers go to .mcp.json. Profile servers go to your Copilot user file.\n\nPassword prompts do not migrate. With system1-mcp, save the key with config set-key. With other servers, reference an environment variable in braces, as below, and set it on the machine that runs the server.",
         code: {
-          lang: "bash",
-          content: `export TYPESAFE_API_KEY="tsk_..."
-# Optional pin:
-export TYPESAFE_MODEL="jev-latest"`,
+          lang: "json",
+          content: `"env": {
+  "TYPESAFE_API_KEY": "\${TYPESAFE_API_KEY}"
+}`,
         },
       },
       {
-        h: "Open models beside hosted Jev",
+        h: "Check the key and the tools",
         body:
-          "Copilot Agent mode calls hosted Jev through MCP today. When you compare self-hosted System One compatible servers for other checks in your workflow, our dated pages cover migration and benchmarks. Start from the ranked hub when you want the full list.",
-        links: [
-          { href: "/alternatives", label: "Jev alternatives compared" },
-          { href: "/alternatives/liquid-d1", label: "Liquid d1 vs Jev" },
-          { href: "/alternatives/kev", label: "Kev vs Jev" },
-        ],
+          "Run doctor when the tools are missing or every call fails. It reports the Python version, the key status, and whether the live API answers.\n\nsystem1-mcp looks for the key in the process environment first, then in ~/.system1/config.json, then in a .env file in the workspace.\n\nIt adds four tools. fast_guard checks a command before it runs. fast_judge picks one option from a list. fast_verify checks a claim against evidence. fast_score rates something on a scale.\n\nThe results are advice. Adding the server does not force Copilot to call fast_guard. The README suggests a line in AGENTS.md that tells the agent to call it before shell commands.\n\nThe version on PyPI on 26 December 2026 was 0.2.1, from 4 October 2026.",
+        code: {
+          lang: "bash",
+          content: `uvx system1-mcp config set-key
+uvx system1-mcp config show
+uvx system1-mcp doctor`,
+        },
+      },
+      {
+        h: "Other Jev MCP servers",
+        body:
+          "Any stdio Jev server can use the same .mcp.json shape. Change the command and args.\n\njev-judge-mcp has one judge tool. Its command is npx and its args are -y and jev-judge-mcp. It needs TYPESAFE_API_KEY in the environment and does not load .env files.\n\ntypesafe-mcp, now in the system-one-connector repository, has one evaluate tool. Its setup command covers Claude Code, Claude Desktop, Codex, and Hermes, not VS Code. For Copilot, add it by hand with the full path to the evaluate binary and the single argument mcp.",
+      },
+      {
+        h: "Copilot CLI and cloud coding agent",
+        body:
+          "Copilot CLI has its own command for adding a server, shown below. It saves to ~/.copilot/mcp-config.json, the Copilot user file that the VS Code docs also name.\n\nThe CLI reads .mcp.json and .github/mcp.json in a project too. If one folder has both, .mcp.json wins. Project servers load only after you trust the folder.\n\nThe CLI does not read .vscode/mcp.json.\n\nCopilot cloud agent uses neither file. A repository admin pastes an mcpServers block on GitHub under Settings, Copilot, MCP servers. Secrets named there need the COPILOT_MCP_ prefix.",
+        code: {
+          lang: "bash",
+          content: `copilot mcp add system1 -- uvx system1-mcp`,
+        },
       },
       {
         h: "Pitfalls",
         body:
-          "Do not commit live API keys.\n\nIn .vscode/mcp.json, use inputs so Start prompts for the key.\n\nCopilot harness sessions do not receive servers that use input variables.\n\nCopilot CLI does not read .vscode/mcp.json.\n\nAfter edits, click Start or run MCP: List Servers.\n\nA server that never started has no tools in Agent mode.\n\nThe system1-mcp README says registration alone does not force a call to fast_guard.\n\nIt suggests an AGENTS.md line that calls fast_guard before shell commands.",
+          "Do not put a live key in .mcp.json. Teams often commit that file.\n\nThe two formats are not interchangeable. mcpServers belongs in .mcp.json, and servers belongs in .vscode/mcp.json.\n\nWrite ${NAME} with braces. VS Code's MCP client treats a bare $NAME as plain text.\n\nIn a remote or Dev Container session, the server runs on that host. uv, the key, and your Copilot user file have to be there too.\n\nOn Copilot Business or Enterprise, the MCP servers in Copilot policy is off by default. Ask an admin to turn it on if no server loads.",
       },
     ],
     faq: [
       {
         question: "How do I use Jev in VS Code?",
         answer:
-          "Add a Jev MCP server in workspace .vscode/mcp.json under servers, or run MCP: Add Server and choose Command (stdio). Click Start, trust the server or the workspace, open Copilot Chat, select Agent, and confirm the tools in the tools list.",
+          "Save a TypeSafe key with uvx system1-mcp config set-key, add system1-mcp under mcpServers in .mcp.json at the root of your project, choose Copilot as the session target, and ask it to use a system1 tool. Expand the tool call to confirm that Jev answered.",
       },
       {
         question: "What is Jev in VS Code?",
         answer:
-          "Jev in VS Code is an MCP server Copilot Agent mode can call, usually system1-mcp or the evaluate server. It is not a built-in VS Code extension listed on this site.",
+          "Jev in VS Code is an MCP server that Copilot can call, usually system1-mcp or the evaluate server. It gives Copilot typed checks. It does not replace the model that writes your code.",
       },
       {
-        question: "What does VS Code Jev mean?",
+        question: "Is .vscode/mcp.json still supported?",
         answer:
-          "VS Code Jev means Jev used inside Visual Studio Code through an MCP server and Copilot Agent mode. Follow the Jev in VS Code steps on this page.",
-      },
-      {
-        question: "Why did my Cursor MCP config not work?",
-        answer:
-          "Cursor configs use mcpServers. VS Code's .vscode/mcp.json file requires servers. Rename the key for that file, or use workspace .mcp.json when you want to keep mcpServers for Copilot harness sessions.",
+          "It still exists for older setups, but the VS Code docs dated 15 December 2026 call it deprecated and say to use .mcp.json or the Copilot user file for new ones. Servers that ask for a key with an input prompt are not passed on to Copilot sessions.",
       },
       {
         question: "Does Copilot Agent call Jev automatically?",
         answer:
-          "Only after the MCP server is configured, started, and trusted, and only when Agent mode can see its tools. VS Code may still ask you to confirm a tool call. The system1-mcp README says to add an AGENTS.md line that calls fast_guard before shell commands, because registration alone does not force the call. Copilot cloud agent can use enabled tools without asking once the repository MCP configuration is saved.",
+          "Not reliably. Copilot decides when to call a tool, and it may ask you to approve the call. Name the tool in your request, or add a line to AGENTS.md that tells the agent to call fast_guard before shell commands.",
       },
       {
         question: "Can I use jev-judge-mcp?",
         answer:
-          "Yes. The Claude and Codex guide documents stdio npx -y jev-judge-mcp. In VS Code .vscode/mcp.json, put that command under servers.",
-      },
-      {
-        question: "Cloud agent MCP support?",
-        answer:
-          "Repository admins add an mcpServers JSON block under Settings, Copilot, MCP servers. That is not .vscode/mcp.json. Cloud agent supports MCP tools only, not resources or prompts, and it does not support remote OAuth servers.",
-      },
-      {
-        question: "Where is official Copilot MCP documentation?",
-        answer:
-          "See GitHub Docs: Extending Copilot Chat with MCP, and the VS Code page Add and manage MCP servers. Visual Studio setup on the GitHub page starts at version 17.14.",
+          "Yes. In .mcp.json, add a server under mcpServers with the command npx and the args -y and jev-judge-mcp. Set TYPESAFE_API_KEY in the environment that starts VS Code.",
       },
     ],
     relatedCatalogSlugs: [
@@ -451,15 +394,16 @@ export TYPESAFE_MODEL="jev-latest"`,
     ],
     relatedAgentSlugs: ["cline-and-roo", "cursor-mcp-and-skills", "devin-desktop", "codex-and-opencode", "hermes"],
     sources: [
-      { label: "Extending Copilot Chat with MCP", url: "https://docs.github.com/en/copilot/customizing-copilot/using-model-context-protocol/extending-copilot-chat-with-mcp" },
-      { label: "Add and manage MCP servers in VS Code", url: "https://code.visualstudio.com/docs/copilot/chat/mcp-servers" },
-      { label: "Adding MCP servers for GitHub Copilot CLI", url: "https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers" },
-      { label: "Configure MCP servers for your repository", url: "https://docs.github.com/en/copilot/how-tos/use-copilot-agents/coding-agent/extend-coding-agent-with-mcp" },
+      { label: "VS Code docs: MCP configuration reference", url: "https://github.com/microsoft/vscode-docs/blob/main/docs/agents/reference/mcp-configuration.md" },
+      { label: "VS Code docs: add MCP servers", url: "https://github.com/microsoft/vscode-docs/blob/main/docs/agent-customization/mcp-servers.md" },
+      { label: "VS Code docs: migrate customizations", url: "https://github.com/microsoft/vscode-docs/blob/main/docs/agent-customization/migrate-customizations.md" },
+      { label: "GitHub Docs: Extending Copilot Chat with MCP", url: "https://docs.github.com/en/copilot/customizing-copilot/using-model-context-protocol/extending-copilot-chat-with-mcp" },
+      { label: "GitHub Docs: MCP servers for Copilot CLI", url: "https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers" },
+      { label: "GitHub Docs: MCP servers for your repository", url: "https://docs.github.com/en/copilot/how-tos/use-copilot-agents/coding-agent/extend-coding-agent-with-mcp" },
       { label: "system1-mcp README", url: "https://github.com/ericmaddox/system1-mcp" },
       { label: "system1-mcp on PyPI", url: "https://pypi.org/project/system1-mcp" },
-      { label: "typesafe-mcp README", url: "https://github.com/itsmostafa/typesafe-mcp" },
+      { label: "jev-judge-mcp README", url: "https://github.com/gecm0/jev-judge-mcp" },
       { label: "system-one-connector configuration", url: "https://github.com/itsmostafa/system-one-connector/blob/main/docs/configuration.md" },
-      { label: "typesafe-ai/skills", url: "https://github.com/typesafe-ai/skills" },
       { label: "TypeSafe console", url: "https://console.typesafe.ai/" },
     ],
   },

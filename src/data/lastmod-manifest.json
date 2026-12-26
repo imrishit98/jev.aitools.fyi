@@ -688,8 +688,8 @@
     "lastmod": "2026-09-21"
   },
   "/guides": {
-    "hash": "0dbb55193c9c6785a8c19b82a19b5ed9b46f0a92a7adbfb9d19ef259126a4325",
-    "lastmod": "2026-11-18"
+    "hash": "c2b02a2666c6382da78b9fd0990254b3d012e4696b172d0f01700ff971a778b1",
+    "lastmod": "2026-12-26"
   },
   "/guides/abdelstark-awesome-typesafe": {
     "hash": "aa566a81820f523f2286151b6115d4866a67e73040946e99d16de93cb877db76",
@@ -712,8 +712,8 @@
     "lastmod": "2026-09-17"
   },
   "/guides/jev-with-ai-agents": {
-    "hash": "9d5e11aef08b86a5462536c5810b1f599f0ca0e781f7be409cbbeb3ed3efa58d",
-    "lastmod": "2026-09-30"
+    "hash": "27c384c5131d470d6a222671c638c8eca12c634afe0542fa681f7286c3715cb0",
+    "lastmod": "2026-12-26"
   },
   "/guides/jev-with-ai-agents/browser-computer-use": {
     "hash": "b009645d6bea8fed708701d3929881a1d56c14aae0db10852d1fd04b06899e19",
@@ -728,8 +728,8 @@
     "lastmod": "2026-09-26"
   },
   "/guides/jev-with-ai-agents/codex-and-opencode": {
-    "hash": "6a385e1a33d8f197719f66fa49429c535e9065eb64e69420c0e991c14002a6fd",
-    "lastmod": "2026-09-30"
+    "hash": "95bf5fb07fbd2174fb05b46606c0e283428b7fc18b3aef38cff3485d16c4de56",
+    "lastmod": "2026-12-26"
   },
   "/guides/jev-with-ai-agents/cursor-mcp-and-skills": {
     "hash": "9846fca5c6fafd0a298a87c7b6948a5a5ff7eef49564dd3e1dca0ad25c06577e",
@@ -740,12 +740,12 @@
     "lastmod": "2026-09-26"
   },
   "/guides/jev-with-ai-agents/github-copilot-agent": {
-    "hash": "7eddc55446b8da77dacd05eb5d5ba6a21ea02f48476e34ae55cbafcb1533dd90",
-    "lastmod": "2026-11-03"
+    "hash": "ddc45f0f3077074562da385ea0a9fae95a655c63580ce64b0154cbb252e933b7",
+    "lastmod": "2026-12-26"
   },
   "/guides/jev-with-ai-agents/hermes": {
-    "hash": "c27cc5569519d514b395919e1ac0d6a109deb69f37c86c587a2e1f8245ddcf85",
-    "lastmod": "2026-11-03"
+    "hash": "28f1e3e7803ee2aec447367adebbfed3a78783e26769f8f41280589a885d9d79",
+    "lastmod": "2026-12-26"
   },
   "/guides/jev-with-ai-agents/langchain-langgraph": {
     "hash": "7b761be6363c757d6dc796ebdd9fa1f2d8201f6c2347e1bb9247560c4851bcab",
@@ -976,8 +976,8 @@
     "lastmod": "2026-10-08"
   },
   "/tools/0xnatoshi-jev-codex-router": {
-    "hash": "fc86b0e0ab96c4c419d69fcb17cf4aee4c688c9f196e8ff4dba110c8ca73233d",
-    "lastmod": "2026-09-30"
+    "hash": "6cbf61c228a9663c772dfbdfa9c65225acb14af97d6d8d62668ae8673feb546a",
+    "lastmod": "2026-12-26"
   },
   "/tools/a2sys-ai-jevfetch": {
     "hash": "e19143d27b9a3937ffb466cdb451aabf2d57384330519c2e62aee9013689ab4b",
@@ -996,8 +996,8 @@
     "lastmod": "2026-09-17"
   },
   "/tools/anpicasso-hermes-jev-approvals": {
-    "hash": "182964a05dc8171ce4ddc953912511b94b09a90037535a4c2f4e2ab0f0bee716",
-    "lastmod": "2026-09-23"
+    "hash": "96e684105484b9d0bdc77e945128dd3fcf185894a8e864a23836d6f5f90b09d5",
+    "lastmod": "2026-12-26"
   },
   "/tools/ant-intl-shield-jev-1-0": {
     "hash": "a9cc3455a3f4381ca4c5383247b848e07025d98500f25bd7d56dafe9eea8e321",
@@ -1128,8 +1128,8 @@
     "lastmod": "2026-10-12"
   },
   "/tools/dzhng-jevgrep": {
-    "hash": "26fe5dbc9364a969d69c06ba4fc39e6cbeb697452087a21a4625d8b84cd7f45f",
-    "lastmod": "2026-10-17"
+    "hash": "5289db2fc8f3476f0321feecd4195072828bfb28112854fd54deac2196ee6fb2",
+    "lastmod": "2026-12-26"
   },
   "/tools/featherless-simple-jev": {
     "hash": "ba277706abac05920538ab8d98a3f9a3f6725246bc34b022efa6aa3f5872f230",

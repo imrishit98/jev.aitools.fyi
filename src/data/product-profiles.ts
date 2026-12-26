@@ -8601,9 +8601,9 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
           "Upstream README and evals/results/relevance-threshold-2026-09-27.md, total-cost-2026-09-28.md, and speed-2026-09-28.md in the dzhng/jevgrep repo.",
       },
     ],
-    metaTitle: "jevgrep (dzhng/jevgrep): Jev code search for agents",
+    metaTitle: "jevgrep (jg): repo search for coding agents with Jev",
     metaDescription:
-      "For coding agents that should not read a whole repo. jg walks folders with Jev and prints excerpts. A README eval kept 8 of 10 SWE-bench solves at lower cost.",
+      "jevgrep is a command line tool for coding agents. Ask a question about a repo and jg returns the files and exact excerpts. How it works, setup, and limits.",
   },
 
   "openbyteinc-quantdinger": {
