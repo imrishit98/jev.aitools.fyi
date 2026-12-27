@@ -17744,4 +17744,149 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
     metaDescription:
       "awesamarth MIT jevdrive: macOS MCP and CLI where TypeSafe Jev picks each GUI step and Cua Driver acts. 39 stars on 2026-12-24. Alpha. Not affiliated.",
   },
+
+  "cmpnd-ai-dspy-side-questions": {
+    slug: "cmpnd-ai-dspy-side-questions",
+    status: "published",
+    problem:
+      "A single yes/no or Choice question on a decision model can miss clues in the text, yet stuffing many factors into one prompt fights how System One reads state once and answers each question independently.",
+    targetUser:
+      "Python 3.11 plus developers using DSPy 3.5 who already wrap Jev or another System One model in dspy.Predict and want an installable optimizer that searches for extra yes/no side questions instead of rewriting instructions by hand.",
+    overview:
+      "SideQuestions (github.com/cmpnd-ai/dspy-side-questions, MIT per LICENSE, PyPI dspy-side-questions 0.2.1) is Drew Breunig's DSPy optimizer for programs that call system one decision models such as Jev. The README states it reviews program traces, proposes extra yes/no side questions, measures how much each helps, keeps useful ones, and fits a small regression model that combines the original answer with the side answers. GEPA evolves lists of side questions; a held-out check set picks per output among the student, reanchor_only, and side_questions paths. Install: pip install dspy-side-questions with Python 3.11 plus and DSPy 3.5; CHANGELOG 0.2.0 requires dspy>=3.5.0,<3.6 and gepa>=0.1.4,<0.2. The decision LM and reflection LM each need provider keys (for example TYPESAFE_API_KEY for Jev). Public GitHub cmpnd-ai/dspy-side-questions had 94 stars and 5 forks when checked 2026-12-27 UTC (created 2026-11-23, pushed 2026-12-26 for release 0.2.1). pypistats.org reported 406 downloads in the last week, 1,391 in the last month, and 120 in the last day when checked 2026-12-27 UTC. This directory is not affiliated with Cmpnd, Drew Breunig, DSPy, or TypeSafe.",
+    creator: {
+      name: "Drew Breunig",
+      handle: "cmpnd-ai",
+      xUrl: "https://x.com/dbreunig",
+      githubUrl: "https://github.com/cmpnd-ai",
+      companyUrl: "https://www.cmpnd.ai/",
+    },
+    jevUsage: {
+      flowRole:
+        "Optimizer around dspy.Predict: Jev answers the student question plus accepted side yes/no questions in one System One request, then a fitted regression combines probabilities",
+      primitives: ["Noul", "Choice", "Score"],
+      stateIn:
+        "DSPy signature inputs (for example review text or email body) shared as one state; README notes a call with 11 questions costs about twice as much as a call with one",
+      decisionOut:
+        "Per-field Noul, Choice, or Score outputs from the student signature, optionally combined via SideQuestionsPredict regression weights on side answers",
+      flowSteps: [
+        "pip install dspy-side-questions and set TYPESAFE_API_KEY plus reflection LM keys per README Install",
+        "student = dspy.Predict(signature); student.set_lm(dspy.LM(\"typesafe:jev-latest\")) per README Usage",
+        "optimizer = SideQuestions(metric, reflection_lm=dspy.LM(\"openai/gpt-6-luna\")); program = optimizer.compile(student, trainset=..., valset=...)",
+        "optimizer.report explains chosen student, reanchor_only, or side_questions per output on the held-out check fraction",
+        "program.save(path) writes JSON; with_side_questions(student) plus load restores SideQuestionsPredict per README Saving and loading",
+      ],
+      sourcedMetrics: [
+        {
+          claim:
+            "README benchmarks intro: up to 49 points accuracy gain at about twice the cost per call and 1.0 to 1.2 times the latency when side questions help.",
+          source: "github.com/cmpnd-ai/dspy-side-questions README",
+        },
+        {
+          claim:
+            "experiments/figures/results_table.html (protocol in README Results: one train/val/test split, default compile, openai/gpt-6.1-sol reflection LM): Ghostbuster 0.512 / 0.967 / 1.000 with 4 questions added, +48.8 pts, 1.29x cost, 0.96x time; deceptive hotel reviews 0.573 / 0.656 / 0.794 with 10 questions, +22.0 pts, 2.28x cost.",
+          source: "github.com/cmpnd-ai/dspy-side-questions experiments/figures/results_table.html",
+        },
+        {
+          claim:
+            "results_table.html rows with 0 questions added (ReAnchor only on optimized column): LegalBench diversity 5 and 6, Beemo expert-edited, SummEval; footer notes ReAnchor fits threshold or weights without added questions.",
+          source: "github.com/cmpnd-ai/dspy-side-questions experiments/figures/results_table.html",
+        },
+        {
+          claim:
+            "README hero alt text: Jev with SideQuestions answers in 0.07 s at $0.053 to $0.064 per 1,000 calls; GPT-6-Luna takes 1.5 to 2.1 s at $0.136 to $0.221.",
+          source: "github.com/cmpnd-ai/dspy-side-questions README",
+        },
+        {
+          claim:
+            "README several-outputs figure alt text: hotel reviews and polarity 0.754 to 0.912; full CVSS split shared 15 side questions within one point of eight separate compiles at 0.31 times their cost per CVE.",
+          source: "github.com/cmpnd-ai/dspy-side-questions README",
+        },
+        {
+          claim:
+            "Public GitHub cmpnd-ai/dspy-side-questions had 94 stars and 5 forks when checked 2026-12-27 UTC.",
+          source: "GitHub API, 2026-12-27",
+        },
+        {
+          claim:
+            "pypistats.org recent downloads API: 406 last week, 1,391 last month, 120 last day for package dspy-side-questions when checked 2026-12-27 UTC.",
+          source: "pypistats.org API, 2026-12-27",
+        },
+        {
+          claim:
+            "PyPI project dspy-side-questions version 0.2.1; pyproject.toml classifiers list MIT license.",
+          source: "pypi.org/project/dspy-side-questions, pyproject.toml",
+        },
+      ],
+    },
+    howJevIsUsed:
+      "Jev is the decision LM in the README examples: student.set_lm(dspy.LM(\"typesafe:jev-latest\")). SideQuestions does not replace Jev instructions; it adds parallel yes/no side questions answered in the same request and combines them with a small regression, while GEPA searches question lists. dbreunig-building-with-jev-skill (/tools/dbreunig-building-with-jev-skill) is Drew Breunig's agent skill that teaches Choice, Score, and Noul question design for jev-1.13; it does not ship an optimizer or pip package. sutro-sh-jev-align (/tools/sutro-sh-jev-align) is Sutro's CLI that GEPA-optimizes Jev AI Functions definitions on labeled rows; SideQuestions keeps your signature text and learns side questions instead. tianyucodings-jevharness (/tools/tianyucodings-jevharness) evolves harness code with GEPA on episodic rewards, a different mechanism. README states side questions help most when the decision model ranks inputs poorly; when ranking is good and only the cutoff is wrong, ReAnchor alone may suffice (see LegalBench diversity rows with 0 questions added in results_table.html). Benchmark numbers here are author-reported from the repository table and README under one split and default compile settings; rerun experiments/ scripts on your keys before production thresholds. Cite github.com/cmpnd-ai/dspy-side-questions README, CHANGELOG.md, and experiments/figures/results_table.html.",
+    keyFeatures: [
+      "SideQuestions DSPy optimizer with GEPA over side-question lists",
+      "Reflection LM proposes yes/no questions from training misses",
+      "Held-out check chooses student, reanchor_only, or side_questions per output",
+      "Supports multiple Noul, Choice, and Score outputs with per-output regressions",
+      "program.save and load JSON; optimizer.report summarizes weights and check scores",
+      "experiments/ reproduce README tables with download_data.py and per-benchmark scripts",
+    ],
+    stack: [
+      "Python 3.11 plus",
+      "DSPy 3.5 (dspy>=3.5.0,<3.6 per CHANGELOG 0.2.0)",
+      "GEPA (gepa>=0.1.4,<0.2)",
+      "scikit-learn combiner",
+      "TypeSafe Jev via typesafe:jev-latest",
+      "MIT license",
+    ],
+    links: {
+      repo: "https://github.com/cmpnd-ai/dspy-side-questions",
+      docs: "https://github.com/cmpnd-ai/dspy-side-questions#install",
+      post: "https://www.cmpnd.ai/blog/optimizing-decision-models-side-questions.html",
+      website: "https://dspy.ai",
+    },
+    pricingNote:
+      "MIT open source on GitHub and PyPI. You pay TypeSafe per decision LM call (plus extra questions in the same request per README cost notes) and your reflection LLM provider separately.",
+    firstSeen: "2026-12-27",
+    relatedSlugs: ["dbreunig-building-with-jev-skill", "sutro-sh-jev-align"],
+    relatedLearnSlugs: ["system-one", "jev-vs-llm-classification", "patterns"],
+    faq: [
+      {
+        question: "What is SideQuestions in one sentence?",
+        answer:
+          "Per the README, dspy-side-questions is a DSPy optimizer for programs that call system one decision models like Jev: it adds learned yes/no side questions and fits a regression that combines them with the original answer.",
+      },
+      {
+        question: "How do I point the student at Jev?",
+        answer:
+          "README Usage shows student.set_lm(dspy.LM(\"typesafe:jev-latest\")) with TYPESAFE_API_KEY (or another configured decision provider) in the environment.",
+      },
+      {
+        question: "What limits which programs I can optimize?",
+        answer:
+          "README Known Limitations: the student must be dspy.Predict or a module holding exactly one Predict, and every output field must be Noul, Choice, or Score.",
+      },
+      {
+        question: "Why do some benchmarks add zero side questions?",
+        answer:
+          "experiments/figures/results_table.html marks LegalBench diversity 5 and 6, Beemo expert-edited, and SummEval with 0 questions added; README Results says when ranking is good and only the cutoff is wrong, reanchoring alone can fix the cutoff without extra questions.",
+      },
+      {
+        question: "What changed in PyPI 0.2.1?",
+        answer:
+          "CHANGELOG 0.2.1 fixes SideQuestionsPredict compatibility with DSPy 3.5.1; 0.2.0 made SideQuestionsPredict a Predict subclass and tightened dspy and gepa version pins.",
+      },
+      {
+        question: "How is this different from building-with-jev-skill and jev-align?",
+        answer:
+          "building-with-jev-skill teaches question design in SKILL.md without running an optimizer. jev-align GEPA-optimizes AI Function instructions on tabular labels. SideQuestions keeps your DSPy signature and searches side yes/no questions answered alongside the core question in one Jev call.",
+      },
+      {
+        question: "Is this listing affiliated with Cmpnd or TypeSafe?",
+        answer:
+          "No. jev.aitools.fyi is an independent catalog. SideQuestions is third-party open source from cmpnd-ai; TypeSafe hosts Jev when you supply an API key.",
+      },
+    ],
+    metaTitle: "SideQuestions: DSPy optimizer for Jev programs",
+    metaDescription:
+      "MIT dspy-side-questions PyPI 0.2.1: DSPy optimizer adds yes/no side questions to Jev programs. README tables to +48.8 pts; 94 stars 2026-12-27. Not affiliated.",
+  },
 };
