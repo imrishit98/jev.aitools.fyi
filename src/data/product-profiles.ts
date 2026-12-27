@@ -17814,13 +17814,13 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
         },
         {
           claim:
-            "PyPI project dspy-side-questions version 0.2.1; pyproject.toml classifiers list MIT license.",
-          source: "pypi.org/project/dspy-side-questions, pyproject.toml",
+            "PyPI project dspy-side-questions version 0.2.1; pyproject.toml license field MIT; PyPI license_expression MIT.",
+          source: "pypi.org/project/dspy-side-questions/json, pyproject.toml",
         },
       ],
     },
     howJevIsUsed:
-      "Jev is the decision LM in the README examples: student.set_lm(dspy.LM(\"typesafe:jev-latest\")). SideQuestions does not replace Jev instructions; it adds parallel yes/no side questions answered in the same request and combines them with a small regression, while GEPA searches question lists. dbreunig-building-with-jev-skill (/tools/dbreunig-building-with-jev-skill) is Drew Breunig's agent skill that teaches Choice, Score, and Noul question design for jev-1.13; it does not ship an optimizer or pip package. sutro-sh-jev-align (/tools/sutro-sh-jev-align) is Sutro's CLI that GEPA-optimizes Jev AI Functions definitions on labeled rows; SideQuestions keeps your signature text and learns side questions instead. tianyucodings-jevharness (/tools/tianyucodings-jevharness) evolves harness code with GEPA on episodic rewards, a different mechanism. README states side questions help most when the decision model ranks inputs poorly; when ranking is good and only the cutoff is wrong, ReAnchor alone may suffice (see LegalBench diversity rows with 0 questions added in results_table.html). Benchmark numbers here are author-reported from the repository table and README under one split and default compile settings; rerun experiments/ scripts on your keys before production thresholds. Cite github.com/cmpnd-ai/dspy-side-questions README, CHANGELOG.md, and experiments/figures/results_table.html.",
+      "Jev is the decision LM in the README examples: student.set_lm(dspy.LM(\"typesafe:jev-latest\")). SideQuestions does not replace Jev instructions; it adds parallel yes/no side questions answered in the same request and combines them with a small regression, while GEPA searches question lists. Building with Jev skill is Drew Breunig's agent skill that teaches Choice, Score, and Noul question design for jev-1.13; it does not ship an optimizer or pip package. jev-align is Sutro's CLI that GEPA-optimizes Jev AI Functions definitions on labeled rows; SideQuestions keeps your signature text and learns side questions instead. JevHarness evolves harness code with GEPA on episodic rewards, a different mechanism. README states side questions help most when the decision model ranks inputs poorly; when ranking is good and only the cutoff is wrong, ReAnchor alone may suffice (see LegalBench diversity rows with 0 questions added in results_table.html). Benchmark numbers here are author-reported from the repository table and README under one split and default compile settings; rerun experiments/ scripts on your keys before production thresholds. Cite github.com/cmpnd-ai/dspy-side-questions README, CHANGELOG.md, and experiments/figures/results_table.html.",
     keyFeatures: [
       "SideQuestions DSPy optimizer with GEPA over side-question lists",
       "Reflection LM proposes yes/no questions from training misses",
@@ -17841,7 +17841,6 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
       repo: "https://github.com/cmpnd-ai/dspy-side-questions",
       docs: "https://github.com/cmpnd-ai/dspy-side-questions#install",
       post: "https://www.cmpnd.ai/blog/optimizing-decision-models-side-questions.html",
-      website: "https://dspy.ai",
     },
     pricingNote:
       "MIT open source on GitHub and PyPI. You pay TypeSafe per decision LM call (plus extra questions in the same request per README cost notes) and your reflection LLM provider separately.",

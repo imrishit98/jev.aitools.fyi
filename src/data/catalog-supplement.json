@@ -3224,7 +3224,7 @@
     "slug": "cmpnd-ai-dspy-side-questions",
     "title": "SideQuestions: DSPy optimizer for Jev programs",
     "oneLiner": "MIT dspy-side-questions (PyPI 0.2.1): DSPy 3.5 optimizer that adds yes/no side questions to System One programs such as Jev and fits a regression combiner.",
-    "description": "SideQuestions (github.com/cmpnd-ai/dspy-side-questions) compiles extra yes/no questions for dspy.Predict programs on decision models. Distinct from dbreunig-building-with-jev-skill (question-design skill) and sutro-sh-jev-align (GEPA on AI Functions instructions).",
+    "description": "SideQuestions (github.com/cmpnd-ai/dspy-side-questions) compiles extra yes/no questions for dspy.Predict programs on decision models. Distinct from Building with Jev skill (question-design skill) and jev-align (GEPA on AI Functions instructions).",
     "category": "agent-tooling",
     "tags": ["agent-tooling", "dspy", "optimizer", "python", "gepa", "eval"],
     "language": "Python",
