@@ -548,8 +548,8 @@
     "lastmod": "2026-09-17"
   },
   "/categories/agent-tooling": {
-    "hash": "638c137bf0c2a2f9dc9909fba5f219384d6642a63f8388a474b0f4e30ffc0138",
-    "lastmod": "2026-11-21"
+    "hash": "ab1b8faef99708d6dd321ac3607a7d38c8ef09774269a0d0cb6813d1a1f25283",
+    "lastmod": "2026-12-27"
   },
   "/categories/applications": {
     "hash": "c349956600a6dad161c7c2735983a892432ac438d863c6b577428a94a1c07487",
@@ -600,8 +600,8 @@
     "lastmod": "2026-11-03"
   },
   "/explore": {
-    "hash": "24e9df8043a00183c93fb3e6485956047e4e861ff8c6c55a1081d4ad8adf0521",
-    "lastmod": "2026-12-24"
+    "hash": "4d54749f81bd3247dac16627e7dc2750fbc07cb5c7c792d62d299c8372f540d7",
+    "lastmod": "2026-12-27"
   },
   "/for-agents": {
     "hash": "0c64922b780a4166e91fee1b32b7cf4294ddb657cc73245846f8f95d9287da28",
@@ -1062,6 +1062,10 @@
   "/tools/cloudflare-workers-ai-typesafe-jev": {
     "hash": "9b976b06fc5dd284c160f379122080627cbebd8f0cdedc8feb7769e47c7cbee8",
     "lastmod": "2026-09-23"
+  },
+  "/tools/cmpnd-ai-dspy-side-questions": {
+    "hash": "5d795a0906b9f4616c360b3b5c8ea78f3d9ac6bf56d2018b7e52124a1d62ee96",
+    "lastmod": "2026-12-27"
   },
   "/tools/codegirl-007-jevlint": {
     "hash": "dacf0038d4713ad740020afee612640ddb7b9234c1f539dca885368ad9ca06f5",
