@@ -90,7 +90,7 @@ export const agentGuidesHub = {
     },
     {
       name: "jev-codex-router",
-      note: "Per-turn Codex model routing via Jev and Codex Router extensions.",
+      note: "Per-turn Codex model routing with Jev. Archived by its owner on 24 September 2026.",
       slug: "0xnatoshi-jev-codex-router",
     },
   ],
@@ -100,20 +100,20 @@ const agentGuidesBatch1: Record<AgentGuideBatch1Slug, AgentGuide> = {
   hermes: {
     slug: "hermes",
     title: "Jev with Hermes Agent",
-    tagline: "Smart approvals, skill routing, and MCP without asking Hermes to fake a classifier.",
+    tagline: "Two plugins from the Hermes catalog: Jev as approval reviewer, or Jev as tools.",
     seoTitle: "Hermes Agent + Jev: quick setup and approvals",
     seoDescription:
-      "Hermes Jev means Jev reviews flagged Hermes shell commands as APPROVE, DENY, or ESCALATE, so Hermes can quit faking a classifier.",
+      "Add Jev to Hermes Agent: jev-approvals reviews flagged shell commands, jev-typesafe adds Jev tools. Install commands, keys, and limits.",
     whyJev:
-      "Hermes Jev means the hermes-jev-approvals plugin: Jev is the approval reviewer for flagged Hermes shell commands and returns APPROVE, DENY, or ESCALATE.\n\nThat pairing is how Hermes can quit faking a classifier.\n\nHermes smart mode already sends those commands to an auxiliary reviewer that must answer in that shape.\n\nA chat model burns tokens on reasoning you discard. Jev returns the shape natively, often alongside policy and safety nouls in one parallel call.\n\nkeeltrace/hermes-jev is a separate async supervision project, not this approval path.",
+      "There are two main ways to add Jev to Hermes Agent, and both install by name from the Hermes plugin catalog.\n\njev-approvals makes Jev the reviewer for shell commands that Hermes flags. It answers APPROVE, DENY, or ESCALATE, so Hermes can quit faking a classifier with a chat model.\n\njev-typesafe gives Hermes four Jev tools it can call for yes or no checks, routing, and scoring.\n\nBoth are community plugins. Versions and commands come from the catalog and each README, read on 26 December 2026. We did not run them ourselves.",
     sections: [
       {
         h: "Jev in Hermes: quick setup",
         body:
-          "Jev in Hermes is the anpicasso/hermes-jev-approvals plugin. It replaces only the auxiliary approval reviewer when approvals.mode is smart. It cannot chat, it refuses every other task, and it registers no hooks.\n\n1. Install the plugin: hermes plugins install anpicasso/hermes-jev-approvals/plugin\n\n2. Add the TypeSafe credential: hermes auth add typesafe-jev\n\n3. Turn on smart approvals: hermes config set approvals.mode smart\n\n4. Point the reviewer at Jev: hermes config set auxiliary.approval.provider typesafe-jev\n\n5. Set the model: hermes config set auxiliary.approval.model jev-latest\n\n6. Restart the gateway: systemctl --user restart hermes-gateway\n\nPlugins are profile-scoped. Repeat the install for each HERMES_HOME. These six commands are the install block in the plugin README.",
+          "Use jev-approvals if you want Jev to review the shell commands that Hermes flags. It replaces only the reviewer that Hermes uses when approvals.mode is smart.\n\nThe catalog lists version 0.6.0, which needs Hermes 0.23.1 or newer. Run these commands in order. The second one adds your TypeSafe key.\n\nPlugins belong to one Hermes profile, so repeat the install for each HERMES_HOME.\n\nOlder guides, including earlier versions of this page, install it from a GitHub path. The README now uses the catalog name.",
         code: {
           lang: "bash",
-          content: `hermes plugins install anpicasso/hermes-jev-approvals/plugin
+          content: `hermes plugins install jev-approvals
 hermes auth add typesafe-jev
 hermes config set approvals.mode smart
 hermes config set auxiliary.approval.provider typesafe-jev
@@ -122,33 +122,18 @@ systemctl --user restart hermes-gateway`,
         },
       },
       {
-        h: "What Hermes is",
+        h: "Jev as Hermes tools: jev-typesafe",
         body:
-          "Hermes Agent is Nous Research's self-improving agent: terminal UI, gateway to Telegram/Discord/Slack, subagents, cron, and a plugin ecosystem. It is model-agnostic (Nous Portal, OpenRouter, local endpoints). The Hermes Agent docs are linked under Primary sources.",
-      },
-      {
-        h: "Why pair Hermes with Jev",
-        body:
-          "Hermes separates primary reasoning from auxiliary tasks such as smart command approval. Those aux tasks are discrete decisions with fixed option sets, ideal for System One. Community plugins register Jev as the approval provider or inject skill hints before the main model call, without forking Hermes core.",
-      },
-      {
-        h: "Smart command approvals (hermes-jev-approvals)",
-        body:
-          "The anpicasso/hermes-jev-approvals plugin replaces only the auxiliary approval reviewer when approvals.mode is smart.\n\nIt refuses chat tasks, registers no hooks, and asks six parallel typed questions per flagged command: verdict Choice, policy Noul, blast radius Score, and safety nouls.\n\nDeterministic code maps answers to APPROVE, DENY, or ESCALATE.",
+          "Use jev-typesafe if you want Hermes to ask Jev questions during a task. The catalog lists version 0.1.0, which needs Hermes 0.19 or newer. The installer asks for your TYPESAFE_API_KEY.\n\nIt adds four tools. jev_check answers yes or no questions. jev_route picks one option from a list. jev_score rates something against levels you define. jev_evaluate sends several questions in one call.\n\nEvery call sends the question, the state, and your key to api.typesafe.ai. Hermes decides when to call the tools, so they do not guard shell commands on their own. Use jev-approvals for that.",
         code: {
           lang: "bash",
-          content: `hermes plugins install anpicasso/hermes-jev-approvals/plugin
-hermes auth add typesafe-jev
-hermes config set approvals.mode smart
-hermes config set auxiliary.approval.provider typesafe-jev
-hermes config set auxiliary.approval.model jev-latest
-systemctl --user restart hermes-gateway`,
+          content: `hermes plugins install jev-typesafe`,
         },
       },
       {
-        h: "Operator policy text",
+        h: "Tell the reviewer what is routine",
         body:
-          "Set approvals.smart_policy with trusted clauses about routine git, cache cleanup, and what still needs human review. The plugin treats that text as a trusted channel; Jev scores policy_allows as a Noul against it.",
+          "Set approvals.smart_policy in plain words: what is routine for you, and what always needs a person. Jev judges each flagged command against that text. Without it, Jev may deny routine developer commands.\n\nThe plugin asks Jev six typed questions about a command, including the verdict, whether your policy allows it, and how much it could damage. Fixed rules in code turn the answers into the final decision.",
         code: {
           lang: "yaml",
           content: `approvals:
@@ -159,82 +144,59 @@ systemctl --user restart hermes-gateway`,
         },
       },
       {
-        h: "Skill routing before the model call",
+        h: "Keys and providers",
         body:
-          "DECRUX9812/typesafe-skill-router is a Hermes plugin that asks Jev which single skill (if any) matches the user message, then appends a short skill_relevance block to the user message. It is opt-in, stdlib-only, and fail-open on errors. Enable with hermes typesafe-skill-router on after install.",
-      },
-      {
-        h: "MCP on Hermes",
-        body:
-          "Hermes documents MCP integration for extending tool access (see the user guide feature page linked from the main README). You can attach community Jev MCP servers (for example blakestone-x/jev-mcp or itsmostafa/typesafe-mcp) the same way you attach other MCP servers, so Hermes tools can call typed classify/score/check endpoints alongside native skills.",
-      },
-      {
-        h: "Environment keys",
-        body:
-          "Create a TypeSafe API key in the console linked under Primary sources.\n\nYou can also route through Vercel AI Gateway or OpenRouter where the integration documents it.\n\nExport TYPESAFE_API_KEY for Hermes gateway and plugin processes.\n\nSome MCP clients accept AI_GATEWAY_API_KEY for gateway-hosted Jev. Follow that integration README.\n\nNever commit keys into repos or paste them into chat logs.",
+          "Direct TypeSafe access is the setup above. Create the key in the TypeSafe console.\n\nTo pay through OpenRouter, run hermes auth add openrouter and use the config below. Do not add api_key or key_env under auxiliary.approval. Hermes would then skip the plugin.\n\nOn 26 December 2026 the README also described a free route through OpenCode Zen that needs no key. It calls the offer limited-time, so check the README before you rely on it.",
         code: {
-          lang: "bash",
-          content: `export TYPESAFE_API_KEY="tsk_..."
-# Optional pin:
-export TYPESAFE_MODEL="jev-latest"`,
+          lang: "yaml",
+          content: `auxiliary:
+  approval:
+    provider: typesafe-jev
+    model: ~typesafe/jev-latest
+    base_url: https://openrouter.ai/api/alpha`,
         },
-      },
-      {
-        h: "Open models beside hosted Jev",
-        body:
-          "Smart approvals use hosted Jev today. When you evaluate self-hosted System One compatible servers for other gates, our dated comparison pages track migration notes and public benchmarks. Start from the ranked hub when you want the full list.",
-        links: [
-          { href: "/alternatives", label: "Jev alternatives compared" },
-          { href: "/alternatives/liquid-d1", label: "Liquid d1 vs Jev" },
-          { href: "/alternatives/kev", label: "Kev vs Jev" },
-        ],
       },
       {
         h: "Pitfalls",
         body:
-          "Without smart_policy, benchmarks on the approvals plugin showed routine kills and git pushes escalated or denied.\n\nFor OpenRouter, use the plugin README pattern: model ~typesafe/jev-latest with base_url.\n\nDo not put api_key under auxiliary.approval or Hermes bypasses the plugin.\n\nPlugins are profile-scoped. Repeat the install for each HERMES_HOME.\n\nMalformed Jev answers escalate to the user by design.",
+          "jev-approvals is a reviewer, not a sandbox. An approved command still runs with your permissions.\n\nEach flagged command and your policy text go to the provider you chose. The plugin redacts the command first, but the catalog calls that best effort.\n\nErrors and unclear answers go to you. A command that was cut short because of its length is never approved automatically.\n\nA local server on plain HTTP does not work with this plugin. It accepts only HTTPS on port 443.",
+      },
+      {
+        h: "Other Hermes and Jev projects",
+        body:
+          "hermes-jev by keeltrace is also in the catalog. It watches decisions during a run in the background and is not an approval reviewer. The catalog lists version 0.2.1.2 for Hermes 0.21 or newer.\n\ntypesafe-skill-router asks Jev which one skill fits a message and adds a short hint before the model call.\n\nhermes-jev-skills is a set of skills for routing, memory, and compaction.\n\nHermes also supports MCP, so a Jev MCP server such as jev-mcp or typesafe-mcp is another way in.",
+        links: [
+          { href: "/tools/keeltrace-hermes-jev", label: "hermes-jev" },
+          { href: "/tools/kerpopule-hermes-jev-skills", label: "hermes-jev-skills" },
+          { href: "/tools/anpicasso-hermes-jev-approvals", label: "hermes-jev-approvals" },
+        ],
       },
     ],
     faq: [
       {
-        question: "What is a Jev Hermes agent?",
-        answer:
-          "A Jev Hermes agent is Hermes Agent with Jev as the smart approval reviewer through hermes-jev-approvals. Hermes still runs the session. Jev only returns APPROVE, DENY, or ESCALATE for flagged shell commands.",
-      },
-      {
-        question: "What does Hermes agent Jev mean?",
-        answer:
-          "Hermes agent Jev is the same pairing: Hermes Agent plus the Jev approval plugin. It is not keeltrace/hermes-jev, which adds async supervision. Install anpicasso/hermes-jev-approvals, set approvals.mode to smart, and point auxiliary.approval at typesafe-jev.",
-      },
-      {
         question: "How do I use Jev with Hermes?",
         answer:
-          "Install hermes-jev-approvals, run hermes auth add typesafe-jev, set approvals.mode to smart, set auxiliary.approval.provider to typesafe-jev and auxiliary.approval.model to jev-latest, then restart the Hermes gateway.",
+          "For command approvals, run hermes plugins install jev-approvals, add a key with hermes auth add typesafe-jev, set approvals.mode to smart, point auxiliary.approval at typesafe-jev with the model jev-latest, and restart the gateway. For Jev tools, run hermes plugins install jev-typesafe.",
       },
       {
-        question: "What is Hermes Jev in search results?",
+        question: "What is a Jev Hermes agent?",
         answer:
-          "It usually means hermes-jev-approvals: Jev as the smart approval auxiliary. A separate community project, keeltrace/hermes-jev, adds async supervision and context routing; read its README before conflating the two.",
+          "It is Hermes Agent with a Jev plugin. Hermes and its main model still do the work and the writing. Jev only answers small typed questions, such as whether a shell command should be approved.",
+      },
+      {
+        question: "Does Hermes have built-in Jev support?",
+        answer:
+          "We found no built-in Jev provider on 26 December 2026. The request for one, issue 113837 in the Hermes repository, was still open. The catalog plugins are the way to add it.",
       },
       {
         question: "Can the Jev approval plugin chat?",
         answer:
-          "No. The anpicasso provider serves auxiliary.approval only and refuses other auxiliary tasks.",
-      },
-      {
-        question: "Does skill routing load every skill into context?",
-        answer:
-          "No. typesafe-skill-router injects at most one skill hint line when Jev finds a fit; otherwise it injects nothing.",
+          "No. It serves auxiliary.approval only and refuses other tasks.",
       },
       {
         question: "OpenRouter vs direct TypeSafe for approvals?",
         answer:
-          "The approvals README documents both. Direct TypeSafe uses provider typesafe-jev and model jev-latest. OpenRouter uses model ~typesafe/jev-latest with OpenRouter alpha base_url and hermes auth add openrouter.",
-      },
-      {
-        question: "Where are measured latency numbers?",
-        answer:
-          "The directory listing for anpicasso-hermes-jev-approvals summarizes PoC benchmarks (latency and prompt counts vs auxiliary chat). Always read the linked GitHub README for methodology.",
+          "The README documents both. Direct TypeSafe uses the provider typesafe-jev and the model jev-latest. OpenRouter uses the same provider with the model ~typesafe/jev-latest, the OpenRouter alpha base_url, and hermes auth add openrouter.",
       },
     ],
     relatedCatalogSlugs: [
@@ -246,10 +208,14 @@ export TYPESAFE_MODEL="jev-latest"`,
     ],
     relatedAgentSlugs: ["openclaw", "cursor-mcp-and-skills", "github-copilot-agent"],
     sources: [
-      { label: "Hermes Agent docs", url: "https://hermes-agent.nousresearch.com/docs/" },
+      { label: "jev-approvals in the Hermes plugin catalog", url: "https://github.com/NousResearch/hermes-agent/blob/main/plugin-catalog/jev-approvals.yaml" },
+      { label: "jev-typesafe in the Hermes plugin catalog", url: "https://github.com/NousResearch/hermes-agent/blob/main/plugin-catalog/jev-typesafe.yaml" },
       { label: "hermes-jev-approvals README", url: "https://github.com/anpicasso/hermes-jev-approvals" },
+      { label: "hermes-jev-plugin README (jev-typesafe)", url: "https://github.com/ajensenwaud/hermes-jev-plugin" },
+      { label: "Hermes-Jev catalog entry", url: "https://github.com/NousResearch/hermes-agent/pull/114575" },
+      { label: "Hermes issue 113837: Jev in Hermes", url: "https://github.com/NousResearch/hermes-agent/issues/113837" },
       { label: "typesafe-skill-router README", url: "https://github.com/DECRUX9812/typesafe-skill-router" },
-      { label: "Hermes MCP feature doc", url: "https://hermes-agent.nousresearch.com/docs/user-guide/features/mcp" },
+      { label: "Hermes Agent docs", url: "https://hermes-agent.nousresearch.com/docs/" },
       { label: "TypeSafe console", url: "https://console.typesafe.ai/" },
     ],
   },
@@ -465,25 +431,36 @@ TYPESAFE_API_KEY=your-key evaluate setup mcp`,
   "codex-and-opencode": {
     slug: "codex-and-opencode",
     title: "Codex and OpenCode + Jev",
-    tagline: "jev-judge on the CLI, evaluate setup, and routers that treat Jev as traffic control.",
-    seoTitle: "Jev with Codex and OpenCode: MCP and routing",
+    tagline: "A judge tool, a local gateway, and OpenCode plugins. Pick by client and version.",
+    seoTitle: "Jev with Codex and OpenCode: plugins, MCP, routers",
     seoDescription:
-      "Use Jev with Codex and OpenCode to judge tool calls and pick a route. MCP setup, skills, and a router that fails open if Jev errors.",
+      "Jev for Codex and OpenCode: the jev-judge-mcp server, the jev-gateway proxy, and OpenCode plugins by version. jev-codex-router is archived.",
     whyJev:
-      "Codex and OpenCode spend quota on big models for small forks in the road. Jev classifies the next step, scores skill relevance, or judges evidence before you pay for another full reasoning pass.",
+      "Codex and OpenCode spend a large model on small decisions. Jev can take some of them: which tool comes next, whether evidence supports a claim, or which model a prompt needs.\n\nThe tools below are community projects. The right one depends on your client and, for OpenCode, on whether you run version 1 or 2.\n\nVersions and commands come from each README and npm, read on 26 December 2026. We did not run them ourselves.",
     sections: [
       {
-        h: "What Codex and OpenCode are",
+        h: "Which one to install",
         body:
-          "OpenAI Codex is a coding agent with CLI and desktop clients that support MCP servers via config (for example ~/.codex/config.toml). OpenCode is an open agent stack with mcp add helpers and opencode.jsonc configuration. Both can load stdio MCP servers and agent skills from SKILL.md directories.",
+          "Codex or OpenCode, and you want a tool the agent can ask: jev-judge-mcp.\n\nCodex or OpenCode 1, and you want Jev to pick the next tool on every turn: jev-gateway.\n\nOpenCode 2, and you want Jev in permission checks: opencode-openjev.\n\nOpenCode 2, and you want a cheaper model for easy prompts: opencode-jev-router-plugin.\n\nCodex, and you were looking for jev-codex-router: it is archived. See below.",
+      },
+      {
+        h: "jev-codex-router (archived)",
+        body:
+          "0xNatoshi/jev-codex-router picked a Codex model and reasoning effort for each turn with Jev. Its owner archived the repository on 24 September 2026, so it is read-only and gets no fixes.\n\nIt was built for the Codex desktop app on macOS.\n\njev-gateway is the closest project we list for Codex, but it is not a replacement. It picks the next tool, not the model or the effort.",
+        links: [
+          { href: "/tools/0xnatoshi-jev-codex-router", label: "jev-codex-router" },
+          { href: "/tools/vinilana-jev-gateway", label: "jev-gateway" },
+        ],
       },
       {
         h: "jev-judge-mcp install",
         body:
-          "gecm0/jev-judge-mcp documents first-class Codex and OpenCode lines. Register stdio npx -y jev-judge-mcp, install the jev skill, and add typesafe-ai as a companion skill.",
+          "jev-judge-mcp is an MCP server with one tool, judge. You give it evidence and typed questions, and Jev returns probabilities. It does not write code or text.\n\nExport TYPESAFE_API_KEY in the shell that starts Codex or OpenCode, run the line for your client, then restart it. The jev skill teaches the agent when to call judge. The typesafe-ai skill is TypeSafe's own.\n\nThe server does not load .env files. In OpenCode config you can reference the key as {env:TYPESAFE_API_KEY}. Codex takes literal text in its env table, so keep the key in the shell instead.\n\nThe version on npm was 0.5.2, from 20 September 2026.",
         code: {
           lang: "bash",
-          content: `codex mcp add jev -- npx -y jev-judge-mcp
+          content: `export TYPESAFE_API_KEY="tsk_..."
+
+codex mcp add jev -- npx -y jev-judge-mcp
 opencode mcp add jev -- npx -y jev-judge-mcp
 
 npx skills add gecm0/jev-judge-mcp --skill jev
@@ -491,62 +468,58 @@ npx skills add typesafe-ai/skills --skill typesafe-ai`,
         },
       },
       {
-        h: "Example Codex MCP table",
+        h: "jev-gateway for Codex and OpenCode 1",
         body:
-          "If you configure by hand, Codex uses a [mcp_servers.jev] table. Prefer environment export for secrets instead of literals when your client version allows it.",
+          "jev-gateway runs a proxy on your own machine. On each turn that has tools, it asks Jev which one fits, then passes the request to your usual model.\n\nStart it with jev-codex in place of codex, or jev-opencode in place of opencode. It leaves your Codex and OpenCode config folders alone, so the plain commands work as before.\n\nIt needs Node.js 22.15 or newer and a Jev key from TypeSafe, OpenRouter, Vercel AI Gateway, or OpenCode Zen. If Jev is down or slow, the request goes to your model without it.\n\nThe README says OpenCode 2 is out of scope. The version on npm was 0.6.0, from 23 November 2026.",
         code: {
-          lang: "toml",
-          content: `[mcp_servers.jev]
-command = "npx"
-args = ["-y", "jev-judge-mcp"]
-# Codex may require env literals in some versions; exporting TYPESAFE_API_KEY in the parent shell is safer.`,
+          lang: "bash",
+          content: `npm install -g jev-gateway
+jev-codex      # in place of codex
+jev-opencode   # in place of opencode`,
         },
       },
       {
-        h: "typesafe-mcp evaluate",
+        h: "Jev plugins for OpenCode 2",
         body:
-          "The Go evaluate CLI can register the same MCP server with Codex in one step: TYPESAFE_API_KEY=... evaluate setup mcp. OpenRouter keys work when documented in the README.",
+          "opencode-openjev uses Jev for permission checks and, if you turn it on, for model routing. By default it runs through your connected OpenCode account and needs no TypeSafe key. If a check fails, your normal permission setting applies. Add it to opencode.json as below. On OpenCode 1, pin opencode-openjev@0.1.2.\n\nopencode-jev-router-plugin sends each prompt to Jev through OpenRouter and switches the session to a cheap or a strong model. You choose both models in its options. To install it, add opencode-jev-router-plugin@0.1.0 to the same plugins list.\n\nnitoba/opencode-jev-router shortens the list of tools the model sees. Its README calls it alpha. Install it with opencode plugin add github:nitoba/opencode-jev-router. The npm package called opencode-jev-router is a different project.",
+        code: {
+          lang: "json",
+          content: `{
+  "$schema": "https://opencode.ai/config.json",
+  "plugins": ["opencode-openjev"]
+}`,
+        },
       },
-      {
-        h: "jev-codex-router",
-        body:
-          "0xNatoshi/jev-codex-router is a Codex Router extension that classifies each turn with Jev and selects model plus reasoning effort, fail-open on errors. It is separate from jev-judge-mcp but shows the same pattern: Jev on the routing edge, native Codex execution behind it.",
-      },
-      {
-        h: "Using judge well",
-        body:
-          "The bundled jev skill teaches the one-second test: ask factors Jev can answer at a glance, fan out parallel questions, and compose the final decision in code. judge rejects obvious generative requests; supply evidence, not homework for Jev to write.",
-      },
-      envSection("Codex and OpenCode launch environment"),
       {
         h: "Pitfalls",
         body:
-          "Restart the client after MCP changes so judge appears in the tool list. TYPESAFE_MODEL pins a version; jev-latest follows TypeSafe's moving alias. Without a key, jev-judge-mcp lists the tool but fails fast with a clear error. Do not confuse OpenCode demo projects in the showcase with official OpenCode MCP docs; verify commands on github.com/gecm0/jev-judge-mcp.",
+          "Check your OpenCode version first. The router plugins above need version 2, and jev-gateway supports only version 1.\n\nRestart the client after you add an MCP server, or judge will not appear in the tool list.\n\nThese tools send parts of your prompts, tool lists, or evidence to whichever provider serves Jev. Read the README before you use one on private code.\n\njev-latest moves to new versions over time. Set TYPESAFE_MODEL for jev-judge-mcp if you need the same version every time.",
       },
     ],
     faq: [
       {
-        question: "Claude Code plugin vs Codex mcp add?",
+        question: "Is jev-codex-router still maintained?",
         answer:
-          "Claude uses marketplace plugins; Codex uses codex mcp add or TOML. The same jev-judge-mcp package backs both via stdio.",
+          "No. The repository was archived on 24 September 2026 and is read-only. The code is still public, but it gets no fixes.",
       },
       {
-        question: "OpenCode v2 config shape?",
+        question: "How do I use Jev with OpenCode?",
         answer:
-          "jev-judge-mcp README references opencode.jsonc with mcp.servers.jev and type local. Use opencode mcp add when available so the CLI writes the correct shape for your version.",
+          "For a judge tool, run opencode mcp add jev -- npx -y jev-judge-mcp. For Jev inside OpenCode's own decisions, use opencode-openjev on version 2. On version 1 you can start OpenCode through jev-gateway with jev-opencode.",
+      },
+      {
+        question: "Is there a Jev plugin for Codex?",
+        answer:
+          "TypeSafe publishes an official skill, typesafe-ai/skills, which teaches an agent about Jev. To call Jev from Codex, add the jev-judge-mcp server with codex mcp add, or start Codex through jev-gateway with jev-codex.",
       },
       {
         question: "Can Jev write code for me in Codex?",
         answer:
-          "No. judge is for typed judgments over supplied evidence. Let Codex's primary model generate code.",
-      },
-      {
-        question: "What is jev/auto in jev-codex-router?",
-        answer:
-          "The router exposes a curated model entry that forwards through a local Jev classification server before selecting native Codex models. See the router README for ports and kill switch behavior.",
+          "No. Jev answers typed questions. The main model in Codex still writes the code.",
       },
     ],
     relatedCatalogSlugs: [
+      "vinilana-jev-gateway",
       "0xnatoshi-jev-codex-router",
       "itsmostafa-typesafe-mcp",
       "brainwires-jevwire",
@@ -554,9 +527,12 @@ args = ["-y", "jev-judge-mcp"]
     relatedAgentSlugs: ["claude-code-desktop-cowork", "cursor-mcp-and-skills"],
     sources: [
       { label: "jev-judge-mcp README", url: "https://github.com/gecm0/jev-judge-mcp" },
-      { label: "typesafe-mcp README", url: "https://github.com/itsmostafa/typesafe-mcp" },
-      { label: "jev-codex-router README", url: "https://github.com/0xNatoshi/jev-codex-router" },
       { label: "typesafe-ai/skills", url: "https://github.com/typesafe-ai/skills" },
+      { label: "jev-gateway README", url: "https://github.com/vinilana/jev-gateway" },
+      { label: "jev-codex-router (archived)", url: "https://github.com/0xNatoshi/jev-codex-router" },
+      { label: "opencode-openjev README", url: "https://github.com/darwintechlab/openjev" },
+      { label: "opencode-jev-router-plugin README", url: "https://github.com/emmdim/opencode-jev-router-plugin" },
+      { label: "nitoba/opencode-jev-router README", url: "https://github.com/nitoba/opencode-jev-router" },
     ],
   },
 
