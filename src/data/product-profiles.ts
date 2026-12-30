@@ -17969,7 +17969,7 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
       demo: "https://practicaldata.dev",
     },
     pricingNote:
-      "MIT open source. Default free tier uses author's TypeSafe key through a Cloudflare Worker with per-install daily limits per README. BYOK TypeSafe, Clef, or OpenRouter removes author limits; README cites about $0.042 per million Jev input tokens.",
+      "MIT open source. Default free tier uses author's TypeSafe key through api.practicaldata.dev with per-install daily limits per README; that worker also sees a random install id and your IP address. BYOK TypeSafe, Clef, or OpenRouter removes author limits; README cites about $0.042 per million Jev input tokens.",
     firstSeen: "2026-12-30",
     relatedSlugs: [
       "trungdq88-youtube-sponsor-detection",
@@ -17991,7 +17991,7 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
       {
         question: "What table data leaves the browser?",
         answer:
-          "README lists page title, caption or heading, headers, up to five samples per column, distinct labels, and first two plus last two rows. It does not send URL, cookies, forms, or non-table text.",
+          "README lists page title, caption or heading, headers, up to five samples per column, distinct labels, and first two plus last two rows for tables you scroll near. It does not send URL, cookies, forms, or non-table text. With the default free provider, the author's Cloudflare Worker also receives a random install id and your IP address, caches answers for 30 days, and forwards questions to TypeSafe Jev. With your own TypeSafe, Clef, or OpenRouter key, requests go to that provider and the README says the author receives nothing.",
       },
       {
         question: "Will it color canvas charts or spreadsheet grids?",
