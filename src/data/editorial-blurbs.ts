@@ -371,6 +371,8 @@ export const editorialBlurbsBySlug: Record<string, string> = {
     "jevdrive had 39 GitHub stars when checked 2026-12-24 UTC. Samarth Saxena's MIT macOS alpha hands a plain GUI goal to a loop where TypeSafe Jev picks each click (~0.3 to 1 s per skills/jevdrive/SKILL.md) and Cua Driver acts in the background; api.npmjs.org counted 2,426 weekly npm downloads for 2026-12-17 to 2026-12-23. README timing tables are a one Mac spot check, not a benchmark.",
   "cmpnd-ai-dspy-side-questions":
     "SideQuestions had 94 GitHub stars when checked 2026-12-27 UTC. Drew Breunig's MIT PyPI package pip installs a DSPy optimizer that GEPA-evolves yes/no side questions for programs on typesafe:jev-latest; the README and results_table.html report up to +48.8 points on Ghostbuster at about twice the cost per call when questions are added. pypistats.org counted 406 downloads in the last week.",
+  "philrenaud-practical-data":
+    "Practical Data had 100 GitHub stars and 2 forks when checked 2026-12-30 UTC. Phil Renaud's MIT Chrome extension sends narrow Jev questions about each HTML table column while code parses cells and D3 paints scales; the README cites about a tenth of a cent per typical page at $0.042 per million input tokens with caching. Chrome Web Store showed 107 users on 2026-12-30 UTC.",
 };
 
 export function getHandwrittenEditorialBlurb(slug: string): string | undefined {

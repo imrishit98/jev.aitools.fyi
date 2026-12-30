@@ -319,6 +319,10 @@
     "hash": "dd37049658179fa818578f1702f2357d8ba0e11138be4924ce8d538942de5661",
     "lastmod": "2026-09-28"
   },
+  "/apps/philrenaud-practical-data": {
+    "hash": "838f91bfd37b49cb9e736299016753160125af21a13bcda3748c156dd0e07d0e",
+    "lastmod": "2026-12-30"
+  },
   "/apps/pixelml-com": {
     "hash": "ebd7cb152abe0106bd962fb2b5f13f62853a884a208b181e6a0775ac416e12fe",
     "lastmod": "2026-09-20"
@@ -552,8 +556,8 @@
     "lastmod": "2026-12-27"
   },
   "/categories/applications": {
-    "hash": "c349956600a6dad161c7c2735983a892432ac438d863c6b577428a94a1c07487",
-    "lastmod": "2026-12-21"
+    "hash": "19cf77d29a908d7524cc566896bb2ff24f499f11f0c0bb91117ee7654083d242",
+    "lastmod": "2026-12-30"
   },
   "/categories/benchmarks": {
     "hash": "7df9d856e167707e7a4cd87906b124c290dc2a011df3dd91465d05a330295665",
@@ -600,8 +604,8 @@
     "lastmod": "2026-11-03"
   },
   "/explore": {
-    "hash": "4d54749f81bd3247dac16627e7dc2750fbc07cb5c7c792d62d299c8372f540d7",
-    "lastmod": "2026-12-27"
+    "hash": "0631d1649287e91eff9cad80bb0a8c612c7049d4387885bb3ebd88eec8a5da46",
+    "lastmod": "2026-12-30"
   },
   "/for-agents": {
     "hash": "0c64922b780a4166e91fee1b32b7cf4294ddb657cc73245846f8f95d9287da28",
