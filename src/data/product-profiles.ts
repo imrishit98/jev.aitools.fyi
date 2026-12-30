@@ -17888,4 +17888,134 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
     metaDescription:
       "MIT dspy-side-questions PyPI 0.2.1: DSPy optimizer adds yes/no side questions to Jev programs. README tables to +48.8 pts; 94 stars 2026-12-27. Not affiliated.",
   },
+
+  "philrenaud-practical-data": {
+    slug: "philrenaud-practical-data",
+    status: "published",
+    problem:
+      "Spreadsheets ship conditional formatting, but HTML tables on news, stats, and catalog pages rarely say which column end is better or whether a cell is an amount versus an identifier.",
+    targetUser:
+      "Chrome users who browse data-heavy sites and want automatic heatmap-style shading on HTML tables without building a scraper or bringing your own visualization code for every site.",
+    overview:
+      "Practical Data (github.com/philrenaud/practical-data, MIT per LICENSE and package.json) is Phil Renaud's free, open source Chrome extension that applies conditional formatting to data tables as you browse. The README states Jev (TypeSafe System One) answers narrow questions about each column while ordinary code parses messy cells, does arithmetic, and maps values to ColorBrewer palettes with D3. It works without an API key through the author's Cloudflare Worker by default; users can paste TypeSafe, Clef, or OpenRouter keys on the options page. Public GitHub philrenaud/practical-data had 100 stars and 2 forks when checked 2026-12-30 UTC (created 2026-10-05, pushed 2026-12-30). GitHub releases include v1.3.0 (2026-11-11) and v1.4.0 (2026-12-17) per the releases API. The Chrome Web Store listing showed 107 users, version 1.4.0, updated December 18, 2026, with no ratings when checked 2026-12-30 UTC. Site practicaldata.dev hosts worked examples. This directory is not affiliated with Phil Renaud, TypeSafe, or Cloudflare.",
+    creator: {
+      name: "Phil Renaud",
+      handle: "philrenaud",
+      githubUrl: "https://github.com/philrenaud",
+      companyUrl: "https://practicaldata.dev",
+    },
+    jevUsage: {
+      flowRole:
+        "Per visible HTML table, Jev scores column meaning (amount, identifier, timestamp, rank), polarity, log versus linear scale, row totals, shared scales, row-wise benchmarks, and ordinal label order; code applies shading only when probability is 0.7 or higher",
+      primitives: ["Noul", "Choice"],
+      stateIn:
+        "Page title, table caption or nearest heading, column headers, up to five sample values per column, distinct labels in label columns, and first two plus last two rows per README What leaves your browser",
+      decisionOut:
+        "Probabilities for show-or-hide, direction, log scale, aggregates, orientation, and pairwise ordinal order; code maps accepted columns to D3 color scales",
+      flowSteps: [
+        "Content script detects HTML table elements within about one viewport of scroll",
+        "Code standardizes cell text (currency, ranges, heights, durations) without changing the visible DOM per README How it works",
+        "Jev answers typed questions via free api.practicaldata.dev worker, direct TypeSafe, Clef, or OpenRouter per options",
+        "D3 paints cell backgrounds blended over page colors; answers cache locally and on the worker",
+      ],
+      sourcedMetrics: [
+        {
+          claim:
+            "README Cost: replaying the whole test corpus sends 469 requests and 1,063,714 input tokens for 57 pages, about 4 cents at $0.042 per million input tokens; a typical page costs about a tenth of a cent with caching.",
+          source: "github.com/philrenaud/practical-data README",
+        },
+        {
+          claim:
+            "docs/decisions.md October 2026 comparison on 13 corpus pages: Jev 1.13 show-or-hide accuracy 100% versus Clef 98%; polarity 100% versus 88%; cold corpus wall time about 3.6 s versus about 40 s; $0.042 versus $0.24 per million input tokens; Clef documents 64 questions per request cap versus no documented cap for Jev.",
+          source: "github.com/philrenaud/practical-data docs/decisions.md",
+        },
+        {
+          claim:
+            "README Free tier: default requests through author's Cloudflare Worker to TypeSafe Jev, limited to 400 model requests per install per day plus a total budget across installs; cached answers do not count.",
+          source: "github.com/philrenaud/practical-data README",
+        },
+        {
+          claim:
+            "Public GitHub philrenaud/practical-data had 100 stars and 2 forks when checked 2026-12-30 UTC.",
+          source: "GitHub API, 2026-12-30",
+        },
+        {
+          claim:
+            "Chrome Web Store listing showed 107 users, version 1.4.0, updated December 18, 2026, no ratings when checked 2026-12-30 UTC.",
+          source: "Chrome Web Store, 2026-12-30",
+        },
+      ],
+    },
+    howJevIsUsed:
+      "Jev is the default decision model, not an optional plugin: each column triggers narrow System One questions while src/decide owns parsing, profiling, and D3 painting per docs/decisions.md (code computes, the model judges). Building with Jev skill (/tools/dbreunig-building-with-jev-skill) is Drew Breunig's writing skill for question design on jev-1.13; Practical Data is a finished consumer extension whose design notes document probes such as pairwise ordinals and sibling headers on real tables. pg-jev (/tools/realzachi-pg-jev) answers plain language questions over Postgres; Practical Data does not query a database, it shades tables on web pages. YouTube sponsor skipper (/apps/trungdq88-youtube-sponsor-detection) is another Chrome extension that gates sponsor segments from captions or audio; Practical Data colors HTML tables while you read. Jev Social (/apps/socai-io-jev-social) routes read-only socai CLI steps for social research in Chrome; Practical Data only reads table structure and samples for formatting. DuckDB classifier and MotherDuck prompt_jev listings in this directory classify or query warehouse rows, not live DOM tables. Author-reported Jev versus Clef figures in docs/decisions.md measured October 2026 on 13 pages with Jev 1.13; treat them as design-time notes, not a current benchmark. README regression scores on 57 hand-labelled fixture pages are a regression check, not an accuracy estimate for unseen pages. Cite github.com/philrenaud/practical-data README, docs/decisions.md, and practicaldata.dev tests pages.",
+    keyFeatures: [
+      "Chrome Web Store install with no-key free tier via api.practicaldata.dev worker",
+      "Row-wise benchmark tables, shared scales, log scale when span factor is 10 or more",
+      "Ignores Total and Average rows; shades dates without model calls per README",
+      "Hover controls for scale drag, row versus column orientation, CSV copy, and why-not-shaded",
+      "Site or page disable from toolbar; optional meta tag opt-out for publishers",
+      "npm ci and npm run build for unpacked extension with BYOK TypeSafe, Clef, or OpenRouter",
+    ],
+    stack: [
+      "Chrome extension (TypeScript build)",
+      "TypeSafe Jev default via Cloudflare Worker",
+      "D3 scales and ColorBrewer palettes",
+      "MIT license",
+    ],
+    links: {
+      repo: "https://github.com/philrenaud/practical-data",
+      docs: "https://practicaldata.dev/tests",
+      website: "https://practicaldata.dev",
+      demo: "https://practicaldata.dev",
+    },
+    pricingNote:
+      "MIT open source. Default free tier uses author's TypeSafe key through a Cloudflare Worker with per-install daily limits per README. BYOK TypeSafe, Clef, or OpenRouter removes author limits; README cites about $0.042 per million Jev input tokens.",
+    firstSeen: "2026-12-30",
+    relatedSlugs: [
+      "trungdq88-youtube-sponsor-detection",
+      "realzachi-pg-jev",
+      "dbreunig-building-with-jev-skill",
+    ],
+    relatedLearnSlugs: ["system-one", "use-cases", "jev-vs-llm-classification"],
+    faq: [
+      {
+        question: "What is Practical Data in one sentence?",
+        answer:
+          "Per the README, Practical Data is a free Chrome extension that applies conditional formatting to HTML data tables as you browse, using Jev to judge column meaning while code parses values and paints colors.",
+      },
+      {
+        question: "Do I need a TypeSafe API key?",
+        answer:
+          "No for the default free provider: README says it works without a key through api.practicaldata.dev, subject to daily request limits. Options page also supports your own TypeSafe, Clef, or OpenRouter key.",
+      },
+      {
+        question: "What table data leaves the browser?",
+        answer:
+          "README lists page title, caption or heading, headers, up to five samples per column, distinct labels, and first two plus last two rows. It does not send URL, cookies, forms, or non-table text.",
+      },
+      {
+        question: "Will it color canvas charts or spreadsheet grids?",
+        answer:
+          "README Known limitations: only HTML table elements, not canvas charts or virtualized grids, at most 200 tables per page.",
+      },
+      {
+        question: "How is this different from pg-jev and the YouTube sponsor extension?",
+        answer:
+          "pg-jev queries Postgres in plain language. YouTube sponsor skipper skips paid video segments from captions or audio. Practical Data shades comparable columns on ordinary web HTML tables.",
+      },
+      {
+        question: "Are the Jev versus Clef numbers current benchmarks?",
+        answer:
+          "docs/decisions.md says its table was measured in October 2026 on 13 fixture pages with Jev 1.13. Author-reported figures for design comparison only; rerun npm run eval on your corpus before relying on thresholds.",
+      },
+      {
+        question: "Is this listing affiliated with Phil Renaud or TypeSafe?",
+        answer:
+          "No. jev.aitools.fyi is an independent catalog. Practical Data is third-party open source; TypeSafe hosts Jev when you use their API or the author's worker forward.",
+      },
+    ],
+    metaTitle: "Practical Data: Jev conditional formatting for web tables",
+    metaDescription:
+      "MIT Practical Data Chrome extension: Jev judges HTML table columns while code parses and colors cells. 100 stars 2026-12-30. Not affiliated.",
+  },
 };

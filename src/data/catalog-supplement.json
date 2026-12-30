@@ -3238,5 +3238,24 @@
     "sourcePlatform": "github",
     "detailPage": true,
     "updatedAt": "2026-12-27"
+  },
+  {
+    "slug": "philrenaud-practical-data",
+    "title": "Practical Data: Jev conditional formatting for web tables",
+    "oneLiner": "MIT Chrome extension (philrenaud/practical-data): Jev judges each HTML table column while code parses messy cells and D3 applies conditional formatting as you browse, with a no-key free tier.",
+    "description": "Practical Data (github.com/philrenaud/practical-data) is Phil Renaud's free Chrome extension that shades comparable columns on web pages. Distinct from YouTube sponsor skipper (audio skip), pg-jev (Postgres questions), and Building with Jev skill (question-design writing).",
+    "category": "applications",
+    "tags": ["applications", "chrome-extension", "data-visualization", "conditional-formatting", "d3"],
+    "language": "HTML",
+    "stars": 100,
+    "url": "https://github.com/philrenaud/practical-data",
+    "repoUrl": "https://github.com/philrenaud/practical-data",
+    "demoUrl": "https://practicaldata.dev",
+    "badges": ["has-demo"],
+    "creatorHandle": "philrenaud",
+    "creatorName": "Phil Renaud",
+    "sourcePlatform": "github",
+    "detailPage": true,
+    "updatedAt": "2026-12-30"
   }
 ]
