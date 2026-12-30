@@ -17991,7 +17991,7 @@ export const productProfilesBySlug: Record<string, ProductProfile> = {
       {
         question: "What table data leaves the browser?",
         answer:
-          "README lists page title, caption or heading, headers, up to five samples per column, distinct labels, and first two plus last two rows for tables you scroll near. It does not send URL, cookies, forms, or non-table text. With the default free provider, the author's Cloudflare Worker also receives a random install id and your IP address, caches answers for 30 days, and forwards questions to TypeSafe Jev. With your own TypeSafe, Clef, or OpenRouter key, requests go to that provider and the README says the author receives nothing.",
+          "README lists page title, caption or heading, headers, up to five samples per column, distinct labels, and first two plus last two rows for tables you scroll near. It does not send URL, cookies, forms, or non-table text. With the default free provider, the author's Cloudflare Worker also receives a random install id and your IP address, caches answers for 30 days, and forwards questions to TypeSafe Jev. With your own TypeSafe or Clef key, requests go to that provider and the README says the author receives nothing. OpenRouter forwards from your browser to openrouter.ai and onward to whichever company hosts the model you pick, under their privacy policies.",
       },
       {
         question: "Will it color canvas charts or spreadsheet grids?",
